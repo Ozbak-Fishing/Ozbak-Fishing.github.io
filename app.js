@@ -47,6 +47,8 @@ const T = {
     search_ph: 'Search a species…',
     all_families: 'All families', all_types: 'All types', all_countries: 'All countries', all_places: 'All places', all_years: 'All years',
     f_local: 'Local name (optional)', local_name: 'Local name',
+    f_endemic: '★ Endemic species', endemic: 'Endemic',
+    endemic_hint: 'Very restricted range (a single place). Ticks itself when the species is one of your known endemics.',
     bk_never: 'No backup yet on this device', bk_today: 'Last backup: today', bk_days: 'Last backup: {d} day(s) ago', bk_due: 'Backup recommended',
     sort_number: 'Sort: number', sort_name: 'Sort: name', sort_family: 'Sort: family',
     dir_desc: '↓ Descending', dir_asc: '↑ Ascending', priority: '★ Priority',
@@ -131,6 +133,8 @@ const T = {
     search_ph: 'Rechercher une espèce…',
     all_families: 'Toutes les familles', all_types: 'Tous types', all_countries: 'Tous les pays', all_places: 'Tous les lieux', all_years: 'Toutes les années',
     f_local: 'Nom local (optionnel)', local_name: 'Nom local',
+    f_endemic: '★ Espèce endémique', endemic: 'Endémique',
+    endemic_hint: 'Aire de répartition très restreinte (un seul endroit). Se coche toute seule si l’espèce fait partie de tes endémiques connus.',
     bk_never: 'Aucune sauvegarde sur cet appareil', bk_today: "Dernière sauvegarde : aujourd'hui", bk_days: 'Dernière sauvegarde : il y a {d} jour(s)', bk_due: 'Sauvegarde recommandée',
     sort_number: 'Tri : numéro', sort_name: 'Tri : nom', sort_family: 'Tri : famille',
     dir_desc: '↓ Décroissant', dir_asc: '↑ Croissant', priority: '★ Prioritaire',
@@ -254,6 +258,13 @@ async function sbGet(path, token) {
 }
 
 /* ----- row mapping: Supabase -> app fish model ----- */
+/* Known endemics (audit 1 Dec 2026, checklist): the form checkbox
+   ticks itself when the scientific name matches one of these. The
+   checkered sculpin (Cottus sp., undescribed, Rt 30) has no usable
+   scientific name, so it is covered by the manual checkbox only.
+   Extinct endemics (Sander glaucus, Coregonus johannae) are not listed. */
+const ENDEMIC_SCI = new Set(['moxostoma hubbsi', 'percina bimaculata', 'cottus girardi', 'catostomus utawana', 'coregonus nipigon', 'cottus immaculatus']);
+function isKnownEndemic(sci) { return ENDEMIC_SCI.has(norm(String(sci || ''))); }
 function mapSpeciesRow(r) {
   const gallery = (r.category === 'hybrid' || r.category === 'hybrids') ? 'hybrids' : (r.category || 'main');
   const water = r.water_type ? (r.water_type.charAt(0).toUpperCase() + r.water_type.slice(1)) : '';
@@ -265,7 +276,7 @@ function mapSpeciesRow(r) {
     name_en: r.english_name || '', name_fr: r.french_name || '', local: r.local_name || '', scientific: r.scientific_name || '',
     family: r.family || '', date: r.capture_date || '', country, place,
     notes: r.notes || '', photo: r.image_url || null, inaturalist: r.inaturalist_url || '',
-    status: 'caught', suggested_place: '', when: ''
+    status: 'caught', suggested_place: '', when: '', endemic: !!r.is_endemic
   };
 }
 function mapMissingRow(r) {
@@ -291,7 +302,7 @@ function mapPendingRow(r) {
     name_en: r.english_name || '', name_fr: r.french_name || '', local: r.local_name || '', scientific: r.scientific_name || '',
     family: r.family || '', date: r.capture_date || '', country, place,
     notes: r.notes || '', photo: r.image_url || null, inaturalist: r.inaturalist_url || '',
-    status: 'pending', suggested_place: '', when: ''
+    status: 'pending', suggested_place: '', when: '', endemic: !!r.is_endemic
   };
 }
 let serverBackup = null; /* {at, count} of the last backup, shared by all devices via app_meta */
@@ -404,7 +415,7 @@ function speciesPayload(f) {
     country: f.country || null, place: f.place || null,
     notes: f.notes || null,
     image_url: f.photo && !isDataUrl(f.photo) ? f.photo : null,
-    inaturalist_url: f.inaturalist || null
+    inaturalist_url: f.inaturalist || null, is_endemic: !!f.endemic
   };
 }
 /* Same payload as a confirmed catch, without the capture number — the
@@ -655,7 +666,7 @@ function seedFromData(data) {
     name_en: x.name_en || '', name_fr: x.name_fr || '', local: x.local || '',
     scientific: x.scientific || '', family: x.family || '', date: x.date || '', country: x.country || '',
     place: x.place || '', notes: x.notes || '', photo: x.photo || null, inaturalist: x.inaturalist || '',
-    status: 'caught', suggested_place: '', when: ''
+    status: 'caught', suggested_place: '', when: '', endemic: !!x.endemic
   }));
   push(data.main, 'main'); push(data.subspecies, 'subspecies'); push(data.hybrids, 'hybrids');
   (data.missing_qc || []).forEach((x, i) => fish.push({
@@ -1029,6 +1040,7 @@ function cardHTML(f, gallery) {
   const wlab = f.gallery === 'subspecies' ? (f.water || 'Freshwater') : (f.category || '—');
   let h = '<div><button class="card' + (isPending ? ' unc' : '') + '" data-fish="' + f.id + '"><span class="ph">' + photoHTML(f) +
     '<span class="badge">' + badge + '</span>' + (f.photo ? '<span class="sci">' + esc(f.scientific) + '</span>' : '') +
+    (f.endemic ? '<span class="end-star">★</span>' : '') +
     (isPending ? '<span class="badge unc">' + esc(t('unconfirmed')) + '</span>' : '') +
     (gallery === 'missing' && f.priority ? '<span class="prio">' + esc(t('priority')) + '</span>' : '') + '</span>' +
     '<span class="body" style="display:block"><span class="primary" style="display:block">' + esc(primaryName(f)) + '</span>' +
@@ -1045,7 +1057,7 @@ function rowHTML(f, gallery) {
   let h = '<div><button class="rowcard" data-fish="' + f.id + '">' + thumb +
     '<span class="mid"><span class="primary">' + esc(primaryName(f)) + '</span><br><span class="sci">' + esc(f.scientific) + '</span><br>' +
     '<span class="sub">' + esc([placeLabel(f), f.date, isPending ? t('unconfirmed') : ''].filter(Boolean).join(' • ')) + '</span></span>' +
-    '<span class="right"><span class="num">' + badge + '</span><br><span class="fam">' + esc(f.family) + '</span></span></button>';
+    '<span class="right"><span class="num">' + badge + (f.endemic ? ' <span class="end-star">★</span>' : '') + '</span><br><span class="fam">' + esc(f.family) + '</span></span></button>';
   if (gallery === 'missing' && adminUnlocked) h += '<button class="transfer-btn" data-transfer="' + f.id + '">' + esc(t('transfer')) + '</button>';
   return h + '</div>';
 }
@@ -1118,7 +1130,7 @@ function openPopup(id) {
       '<div><dt>' + esc(t('country')) + ':</dt><dd>' + esc(f.country || '—') + '</dd></div>' +
       '<div><dt>' + esc(t('place')) + ':</dt><dd>' + esc(f.place || '—') + '</dd></div>';
   }
-  $('#popupContent').innerHTML = '<h2>' + title + (isPending ? ' <span class="pill-unc">' + esc(t('unconfirmed')) + '</span>' : '') + '</h2>' + big +
+  $('#popupContent').innerHTML = '<h2>' + title + (isPending ? ' <span class="pill-unc">' + esc(t('unconfirmed')) + '</span>' : '') + (f.endemic ? ' <span class="pill-end">★ ' + esc(t('endemic')) + '</span>' : '') + '</h2>' + big +
     '<div class="cols"><div><h3>' + esc(t('identification')) + '</h3><dl>' +
     '<div><dt>' + esc(t('scientific')) + ':</dt><dd><i>' + esc(f.scientific) + '</i></dd></div>' +
     '<div><dt>' + esc(t('english')) + ':</dt><dd>' + esc(f.name_en) + '</dd></div>' +
@@ -1211,6 +1223,19 @@ async function makeCard(f) {
     const uw = ctx.measureText('UNCONFIRMED').width + 44;
     rr(ctx, 84 + lw + 24, 164, uw, 44, 22); ctx.fillStyle = '#E8B84B'; ctx.fill();
     ctx.fillStyle = '#072036'; ctx.fillText('UNCONFIRMED', 84 + lw + 46, 195);
+  }
+  /* Endemic: same gold pill, on the label row (after UNCONFIRMED when
+     the catch is both pending and endemic) so it stays inside the
+     header band. */
+  if (f.endemic) {
+    ctx.font = '700 36px Arial, sans-serif';
+    const lw = ctx.measureText(st.label).width;
+    let ex = 84 + lw + 24;
+    ctx.font = '700 30px Arial, sans-serif';
+    if (f.status === 'pending') ex += ctx.measureText('UNCONFIRMED').width + 44 + 24;
+    const ew = ctx.measureText('★ ENDEMIC').width + 44;
+    rr(ctx, ex, 164, ew, 44, 22); ctx.fillStyle = '#E8B84B'; ctx.fill();
+    ctx.fillStyle = '#072036'; ctx.fillText('★ ENDEMIC', ex + 22, 195);
   }
   // scientific + family
   ctx.fillStyle = '#5A697D'; ctx.font = 'italic 34px Georgia, serif';
@@ -1426,6 +1451,7 @@ function adminHTML() {
     '<div><label>' + esc(t('f_sci')) + ' *</label><input id="af_sci" required></div>' +
     '<div><label>' + esc(t('f_family')) + '</label><input id="af_family"></div>' +
     '<div><label>' + esc(t('f_local')) + '</label><input id="af_local"></div>' +
+    '<div><label><input type="checkbox" id="af_endemic" style="width:auto;vertical-align:middle"> ' + esc(t('f_endemic')) + '</label><div class="small">' + esc(t('endemic_hint')) + '</div></div>' +
     '<div><label>' + esc(t('f_gallery')) + '</label><select id="af_gallery"><option value="main">Main species</option><option value="subspecies">Subspecies and variants</option><option value="hybrids">Hybrids</option></select></div>' +
     '<div><label>' + esc(t('f_water')) + '</label><select id="af_water"><option>Freshwater</option><option>Saltwater</option><option>Variant</option></select></div>' +
     /* The date input starts on today (the publication day, which is also
@@ -1550,6 +1576,7 @@ function showPhotoPreview() {
 function fillForm(f) {
   $('#af_en').value = f.name_en || ''; $('#af_fr').value = f.name_fr || ''; $('#af_sci').value = f.scientific || '';
   $('#af_family').value = f.family || ''; const al = $('#af_local'); if (al) al.value = f.local || '';
+  const ae = $('#af_endemic'); if (ae) ae.checked = !!(f.endemic || isKnownEndemic(f.scientific));
   $('#af_date').value = f.date || ''; $('#af_country').value = f.country || '';
   $('#af_place').value = f.place || ''; $('#af_inat').value = f.inaturalist || ''; $('#af_notes').value = f.notes || '';
   const g = $('#af_gallery'); if (g && ['main', 'subspecies', 'hybrids'].includes(f.gallery)) g.value = f.gallery;
@@ -1694,6 +1721,11 @@ function wireAdmin() {
     editId = null; render(); adminMsg(esc(t('deleted_msg')), true);
   });
   wireCrop();
+  /* Endemic auto-check: typing a known endemic's scientific name ticks
+     the box. It never unticks: a manual tick (e.g. the undescribed
+     checkered sculpin) survives any later typing. */
+  const sciInput = $('#af_sci');
+  if (sciInput) sciInput.addEventListener('input', () => { const ae = $('#af_endemic'); if (ae && isKnownEndemic(sciInput.value)) ae.checked = true; });
   $('#fishForm').addEventListener('submit', (e) => {
     e.preventDefault();
     const sci = $('#af_sci').value.trim();
@@ -1713,7 +1745,8 @@ function wireAdmin() {
       family: $('#af_family').value.trim(), category: waterVal, water: waterVal === 'Variant' ? 'Freshwater' : waterVal,
       date: $('#af_date').value,
       country: $('#af_country').value.trim(), place: $('#af_place').value.trim(),
-      inaturalist: $('#af_inat').value.trim(), notes: $('#af_notes').value.trim(), photo: formPhoto
+      inaturalist: $('#af_inat').value.trim(), notes: $('#af_notes').value.trim(), photo: formPhoto,
+      endemic: !!($('#af_endemic') && $('#af_endemic').checked)
     };
     if (targetGallery === 'subspecies') {
       // A subspecies keeps the 'Variant' display label; the chosen value is its REAL water type.

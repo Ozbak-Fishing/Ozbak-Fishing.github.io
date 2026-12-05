@@ -120,6 +120,11 @@ main{max-width:1150px;margin:0 auto;padding:20px 16px 40px}
 .card.unc{border:2px solid #E8B84B}
 .pill-unc{display:inline-block;background:#E8B84B;color:#072036;border-radius:999px;
   padding:4px 12px;font-size:.85rem;font-weight:800;vertical-align:middle}
+.pill-end{display:inline-block;background:#E8B84B;color:#072036;border-radius:999px;
+  padding:4px 12px;font-size:.85rem;font-weight:800;vertical-align:middle}
+.end-star{color:#B08014;font-weight:800}
+.card .ph .end-star{position:absolute;right:10px;bottom:8px;z-index:2;color:#E8B84B;
+  font-size:1.5rem;text-shadow:0 1px 5px rgba(0,0,0,.75)}
 .unconfirmed-note{background:#FFF8DC;border:1px solid #E8B84B;border-radius:10px;
   padding:10px 14px;margin-top:16px}
 .card .body{padding:12px 14px 14px}
