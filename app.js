@@ -1386,6 +1386,20 @@ async function bioUnlock() {
 function bioDisable() { try { localStorage.removeItem(BIO_KEY); } catch (e) {} bioClearUnlocked(); }
 
 /* ----- admin ----- */
+/* Diagnostic (temporaire) : liste les opérations en attente dans le panneau
+   Admin pour identifier une opération bloquée (type + cible). Lecture seule. */
+function outboxDiagHTML() {
+  if (!state.outbox || !state.outbox.length) return '';
+  const short = (v) => (v == null ? '—' : String(v).slice(0, 8));
+  const rows = state.outbox.map((op, i) => {
+    const f = op.fish || null;
+    const name = f ? (f.scientific || f.name_en || f.name_fr || '') : '';
+    const target = op.dbId ? ('db:' + short(op.dbId)) : (op.localId ? ('local:' + short(op.localId)) : '');
+    const extra = op.insertedDbId ? (' → ins:' + short(op.insertedDbId)) : '';
+    return '<div class="small">' + (i + 1) + '. <b>' + esc(op.kind || '?') + '</b>' + (name ? ' — ' + esc(name) : '') + (target ? ' · ' + esc(target) : '') + esc(extra) + '</div>';
+  }).join('');
+  return '<div style="margin-top:10px;padding-top:8px"><b>File d’attente / Outbox (diagnostic)</b>' + rows + '</div>';
+}
 function adminHTML() {
   if (!adminUnlocked) {
     return '<h1 style="color:var(--blue)">' + esc(t('admin_title')) + '</h1><div class="panel"><h2>' + esc(t('login_title')) + '</h2>' +
@@ -1431,7 +1445,7 @@ function adminHTML() {
         : '<p class="small">' + esc(t('bio_unavailable')) + '</p>') + '</div>' +
     '<div class="panel"><h3>' + esc(t('sync_status')) + '</h3>' +
     '<span class="syncdot' + (pendingCount ? ' pending' : '') + '">' + syncLabel + '</span>' +
-    (state.syncError ? '<div class="warn" style="margin-top:10px">' + esc(t('sync_error')) + '<br><span class="small">' + esc(state.syncError.message || '') + (state.syncError.at ? ' · ' + esc(new Date(state.syncError.at).toLocaleString()) : '') + '</span></div>' : '') +
+    (state.syncError ? '<div class="warn" style="margin-top:10px">' + esc(t('sync_error')) + '<br><span class="small">' + esc(state.syncError.message || '') + (state.syncError.at ? ' · ' + esc(new Date(state.syncError.at).toLocaleString()) : '') + '</span></div>' : '') + outboxDiagHTML() +
     '<h3 style="margin-top:18px">' + esc(t('data_control')) + '</h3><div class="radio-row">' +
     radio('blocked', t('sync_blocked')) + radio('wifi', t('sync_wifi')) + radio('both', t('sync_both')) + '</div>' +
     '<button class="btn ghost" id="syncNow">' + esc(t('sync_now')) + '</button> ' +
