@@ -100,6 +100,9 @@ const T = {
     saved_pending: 'Saved as pending — no number, shown as "Unconfirmed" on the site until confirmed.',
     saved_caught: 'Saved and published with #', transferred: 'Transferred! It left Missing QC.',
     updated: 'Fish updated.',
+    family_required: 'Family is required — the species table refuses a fish without one.',
+    confirm_queued: 'Confirmation already queued — it will go through once sync clears.',
+    op_removed: 'Queued operation removed.',
     del_btn: 'Delete this fish', del_intro: 'You are about to permanently delete:',
     del_consequence: 'It will be removed from the app and from the public site. The other fish keep their numbers. This cannot be undone.',
     del_type_label: 'Type the fish number to confirm', del_final: 'Delete permanently', del_cancel: 'Cancel',
@@ -186,6 +189,9 @@ const T = {
     saved_pending: "Enregistré en attente — pas de numéro, affiché « Non confirmé » sur le site jusqu'à confirmation.",
     saved_caught: 'Enregistré et publié avec le #', transferred: 'Transféré ! Il a quitté les Manquants QC.',
     updated: 'Poisson mis à jour.',
+    family_required: 'La famille est obligatoire — la table des prises refuse un poisson sans famille.',
+    confirm_queued: 'Confirmation déjà en attente — elle partira quand la synchro se débloque.',
+    op_removed: 'Opération en attente retirée.',
     del_btn: 'Effacer ce poisson', del_intro: 'Tu es sur le point d’effacer définitivement :',
     del_consequence: "Il sera retiré de l'app et du site public. Les autres poissons gardent leurs numéros. C'est impossible à annuler.",
     del_type_label: 'Tape le numéro du poisson pour confirmer', del_final: 'Effacer définitivement', del_cancel: 'Annuler',
@@ -1386,8 +1392,11 @@ async function bioUnlock() {
 function bioDisable() { try { localStorage.removeItem(BIO_KEY); } catch (e) {} bioClearUnlocked(); }
 
 /* ----- admin ----- */
-/* Diagnostic (temporaire) : liste les opérations en attente dans le panneau
-   Admin pour identifier une opération bloquée (type + cible). Lecture seule. */
+/* Diagnostic : liste les opérations en attente dans le panneau Admin pour
+   identifier une opération bloquée (type + cible), avec un bouton Retirer
+   par opération — retirer une opération abandonne la modification serveur
+   qu'elle représente, à n'utiliser que pour une opération qui ne peut pas
+   aboutir (ex. un doublon). */
 function outboxDiagHTML() {
   if (!state.outbox || !state.outbox.length) return '';
   const short = (v) => (v == null ? '—' : String(v).slice(0, 8));
@@ -1396,7 +1405,7 @@ function outboxDiagHTML() {
     const name = f ? (f.scientific || f.name_en || f.name_fr || '') : '';
     const target = op.dbId ? ('db:' + short(op.dbId)) : (op.localId ? ('local:' + short(op.localId)) : '');
     const extra = op.insertedDbId ? (' → ins:' + short(op.insertedDbId)) : '';
-    return '<div class="small">' + (i + 1) + '. <b>' + esc(op.kind || '?') + '</b>' + (name ? ' — ' + esc(name) : '') + (target ? ' · ' + esc(target) : '') + esc(extra) + '</div>';
+    return '<div class="small">' + (i + 1) + '. <b>' + esc(op.kind || '?') + '</b>' + (name ? ' — ' + esc(name) : '') + (target ? ' · ' + esc(target) : '') + esc(extra) + ' <button class="btn small ghost" type="button" data-remove-op="' + i + '">Retirer</button></div>';
   }).join('');
   return '<div style="margin-top:10px;padding-top:8px"><b>File d’attente / Outbox (diagnostic)</b>' + rows + '</div>';
 }
@@ -1463,7 +1472,7 @@ function adminHTML() {
     '<div><label>' + esc(t('f_en')) + ' *</label><input id="af_en" required></div>' +
     '<div><label>' + esc(t('f_fr')) + ' *</label><input id="af_fr" required></div>' +
     '<div><label>' + esc(t('f_sci')) + ' *</label><input id="af_sci" required></div>' +
-    '<div><label>' + esc(t('f_family')) + '</label><input id="af_family"></div>' +
+    '<div><label>' + esc(t('f_family')) + '</label><input id="af_family" required></div>' +
     '<div><label>' + esc(t('f_local')) + '</label><input id="af_local"></div>' +
     '<div><label><input type="checkbox" id="af_endemic" style="width:auto;vertical-align:middle"> ' + esc(t('f_endemic')) + '</label><div class="small">' + esc(t('endemic_hint')) + '</div></div>' +
     '<div><label>' + esc(t('f_gallery')) + '</label><select id="af_gallery"><option value="main">Main species</option><option value="subspecies">Subspecies and variants</option><option value="hybrids">Hybrids</option></select></div>' +
@@ -1665,6 +1674,11 @@ function wireAdmin() {
     }
     const f = state.fish.find((x) => x.id === id && x.status === 'pending');
     if (!f) return;
+    /* Never queue the same confirmation twice: a failed confirm stays
+       queued (and the fish comes back as pending from the server), so a
+       second click would only add a duplicate that inserts the same
+       number twice. */
+    if (f.dbId && state.outbox.some((o) => o.kind === 'confirmPending' && o.dbId === f.dbId)) { adminMsg(esc(t('confirm_queued')), false); return; }
     f.status = 'caught'; f.num = nextNum(f.gallery);
     if (f.dbId) {
       /* Published pending row: move it to the species table (insert,
@@ -1692,6 +1706,17 @@ function wireAdmin() {
     if (f.dbId) queueOp({ kind: 'deletePending', dbId: f.dbId, photoFile: storageFileNameFromUrl(f.photo) });
     else state.outbox = state.outbox.filter((o) => !(o.kind === 'insertPending' && o.localId === f.id));
     saveState(); render();
+  }));
+  document.querySelectorAll('[data-remove-op]').forEach((b) => b.addEventListener('click', () => {
+    const i = parseInt(b.getAttribute('data-remove-op'), 10);
+    if (isNaN(i) || !state.outbox[i]) return;
+    /* Escape hatch for a stuck op: dropping it abandons the server change
+       it represents — the local fish stays as shown. Only for an op that
+       can never succeed (e.g. a duplicate). */
+    state.outbox.splice(i, 1);
+    if (!state.outbox.length) state.syncError = null;
+    saveState(); render();
+    adminMsg(esc(t('op_removed')), true);
   }));
   const editSel = $('#editSelect');
   editSel.addEventListener('change', () => {
@@ -1762,6 +1787,10 @@ function wireAdmin() {
       inaturalist: $('#af_inat').value.trim(), notes: $('#af_notes').value.trim(), photo: formPhoto,
       endemic: !!($('#af_endemic') && $('#af_endemic').checked)
     };
+    /* Family is mandatory: the species table refuses a fish without one
+       (NOT NULL), and a missing family used to fail only later, as a
+       cryptic sync 400 on confirm. Fail here, in the form, instead. */
+    if (!base.family) { adminMsg(esc(t('family_required')), false); return; }
     if (targetGallery === 'subspecies') {
       // A subspecies keeps the 'Variant' display label; the chosen value is its REAL water type.
       base.category = 'Variant';
