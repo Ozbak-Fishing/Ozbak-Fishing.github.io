@@ -434,6 +434,11 @@ async function restoreSession() {
   if (!session) return;
   const was = adminUnlocked;
   if (await sbEnsureToken()) await sbCheckAdmin();
+  /* A restored session skips the login form, so the first dataset fetch
+     (in initApp) ran before the admin check: the moderation list was
+     never fetched with the admin token. Re-fetch once admin is verified,
+     before the render below, so the guestbook moderation is filled. */
+  if (adminUnlocked) { try { await refreshDataset(); saveState(); } catch (e) {} }
   if (adminUnlocked !== was) render();
   if (adminUnlocked) processOutbox(false);
 }
