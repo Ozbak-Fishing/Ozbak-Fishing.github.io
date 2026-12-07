@@ -62,7 +62,7 @@ const T = {
     gal_main_d: 'My main collection of caught fish species.',
     gal_sub_d: 'Subspecies and variants I have caught.',
     gal_hyb_d: 'Hybrids I have caught.',
-    gal_missing_d: 'Fish I have not caught yet — in Québec and on road trips.',
+    gal_missing_d: 'Fish I have not caught yet — in Québec and on road trips. This page is freshwater only — I also hunt saltwater species.',
     miss_qc: 'Québec', miss_rt: 'Road trip', all_regions: 'All regions', regions: 'Regions',
     transfer: 'Transfer (I caught it!)',
     admin_title: 'Admin',
@@ -159,7 +159,7 @@ const T = {
     gal_main_d: 'Ma collection principale d’espèces de poissons capturées.',
     gal_sub_d: 'Sous-espèces et variants que j’ai capturés.',
     gal_hyb_d: 'Hybrides que j’ai capturés.',
-    gal_missing_d: 'Les poissons que je n’ai pas encore capturés — au Québec et en road trip.',
+    gal_missing_d: 'Les poissons que je n’ai pas encore capturés — au Québec et en road trip. Cette page est réservée à l’eau douce — je cherche aussi des espèces d’eau salée.',
     miss_qc: 'Québec', miss_rt: 'Road trip', all_regions: 'Toutes les régions', regions: 'Régions',
     transfer: 'Transférer (je l’ai pris !)',
     admin_title: 'Admin',
@@ -304,9 +304,9 @@ function mapSpeciesRow(r) {
 function mapMissingRow(r) {
   const m = /^\[([^\]]+)\]\s*/.exec(r.french_name || '');
   return {
-    id: 'dbm-' + r.id, dbId: r.id, num: null, quest: m ? m[1] : '', gallery: 'missing', category: '', water: '',
+    id: 'dbm-' + r.id, dbId: r.id, num: null, quest: m ? m[1] : '', gallery: 'missing', category: 'Freshwater', water: 'Freshwater',
     name_en: r.english_name || '', name_fr: m ? String(r.french_name).slice(m[0].length) : (r.french_name || ''),
-    scientific: r.scientific_name || '', family: r.family || '', date: '', country: '', place: '',
+    scientific: r.scientific_name || '', family: r.family || '', date: '', country: 'Canada', place: '',
     notes: '', photo: r.image_url || null, inaturalist: '', status: 'missing', priority: !!r.is_priority,
     suggested_place: '', when: '',
     /* Regions the species occurs in (Supabase column `regions`, comma
@@ -320,9 +320,9 @@ function mapMissingRow(r) {
    the Rt code, so the shared number sort works on both galleries. */
 function mapMissingRtRow(r) {
   return {
-    id: 'dbr-' + r.id, dbId: r.id, num: null, quest: String(r.rt_code), gallery: 'missing_rt', category: '', water: '',
+    id: 'dbr-' + r.id, dbId: r.id, num: null, quest: String(r.rt_code), gallery: 'missing_rt', category: 'Freshwater', water: 'Freshwater',
     name_en: r.name_en || '', name_fr: r.name_fr || '',
-    scientific: r.scientific_name || '', family: r.family || '', date: '', country: '', place: '',
+    scientific: r.scientific_name || '', family: r.family || '', date: '', country: 'Usa', place: '',
     notes: r.notes || '', photo: r.photo || null, inaturalist: '', status: 'missing', priority: false,
     suggested_place: '', when: '', endemic: !!r.is_endemic,
     regions: r.regions ? String(r.regions).split(',').map((s) => s.trim()).filter(Boolean) : []
@@ -765,8 +765,8 @@ function seedFromData(data) {
   push(data.main, 'main'); push(data.subspecies, 'subspecies'); push(data.hybrids, 'hybrids');
   (data.missing_qc || []).forEach((x, i) => fish.push({
     id: 'missing-' + i + '-' + slug(x.scientific), dbId: null, num: null, quest: x.quest_num || '',
-    gallery: 'missing', category: '', water: '', name_en: x.name_en || '', name_fr: x.name_fr || '',
-    scientific: x.scientific || '', family: x.family || '', date: '', country: '', place: '',
+    gallery: 'missing', category: 'Freshwater', water: 'Freshwater', name_en: x.name_en || '', name_fr: x.name_fr || '',
+    scientific: x.scientific || '', family: x.family || '', date: '', country: 'Canada', place: '',
     notes: x.notes || '', photo: x.photo || null, inaturalist: '', status: 'missing', priority: !!x.priority,
     suggested_place: x.suggested_place || '', when: x.when || '',
     regions: x.regions ? String(x.regions).split(',').map((s) => s.trim()).filter(Boolean) : ['Québec']
@@ -776,8 +776,8 @@ function seedFromData(data) {
      (qcCount, via missingAll) would count them. */
   (data.missing_rt || []).forEach((x, i) => fish.push({
     id: 'missing-rt-' + i + '-' + slug(x.scientific), dbId: null, num: null, quest: String(x.rt_code),
-    gallery: 'missing_rt', category: '', water: '', name_en: x.name_en || '', name_fr: x.name_fr || '',
-    scientific: x.scientific || '', family: x.family || '', date: '', country: '', place: '',
+    gallery: 'missing_rt', category: 'Freshwater', water: 'Freshwater', name_en: x.name_en || '', name_fr: x.name_fr || '',
+    scientific: x.scientific || '', family: x.family || '', date: '', country: 'Usa', place: '',
     notes: x.notes || '', photo: x.photo || null, inaturalist: '', status: 'missing', priority: false,
     suggested_place: '', when: '', endemic: !!x.endemic,
     regions: x.regions ? String(x.regions).split(',').map((s) => s.trim()).filter(Boolean) : []
@@ -1097,7 +1097,7 @@ function galleryHTML(gallery) {
     '<div class="row"><select id="gfam">' + opt(fams, t('all_families')) + '</select>' +
     '<select id="gtype">' + opt(types, t('all_types')) + '</select>' +
     '<select id="gcountry">' + opt(countries, t('all_countries')) + '</select>' +
-    '<select id="gplace">' + opt(places, t('all_places')) + '</select>' +
+    (gallery === 'missing' ? '' : '<select id="gplace">' + opt(places, t('all_places')) + '</select>') +
     (gallery === 'missing' ? '<select id="gregion">' + opt(REGIONS, t('all_regions')) + '</select>' : '') +
     (gallery === 'missing' ? '' : '<select id="gyear">' + opt(years, t('all_years')) + '</select>') +
     '<select id="gsort"><option value="number">' + esc(t('sort_number')) + '</option><option value="name">' + esc(t('sort_name')) + '</option><option value="family">' + esc(t('sort_family')) + '</option></select>' +
@@ -1241,6 +1241,7 @@ function wireGallery(gallery) {
      longer valid after a country change resets to "all". */
   const placeSel = $('#gplace');
   const refreshPlaces = () => {
+    if (!placeSel) return; /* pas de filtre lieu sur la page Manquants (régions à la place) */
     const vals = placeOptionsFor(gallery, galFilters.country);
     if (galFilters.place && !vals.includes(galFilters.place)) galFilters.place = '';
     placeSel.innerHTML = '<option value="">' + esc(t('all_places')) + '</option>' + vals.map((v) => '<option value="' + esc(v) + '">' + esc(v) + '</option>').join('');
@@ -1256,7 +1257,7 @@ function wireGallery(gallery) {
   $('#gfam').addEventListener('change', (e) => { galFilters.family = e.target.value; on(); });
   $('#gtype').addEventListener('change', (e) => { galFilters.type = e.target.value; on(); });
   if (countrySel) countrySel.addEventListener('change', (e) => { galFilters.country = e.target.value; refreshPlaces(); on(); });
-  placeSel.addEventListener('change', (e) => { galFilters.place = e.target.value; on(); });
+  if (placeSel) placeSel.addEventListener('change', (e) => { galFilters.place = e.target.value; on(); });
   /* Region filter, Missing page only (a fiche appears under each of its
      regions). The select only exists on that page. */
   const regionSel = $('#gregion');
@@ -1285,6 +1286,7 @@ function openPopup(id) {
   let captureRows = '';
   if (isMissing) {
     captureRows =
+      '<div><dt>' + esc(t('country')) + ':</dt><dd>' + esc(f.country || '—') + '</dd></div>' +
       ((f.regions || []).length ? '<div><dt>' + esc(t('regions')) + ':</dt><dd>' + esc(f.regions.join(', ')) + '</dd></div>' : '') +
       (f.suggested_place ? '<div><dt>' + esc(t('suggested_place')) + ':</dt><dd>' + esc(f.suggested_place) + '</dd></div>' : '') +
       (f.when ? '<div><dt>' + esc(t('when')) + ':</dt><dd>' + esc(f.when) + '</dd></div>' : '');

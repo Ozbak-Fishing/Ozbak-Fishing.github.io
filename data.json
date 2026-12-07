@@ -2035,7 +2035,7 @@
    "notes": null,
    "status": "missing",
    "endemic": false,
-   "photo": null
+   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/Rt3_Alosa-chrysochloris.jpg"
   },
   {
    "rt_code": 4,
@@ -2095,7 +2095,7 @@
    "notes": "Pinèdes et plaine côtière : marécages, étangs, bras morts, débris ligneux ; tolère eaux acides. Secure/Stable, aucune restriction. Micro fishing près des débris, crépuscule/nuit.",
    "status": "missing",
    "endemic": false,
-   "photo": null
+   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/Rt8_Aphredoderus-sayanus.jpg"
   },
   {
    "rt_code": 9,
@@ -2107,7 +2107,7 @@
    "notes": "Visiteur tidal : les juvéniles fréquentent les eaux tidales en été.; Visiteur tidal : les juvéniles remontent les rivières tidales en été.",
    "status": "missing",
    "endemic": false,
-   "photo": null
+   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/Rt9_Brevoortia-tyrannus-crop.jpg"
   },
   {
    "rt_code": 10,
@@ -2119,7 +2119,7 @@
    "notes": "Population canadienne isolée et restreinte (Thames en amont de London, S4). Nom FR du rapport COSEPAC 1997. COSEPAC 1998 : Sans statut.",
    "status": "missing",
    "endemic": false,
-   "photo": null
+   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/Rt10_Campostoma-anomalum.jpg"
   },
   {
    "rt_code": 11,
@@ -2131,7 +2131,7 @@
    "notes": "Juvéniles visiteurs estivaux des estuaires (Hartel et al. 2002).",
    "status": "missing",
    "endemic": false,
-   "photo": null
+   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/Rt11_Caranx-hippos-crop.jpg"
   },
   {
    "rt_code": 12,
@@ -2143,7 +2143,7 @@
    "notes": null,
    "status": "missing",
    "endemic": false,
-   "photo": null
+   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/Rt12_Carpiodes-carpio.jpg"
   },
   {
    "rt_code": 13,
@@ -2203,7 +2203,7 @@
    "notes": "PROTÉGÉ — en voie de disparition (LEP : En voie de disparition (annexe 1, 2017) ; Ontario : En voie de disparition). Ne pas cibler ; remise à l'eau immédiate si capture accidentelle. Sud de l'Ontario (surtout région de Toronto). Capture interdite.",
    "status": "missing",
    "endemic": false,
-   "photo": null
+   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/Rt17_Clinostomus-elongatus.jpg"
   },
   {
    "rt_code": 18,
@@ -2227,7 +2227,7 @@
    "notes": "COSEPAC : Non en péril (2004). Cisco d'eau profonde des Grands Lacs. Aucun nom français officiel trouvé.",
    "status": "missing",
    "endemic": false,
-   "photo": null
+   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/Rt20_Coregonus-hoyi-crop.jpg"
   },
   {
    "rt_code": 22,
@@ -2359,7 +2359,7 @@
    "notes": "Parfois abondant.",
    "status": "missing",
    "endemic": false,
-   "photo": null
+   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/Rt32_Cyprinella-analostana.jpg"
   },
   {
    "rt_code": 33,
@@ -2371,7 +2371,7 @@
    "notes": null,
    "status": "missing",
    "endemic": false,
-   "photo": null
+   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/Rt33_Cyprinodon-variegatus.jpg"
   },
   {
    "rt_code": 34,
@@ -2383,7 +2383,7 @@
    "notes": "PROTÉGÉ au NJ — prise et possession interdites en tout temps (N.J.A.C. 7:25-6.13). Ne pas cibler ; prise accidentelle = remise à l'eau immédiate.",
    "status": "missing",
    "endemic": false,
-   "photo": null
+   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/Rt34_Enneacanthus-chaetodon.jpg"
   },
   {
    "rt_code": 35,
@@ -2395,7 +2395,7 @@
    "notes": "PROTÉGÉ au NJ — prise et possession interdites en tout temps (N.J.A.C. 7:25-6.13). Ne pas cibler ; prise accidentelle = remise à l'eau immédiate.",
    "status": "missing",
    "endemic": false,
-   "photo": null
+   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/Rt35_Enneacanthus-gloriosus.jpg"
   },
   {
    "rt_code": 36,
@@ -2479,7 +2479,7 @@
    "notes": "Hybride d'élevage (maskinongé tigré).",
    "status": "missing",
    "endemic": false,
-   "photo": null
+   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/Rt42_Esox-lucius-x-Esox-masquinongy.png"
   },
   {
    "rt_code": 43,
@@ -2527,7 +2527,7 @@
    "notes": "Cible micro des Pinelands.; PROTÉGÉ — menacé au Maine (1997). Ne pas cibler ; remise à l'eau immédiate si capture accidentelle.",
    "status": "missing",
    "endemic": false,
-   "photo": null
+   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/Rt46_Etheostoma-fusiforme-crop.jpg"
   },
   {
    "rt_code": 47,
@@ -2647,7 +2647,7 @@
    "notes": "Introduit.; Introduite.",
    "status": "missing",
    "endemic": false,
-   "photo": null
+   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/Rt56_Gambusia-affinis.jpg"
   },
   {
    "rt_code": 57,
@@ -2659,7 +2659,7 @@
    "notes": "Introduite (lutte anti-moustiques), rare/occasionnelle au NJ, statut « Uncertain/Unknown ». Micro fishing aux bords calmes.",
    "status": "missing",
    "endemic": false,
-   "photo": null
+   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/Rt57_Gambusia-holbrooki.jpg"
   },
   {
    "rt_code": 58,
@@ -2671,7 +2671,7 @@
    "notes": "INVASIVE — remise à l'eau interdite : ne pas relâcher vivant. Réglementé par le Règlement fédéral sur les espèces aquatiques envahissantes (DORS/2015-121) : possession transport et remise à l'eau de spécimens vivants interdits en Ontario. Absent de la liste d'interdiction de la Loi ontarienne de 2015 (vérifié 18 oct. 2026). Pas établie au Québec (espèce à surveiller — réseau de détection du Saint-Laurent) — vérifié le 21 oct. 2026.",
    "status": "missing",
    "endemic": false,
-   "photo": null
+   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/Rt58_Gymnocephalus-cernua-crop.jpg"
   },
   {
    "rt_code": 59,
@@ -2695,7 +2695,7 @@
    "notes": "PROTÉGÉ au NJ (espèce préoccupante, tables NJDEP) — prise interdite. Ne pas cibler ; prise accidentelle = remise à l'eau immédiate.; Présent en Pennsylvanie mais ABSENT du Québec : il compterait pour ta lifelist seulement, pas pour les 117.; Ver au fond dans les radiers à courant, fond propre (Thames, Grand). Nom français NatureServe (FR). Absent de la liste QC.",
    "status": "missing",
    "endemic": false,
-   "photo": null
+   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/Rt60_Hypentelium-nigricans.jpg"
   },
   {
    "rt_code": 61,
@@ -2719,7 +2719,7 @@
    "notes": "INVASIVE émergente au NJ (NJDEP). DESTRUCTION OBLIGATOIRE, ne jamais relâcher.",
    "status": "missing",
    "endemic": false,
-   "photo": null
+   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/Rt62_Hypophthalmichthys-nobilis.gif"
   },
   {
    "rt_code": 63,
@@ -2755,7 +2755,7 @@
    "notes": "PROTÉGÉ — en voie de disparition en Pennsylvanie (58 Pa. Code ch. 75). Ne pas cibler.; Préoccupante (LEP : — (populations Grands Lacs–Saint-Laurent : COSEPAC 2009 non en péril, non inscrites) ; Ontario : — (incertain : figurait comme Préoccupante sur la liste SARO transitoire de 2008, statut actuel non vérifié)). Photo rapide + remise à l'eau immédiate. Pêche de fond à la pâte ou au maïs, baies et bras morts (Thames, Sainte-Claire, ouest Érié). Seules les populations Saskatchewan–Nelson sont à l'annexe 1 LEP (Préoccupante). Ontario S3. Considéré indigène au lac Érié par le Canada (cryptogénique selon USGS).",
    "status": "missing",
    "endemic": false,
-   "photo": null
+   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/Rt65_Ictiobus-cyprinellus.png"
   },
   {
    "rt_code": 66,
@@ -2791,7 +2791,7 @@
    "notes": "Mentions historiques très rares (rivière Ohio) — présence actuelle douteuse.",
    "status": "missing",
    "endemic": false,
-   "photo": null
+   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/Rt68_Lepisosteus-platostomus-crop.jpg"
   },
   {
    "rt_code": 69,
@@ -2827,7 +2827,7 @@
    "notes": "Introduit.; Micro fishing au ver près des herbiers (rivière Canard, Essex). Population introduite : rivière Canard, comté d'Essex (Noltie 1990). NatureServe SNA. Nom français NatureServe (FR).",
    "status": "missing",
    "endemic": false,
-   "photo": null
+   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/Rt71_Lepomis-humilis.png"
   },
   {
    "rt_code": 72,
@@ -2839,7 +2839,7 @@
    "notes": "PROTÉGÉ — en voie de disparition en Pennsylvanie (58 Pa. Code ch. 75). Ne pas cibler. À ne pas confondre avec le crapet du Nord (L. peltastes), ta quête des 117.; À ne pas confondre avec le crapet du nord (Lepomis peltastes) de ta quête #104 : le crapet à longues oreilles du Massachusetts est L. megalotis.",
    "status": "missing",
    "endemic": false,
-   "photo": null
+   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/Rt72_Lepomis-megalotis.jpg"
   },
   {
    "rt_code": 73,
@@ -2851,7 +2851,7 @@
    "notes": "Introduit au Vermont.; Introduit.",
    "status": "missing",
    "endemic": false,
-   "photo": null
+   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/Rt73_Lepomis-microlophus.jpg"
   },
   {
    "rt_code": 74,
@@ -2887,7 +2887,7 @@
    "notes": "Nom français officiel non trouvé (absent de la liste QC, du registre COSEPAC et de NatureServe FR).; PROTÉGÉ — en voie de disparition en Pennsylvanie (58 Pa. Code ch. 75). Ne pas cibler.; Préoccupation particulière dans l'État de NY.",
    "status": "missing",
    "endemic": false,
-   "photo": null
+   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/Rt76_Lythrurus-umbratilis.jpg"
   },
   {
    "rt_code": 77,
@@ -2911,7 +2911,7 @@
    "notes": "Attention : le mulet perlé du Québec est Margariscus nachtriebi ; M. margarita est une espèce distincte, absente du Québec.; Au Québec, c'est le mulet perlé du NORD (M. nachtriebi) ; l'espèce des Alleghenies (M. margarita) n'y est pas (iPêche + iNaturalist, vérifié le 21 oct. 2026).; Au Québec, c'est le mulet perlé du NORD (M. nachtriebi) qui est présent ; l'espèce des Alleghenies (M. margarita) n'y est pas (iPêche + iNaturalist research-grade, vérifié le 21 oct. 2026).",
    "status": "missing",
    "endemic": false,
-   "photo": null
+   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/Rt78_Margariscus-margarita.jpg"
   },
   {
    "rt_code": 79,
@@ -2923,7 +2923,7 @@
    "notes": "Eaux douces côtières et tidales, grands bancs (fraie avril-août). Aucune restriction NJ 2026. Micro fishing en surface où les bancs circulent.",
    "status": "missing",
    "endemic": false,
-   "photo": null
+   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/Rt79_Menidia-beryllina.jpg"
   },
   {
    "rt_code": 80,
@@ -3031,7 +3031,7 @@
    "notes": "Visiteur estival des eaux tidales.",
    "status": "missing",
    "endemic": false,
-   "photo": null
+   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/Rt88_Mugil-cephalus-crop.jpg"
   },
   {
    "rt_code": 89,
@@ -3043,7 +3043,7 @@
    "notes": "Visiteur estival des eaux tidales.",
    "status": "missing",
    "endemic": false,
-   "photo": null
+   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/Rt89_Mugil-curema-crop.jpg"
   },
   {
    "rt_code": 90,
@@ -3079,7 +3079,7 @@
    "notes": "Ver au fond dans les fosses et radiers ; nids de gravier visibles au printemps. Nom français GBIF (données AFS) : « méné bâton ». Absent de la liste QC. Introduit dans le réseau de la rivière des Outaouais (Ontario).",
    "status": "missing",
    "endemic": false,
-   "photo": null
+   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/Rt92_Nocomis-micropogon.jpg"
   },
   {
    "rt_code": 93,
@@ -3091,7 +3091,7 @@
    "notes": "PROTÉGÉ au NJ (espèce préoccupante, tables NJDEP) — prise interdite. Ne pas cibler ; prise accidentelle = remise à l'eau immédiate.",
    "status": "missing",
    "endemic": false,
-   "photo": null
+   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/Rt93_Notropis-amoenus.jpg"
   },
   {
    "rt_code": 95,
@@ -3175,7 +3175,7 @@
    "notes": "Bassins Atlantique et Delaware, souvent commun. Secure/Stable — à ne pas confondre avec le méné élégant (préoccupation particulière). Micro fishing, zones calmes des ruisseaux.",
    "status": "missing",
    "endemic": false,
-   "photo": null
+   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/Rt101_Notropis-procne-crop.jpg"
   },
   {
    "rt_code": 102,
@@ -3223,7 +3223,7 @@
    "notes": "Non établie — ligne conservée pour mémoire. DOUTE incertain : ensemencé au Michigan en 1945 sans succès (USGS NAS), et l'identité même des poissons ensemencés est douteuse (possiblement des chinooks ou cohos mal identifiés).",
    "status": "missing",
    "endemic": false,
-   "photo": null
+   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/Rt105_Oncorhynchus-keta.jpg"
   },
   {
    "rt_code": 106,
@@ -3355,7 +3355,7 @@
    "notes": "Non établie — ligne conservée pour mémoire. DOUTE incertain : un seul spécimen ontarien connu (Long Point, lac Érié, 3 juill. 1974, ROM 30521), introduction accidentelle par eau de ballast, l'espèce ne se reproduit pas en eau douce (USGS NAS).",
    "status": "missing",
    "endemic": false,
-   "photo": null
+   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/Rt117_Platichthys-flesus-crop.jpg"
   },
   {
    "rt_code": 118,
@@ -3367,7 +3367,7 @@
    "notes": "DISPARUE — ligne conservée pour mémoire. COSEPAC Disparue (1987, confirmée 2000/2008/2019). Dernière mention canadienne en 1917, seulement 3 mentions vérifiées en Ontario. Récupération jugée non faisable.; Préoccupation particulière dans l'État de NY.; Réintroduit par la PFBC dans l'Ohio et l'Allegheny.",
    "status": "missing",
    "endemic": false,
-   "photo": null
+   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/Rt118_Polyodon-spathula.jpg"
   },
   {
    "rt_code": 119,
@@ -3427,7 +3427,7 @@
    "notes": "Introduit.",
    "status": "missing",
    "endemic": false,
-   "photo": null
+   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/Rt123_Rhodeus-sericeus-crop.jpg"
   },
   {
    "rt_code": 124,
@@ -3451,7 +3451,7 @@
    "notes": "Extirpé de Pennsylvanie : mentions historiques seulement (rivière Ohio).",
    "status": "missing",
    "endemic": false,
-   "photo": null
+   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/Rt126_Scaphirhynchus-platorynchus-crop.jpg"
   },
   {
    "rt_code": 127,
@@ -3463,7 +3463,7 @@
    "notes": "Visiteur estuarien estival.",
    "status": "missing",
    "endemic": false,
-   "photo": null
+   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/Rt127_Strongylura-marina.jpg"
   },
   {
    "rt_code": 128,
@@ -3475,7 +3475,7 @@
    "notes": "Visiteur tidal des estuaires.",
    "status": "missing",
    "endemic": false,
-   "photo": null
+   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/Rt128_Syngnathus-fuscus-crop.jpg"
   },
   {
    "rt_code": 129,
@@ -3487,7 +3487,7 @@
    "notes": "Petit poisson plat d'estuaire, fréquent sur les fonds vaseux tidaux.",
    "status": "missing",
    "endemic": false,
-   "photo": null
+   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/Rt129_Trinectes-maculatus-crop.jpg"
   },
   {
    "rt_code": 130,
@@ -3499,7 +3499,7 @@
    "notes": "Cible micro des Pinelands. Différent de ton umbre de vase (Umbra limi, #28).",
    "status": "missing",
    "endemic": false,
-   "photo": null
+   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/Rt130_Umbra-pygmaea.jpg"
   }
  ],
  "counts": {
@@ -3509,5 +3509,5 @@
   "missing_qc": 78,
   "missing_rt": 125
  },
- "version": "2026-12-07-r34"
+ "version": "2026-12-07-r36"
 }
