@@ -1191,18 +1191,18 @@ function filteredItems(gallery) {
 }
 function photoHTML(f, cls) {
   if (f.photo) return '<img class="photo ' + (cls || '') + '" src="' + f.photo + '" alt="' + esc(primaryName(f)) + '">';
-  return '<div class="placeholder"><img src="ozbak-logo.png" alt=""><span class="sci">' + esc(f.scientific) + '</span></div>';
+  return '<img class="photo mystery ' + (cls || '') + '" src="mystery-fish.png" alt="' + esc(primaryName(f)) + '">';
 }
 function cardHTML(f, gallery) {
   const isPending = f.status === 'pending';
   const badge = f.status === 'missing' ? codeBadge(f) : (isPending ? '?' : ('#' + f.num));
   const wlab = f.gallery === 'subspecies' ? (f.water || 'Freshwater') : (f.category || '—');
-  let h = '<div><button class="card' + (isPending ? ' unc' : '') + '" data-fish="' + f.id + '"><span class="ph">' + photoHTML(f) +
-    '<span class="badge' + (f.status === 'missing' ? ' ' + codeBadgeCls(f) : '') + '">' + badge + '</span>' + (f.photo ? '<span class="sci">' + esc(f.scientific) + '</span>' : '') +
+  let h = '<div' + (f.status === 'missing' ? ' class="mcell"' : '') + '><button class="card' + (isPending ? ' unc' : '') + (f.status === 'missing' ? ' missing' : '') + '" data-fish="' + f.id + '"><span class="ph">' + photoHTML(f) +
+    '<span class="badge' + (f.status === 'missing' ? ' ' + codeBadgeCls(f) : '') + '">' + badge + '</span>'  + '<span class="sci">' + esc(f.scientific) + '</span>' +
     (f.endemic ? '<span class="end-star">★</span>' : '') +
     (isPending ? '<span class="badge unc">' + esc(t('unconfirmed')) + '</span>' : '') +
     (gallery === 'missing' && f.priority ? '<span class="prio">' + esc(t('priority')) + '</span>' : '') + '</span>' +
-    '<span class="body" style="display:block"><span class="primary" style="display:block">' + esc(primaryName(f)) + '</span>' +
+    '<span class="body" style="' + (f.status === 'missing' ? 'display:flex;flex-direction:column;flex:1' : 'display:block') + '"><span class="primary" style="display:block">' + esc(primaryName(f)) + '</span>' +
     '<span class="secondary" style="display:block">' + esc(secondaryName(f)) + '</span>' +
     '<span class="foot"><span class="water' + (wlab === 'Saltwater' ? ' salt' : '') + '">' + esc(wlab) + '</span>' +
     '<span class="place">' + esc(placeLabel(f)) + '</span></span></span></button>';
@@ -1212,7 +1212,7 @@ function cardHTML(f, gallery) {
 function rowHTML(f, gallery) {
   const isPending = f.status === 'pending';
   const badge = f.status === 'missing' ? codeBadge(f) : (isPending ? '?' : ('#' + f.num));
-  const thumb = f.photo ? '<img class="thumb" src="' + f.photo + '" alt="">' : '<span class="thumb ph"><img src="ozbak-logo.png" alt=""></span>';
+  const thumb = f.photo ? '<img class="thumb" src="' + f.photo + '" alt="">' : '<span class="thumb ph"><img src="mystery-fish.png" alt=""></span>';
   let h = '<div><button class="rowcard" data-fish="' + f.id + '">' + thumb +
     '<span class="mid"><span class="primary">' + esc(primaryName(f)) + '</span><br><span class="sci">' + esc(f.scientific) + '</span><br>' +
     '<span class="sub">' + esc([placeLabel(f), f.date, isPending ? t('unconfirmed') : ''].filter(Boolean).join(' • ')) + '</span></span>' +

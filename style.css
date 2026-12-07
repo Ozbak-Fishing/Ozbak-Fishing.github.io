@@ -106,6 +106,14 @@ main{max-width:1150px;margin:0 auto;padding:20px 16px 40px}
 .card:hover{box-shadow:0 4px 16px rgba(0,67,147,.15)}
 .card .ph{position:relative;aspect-ratio:4/3;background:var(--blue-pale);overflow:hidden}
 .card .ph img.photo{width:100%;height:100%;object-fit:cover;display:block}
+/* Cartes Manquants uniformes (7 déc. 2026, prototype validé par Ozbak) : zone image
+   fixe et dessin entier visible (contain), hauteurs égales, Transfer aligné. */
+.mcell{display:flex;flex-direction:column}
+.mcell .card{flex:1;display:flex;flex-direction:column}
+.card.missing .ph{display:block;background:#fff}
+.card.missing .ph img.photo{object-fit:contain}
+.card.missing .ph img.photo.mystery{background:linear-gradient(160deg,#eef4fc,#d7e6f8)}
+.card.missing .foot{margin-top:auto;padding-top:9px}
 .placeholder{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;
   background:linear-gradient(160deg,#eef4fc,#d7e6f8);color:var(--blue);padding:10px;text-align:center}
 .placeholder img{width:74px;height:74px;border-radius:14px;opacity:.9;object-fit:cover}
