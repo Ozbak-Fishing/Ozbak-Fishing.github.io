@@ -251,7 +251,7 @@ function parseLocation(loc) {
 }
 const primaryName = (f) => (lang === 'fr' ? (f.name_fr || f.name_en) : (f.name_en || f.name_fr)) || f.scientific || '';
 const secondaryName = (f) => (lang === 'fr' ? (f.name_en || '') : (f.name_fr || ''));
-const placeLabel = (f) => [f.country, f.place].filter(Boolean).join(' · ') || (f.country || f.place || '');
+const placeLabel = (f) => [countryLabel(f), f.place].filter(Boolean).join(' · ') || '';
 const nextNum = (gallery) => state.fish.filter((f) => f.gallery === gallery && f.status === 'caught').reduce((m, f) => Math.max(m, f.num || 0), 0) + 1;
 
 /* ---------------- Supabase client (REST + Auth, no SDK) ---------------- */
@@ -303,15 +303,16 @@ function mapSpeciesRow(r) {
 }
 function mapMissingRow(r) {
   const m = /^\[([^\]]+)\]\s*/.exec(r.french_name || '');
+  /* Regions the species occurs in (Supabase column `regions`, comma
+     separated). Fallback Québec when the column is not filled yet. */
+  const regions = r.regions ? String(r.regions).split(',').map((s) => s.trim()).filter(Boolean) : ['Québec'];
+  const countries = countriesFor(regions);
   return {
     id: 'dbm-' + r.id, dbId: r.id, num: null, quest: m ? m[1] : '', gallery: 'missing', category: 'Freshwater', water: 'Freshwater',
     name_en: r.english_name || '', name_fr: m ? String(r.french_name).slice(m[0].length) : (r.french_name || ''),
-    scientific: r.scientific_name || '', family: r.family || '', date: '', country: 'Canada', place: '',
+    scientific: r.scientific_name || '', family: r.family || '', date: '', country: countries[0] || '', countries, place: '',
     notes: '', photo: r.image_url || null, inaturalist: '', status: 'missing', priority: !!r.is_priority,
-    suggested_place: '', when: '',
-    /* Regions the species occurs in (Supabase column `regions`, comma
-       separated). Fallback Québec when the column is not filled yet. */
-    regions: r.regions ? String(r.regions).split(',').map((s) => s.trim()).filter(Boolean) : ['Québec']
+    suggested_place: '', when: '', regions
   };
 }
 /* Road-trip missing species (table missing_rt): same shape as a QC quest,
@@ -319,13 +320,14 @@ function mapMissingRow(r) {
    (qcCount, via missingAll) would count them. The quest field carries
    the Rt code, so the shared number sort works on both galleries. */
 function mapMissingRtRow(r) {
+  const regions = r.regions ? String(r.regions).split(',').map((s) => s.trim()).filter(Boolean) : [];
+  const countries = countriesFor(regions);
   return {
     id: 'dbr-' + r.id, dbId: r.id, num: null, quest: String(r.rt_code), gallery: 'missing_rt', category: 'Freshwater', water: 'Freshwater',
     name_en: r.name_en || '', name_fr: r.name_fr || '',
-    scientific: r.scientific_name || '', family: r.family || '', date: '', country: 'Usa', place: '',
+    scientific: r.scientific_name || '', family: r.family || '', date: '', country: countries[0] || '', countries, place: '',
     notes: r.notes || '', photo: r.photo || null, inaturalist: '', status: 'missing', priority: false,
-    suggested_place: '', when: '', endemic: !!r.is_endemic,
-    regions: r.regions ? String(r.regions).split(',').map((s) => s.trim()).filter(Boolean) : []
+    suggested_place: '', when: '', endemic: !!r.is_endemic, regions
   };
 }
 /* Pending catches published on the site as "Unconfirmed": same columns as
@@ -763,25 +765,31 @@ function seedFromData(data) {
     status: 'caught', suggested_place: '', when: '', endemic: !!x.endemic
   }));
   push(data.main, 'main'); push(data.subspecies, 'subspecies'); push(data.hybrids, 'hybrids');
-  (data.missing_qc || []).forEach((x, i) => fish.push({
-    id: 'missing-' + i + '-' + slug(x.scientific), dbId: null, num: null, quest: x.quest_num || '',
-    gallery: 'missing', category: 'Freshwater', water: 'Freshwater', name_en: x.name_en || '', name_fr: x.name_fr || '',
-    scientific: x.scientific || '', family: x.family || '', date: '', country: 'Canada', place: '',
-    notes: x.notes || '', photo: x.photo || null, inaturalist: '', status: 'missing', priority: !!x.priority,
-    suggested_place: x.suggested_place || '', when: x.when || '',
-    regions: x.regions ? String(x.regions).split(',').map((s) => s.trim()).filter(Boolean) : ['Québec']
-  }));
+  (data.missing_qc || []).forEach((x, i) => {
+    const regions = x.regions ? String(x.regions).split(',').map((s) => s.trim()).filter(Boolean) : ['Québec'];
+    const countries = countriesFor(regions);
+    fish.push({
+      id: 'missing-' + i + '-' + slug(x.scientific), dbId: null, num: null, quest: x.quest_num || '',
+      gallery: 'missing', category: 'Freshwater', water: 'Freshwater', name_en: x.name_en || '', name_fr: x.name_fr || '',
+      scientific: x.scientific || '', family: x.family || '', date: '', country: countries[0] || '', countries, place: '',
+      notes: x.notes || '', photo: x.photo || null, inaturalist: '', status: 'missing', priority: !!x.priority,
+      suggested_place: x.suggested_place || '', when: x.when || '', regions
+    });
+  });
   /* Road-trip missing species (data.json missing_rt): same shape as a QC
      quest, gallery 'missing_rt' — never 'missing', or the Québec counter
      (qcCount, via missingAll) would count them. */
-  (data.missing_rt || []).forEach((x, i) => fish.push({
-    id: 'missing-rt-' + i + '-' + slug(x.scientific), dbId: null, num: null, quest: String(x.rt_code),
-    gallery: 'missing_rt', category: 'Freshwater', water: 'Freshwater', name_en: x.name_en || '', name_fr: x.name_fr || '',
-    scientific: x.scientific || '', family: x.family || '', date: '', country: 'Usa', place: '',
-    notes: x.notes || '', photo: x.photo || null, inaturalist: '', status: 'missing', priority: false,
-    suggested_place: '', when: '', endemic: !!x.endemic,
-    regions: x.regions ? String(x.regions).split(',').map((s) => s.trim()).filter(Boolean) : []
-  }));
+  (data.missing_rt || []).forEach((x, i) => {
+    const regions = x.regions ? String(x.regions).split(',').map((s) => s.trim()).filter(Boolean) : [];
+    const countries = countriesFor(regions);
+    fish.push({
+      id: 'missing-rt-' + i + '-' + slug(x.scientific), dbId: null, num: null, quest: String(x.rt_code),
+      gallery: 'missing_rt', category: 'Freshwater', water: 'Freshwater', name_en: x.name_en || '', name_fr: x.name_fr || '',
+      scientific: x.scientific || '', family: x.family || '', date: '', country: countries[0] || '', countries, place: '',
+      notes: x.notes || '', photo: x.photo || null, inaturalist: '', status: 'missing', priority: false,
+      suggested_place: '', when: '', endemic: !!x.endemic, regions
+    });
+  });
   return { fish };
 }
 function saveState() {
@@ -1075,6 +1083,12 @@ const GAL_DESC = { main: 'gal_main_d', subspecies: 'gal_sub_d', hybrids: 'gal_hy
 /* The 11 regions of the road-trip checklist (French labels, used by the
    region filter on the unified Missing page and by the regions data). */
 const REGIONS = ['Québec', 'Ontario', 'New Jersey', 'Maine', 'Vermont', 'New York', 'Pennsylvanie', 'Connecticut', 'Massachusetts', 'New Hampshire', 'Rhode Island'];
+/* Pays de chaque région : une fiche peut avoir plusieurs pays, comme elle a
+   plusieurs régions (Québec/Ontario -> Canada, les 9 États -> Usa). Une future
+   région de voyage (Travel) devra ajouter son pays ici. */
+const REGION_COUNTRY = { 'Québec': 'Canada', 'Ontario': 'Canada', 'New Jersey': 'Usa', 'New York': 'Usa', 'Pennsylvanie': 'Usa', 'Connecticut': 'Usa', 'Massachusetts': 'Usa', 'Rhode Island': 'Usa', 'Maine': 'Usa', 'Vermont': 'Usa', 'New Hampshire': 'Usa' };
+const countriesFor = (regions) => [...new Set((regions || []).map((r) => REGION_COUNTRY[r]).filter(Boolean))];
+const countryLabel = (f) => (f.countries && f.countries.length ? f.countries : [f.country]).filter(Boolean).join(', ');
 let galFilters = { q: '', family: '', type: '', country: '', place: '', year: '', region: '', sort: 'number', dir: 'desc' };
 function galleryItems(gallery) {
   if (gallery === 'missing') return missingUnified();
@@ -1086,7 +1100,7 @@ function galleryHTML(gallery) {
   const items = galleryItems(gallery);
   const fams = [...new Set(items.map((f) => f.family).filter(Boolean))].sort();
   const types = [...new Set(items.map((f) => f.category).filter(Boolean))].sort();
-  const countries = [...new Set(items.map((f) => f.country).filter(Boolean))].sort();
+  const countries = [...new Set(items.flatMap((f) => f.countries || [f.country]).filter(Boolean))].sort();
   const places = [...new Set(items.filter((f) => !galFilters.country || f.country === galFilters.country).map((f) => f.place).filter(Boolean))].sort();
   const years = [...new Set(items.map((f) => (f.date || '').slice(0, 4)).filter(Boolean))].sort().reverse();
   const opt = (vals, allLabel) => '<option value="">' + esc(allLabel) + '</option>' + vals.map((v) => '<option value="' + esc(v) + '">' + esc(v) + '</option>').join('');
@@ -1168,7 +1182,7 @@ function filteredItems(gallery) {
     if (gallery !== 'missing' && galFilters.year && (f.date || '').slice(0, 4) !== galFilters.year) return false;
     if (galFilters.family && f.family !== galFilters.family) return false;
     if (galFilters.type && f.category !== galFilters.type) return false;
-    if (galFilters.country && f.country !== galFilters.country) return false;
+    if (galFilters.country && !(f.countries || [f.country]).includes(galFilters.country)) return false;
     if (galFilters.place && f.place !== galFilters.place) return false;
     /* Region filter, Missing page only: a fiche appears under each of its
        regions (QC quests carry Québec + the road-trip regions where the
@@ -1286,7 +1300,7 @@ function openPopup(id) {
   let captureRows = '';
   if (isMissing) {
     captureRows =
-      '<div><dt>' + esc(t('country')) + ':</dt><dd>' + esc(f.country || '—') + '</dd></div>' +
+      '<div><dt>' + esc(t('country')) + ':</dt><dd>' + esc(countryLabel(f) || '—') + '</dd></div>' +
       ((f.regions || []).length ? '<div><dt>' + esc(t('regions')) + ':</dt><dd>' + esc(f.regions.join(', ')) + '</dd></div>' : '') +
       (f.suggested_place ? '<div><dt>' + esc(t('suggested_place')) + ':</dt><dd>' + esc(f.suggested_place) + '</dd></div>' : '') +
       (f.when ? '<div><dt>' + esc(t('when')) + ':</dt><dd>' + esc(f.when) + '</dd></div>' : '');
