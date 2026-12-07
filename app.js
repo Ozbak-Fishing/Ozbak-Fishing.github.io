@@ -351,11 +351,14 @@ async function fetchLiveDataset() {
   let gb = [];
   try { gb = await sbGet('/rest/v1/guestbook?select=*&approved=eq.true&order=created_at.desc'); } catch (e) { gb = []; }
   const mapGb = (r) => ({ id: r.id, name: r.name || '', message: r.message || '', contact: r.contact || '', created_at: r.created_at || '' });
-  state.guestbook = (gb || []).map(mapGb);
+  /* A message whose deletion is still queued must not resurrect from the
+     live copy while its delete waits to sync (same rule as fish deletes). */
+  const gbDeleted = new Set((state.outbox || []).filter((o) => o.kind === 'guestbookDelete').map((o) => String(o.dbId)));
+  state.guestbook = (gb || []).map(mapGb).filter((g) => !gbDeleted.has(String(g.id)));
   if (session && adminVerified) {
     try {
       const pend = await sbGet('/rest/v1/guestbook?select=*&approved=eq.false&order=created_at.asc', session.access_token);
-      state.guestbookPending = (pend || []).map(mapGb);
+      state.guestbookPending = (pend || []).map(mapGb).filter((g) => !gbDeleted.has(String(g.id)));
     } catch (e) { /* moderation list stays as-is */ }
   }
   try {
@@ -1540,6 +1543,12 @@ function adminHTML() {
       '<span><button class="btn small" data-approve-gb="' + g.id + '">' + esc(t('gb_approve')) + '</button> ' +
       '<button class="btn small danger" data-delete-gb="' + g.id + '">' + esc(t('delete_btn')) + '</button></span></div>').join('')
     : '<p class="small">' + esc(t('gb_pending_empty')) + '</p>';
+  /* Published messages: same delete button as the moderation list, so an
+     approved message can be removed later if needed. */
+  const gbApprovedList = (state.guestbook || []).length
+    ? state.guestbook.map((g) => '<div class="pending-item"><span><b>' + esc(g.name || t('gb_anon')) + '</b>' + (g.contact ? ' · ' + esc(g.contact) : '') + '<br><span class="small">' + esc(g.message) + '</span></span>' +
+      '<span><button class="btn small danger" data-delete-gb-pub="' + g.id + '">' + esc(t('delete_btn')) + '</button></span></div>').join('')
+    : '';
   return '<h1 style="color:var(--blue)">' + esc(t('admin_title')) + '</h1><div id="adminMsg"></div>' +
     '<div class="panel"><h3>' + esc(t('signed_in_as')) + '</h3><p>' + esc(session ? session.email || '' : '') + '</p>' +
     '<button class="btn ghost" id="signOutBtn">' + esc(t('sign_out')) + '</button></div>' +
@@ -1566,7 +1575,7 @@ function adminHTML() {
     '<div class="panel"><h3>📖 ' + esc(t('gb_admin_title')) + '</h3>' +
     '<p>' + esc(t('gb_visits')) + ' : <b>' + (typeof state.visits === 'number' ? state.visits : '—') + '</b></p>' +
     '<h3 style="margin-top:14px">' + esc(t('gb_pending_title')) + ' (' + (state.guestbookPending || []).length + ')</h3>' + gbPendingList +
-    '<p class="small">' + esc(t('gb_approved_count')) + ' : ' + (state.guestbook || []).length + '</p></div>' +
+    '<h3 style="margin-top:14px">' + esc(t('gb_approved_count')) + ' (' + (state.guestbook || []).length + ')</h3>' + gbApprovedList + '</div>' +
     '<div class="panel"><h3 id="formTitle">' + esc(t('add_title')) + '</h3>' +
     '<label>' + esc(t('edit_existing')) + '</label><select id="editSelect"><option value="">' + esc(t('choose_fish')) + '</option>' + editOptions + '</select>' +
     '<form id="fishForm"><div class="form-grid">' +
@@ -1819,6 +1828,12 @@ function wireAdmin() {
   document.querySelectorAll('[data-delete-gb]').forEach((b) => b.addEventListener('click', () => {
     const id = b.getAttribute('data-delete-gb');
     state.guestbookPending = (state.guestbookPending || []).filter((x) => String(x.id) !== String(id));
+    queueOp({ kind: 'guestbookDelete', dbId: id });
+    saveState(); render();
+  }));
+  document.querySelectorAll('[data-delete-gb-pub]').forEach((b) => b.addEventListener('click', () => {
+    const id = b.getAttribute('data-delete-gb-pub');
+    state.guestbook = (state.guestbook || []).filter((x) => String(x.id) !== String(id));
     queueOp({ kind: 'guestbookDelete', dbId: id });
     saveState(); render();
   }));
