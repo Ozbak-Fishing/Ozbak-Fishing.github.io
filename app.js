@@ -1281,7 +1281,7 @@ function openPopup(id) {
     : (isPending ? esc(primaryName(f)) : ('#' + f.num + ' ' + esc(primaryName(f))));
   const waterLabel = f.gallery === 'subspecies' ? (f.water || 'Freshwater') : (f.category || '—');
   const big = f.photo ? '<img class="bigphoto" src="' + f.photo + '" alt="' + esc(primaryName(f)) + '">'
-    : '<div class="placeholder bigplaceholder"><img src="ozbak-logo.png" alt=""><span class="sci">' + esc(f.scientific) + '</span></div>';
+    : '<img class="bigphoto" src="mystery-fish.png" alt="' + esc(primaryName(f)) + '">';
   let captureRows = '';
   if (isMissing) {
     captureRows =
@@ -1305,7 +1305,7 @@ function openPopup(id) {
     '<div><h3>' + esc(t('capture')) + '</h3><dl>' + captureRows + '</dl>' +
     (f.inaturalist ? '<p><a href="' + esc(f.inaturalist) + '" target="_blank" rel="noopener">' + esc(t('inat')) + '</a></p>' : '') +
     '</div></div>' +
-    (f.notes ? '<h3 style="margin-top:16px">' + esc(t('notes')) + '</h3><p class="notes">' + esc(f.notes) + '</p>' : '') +
+    (f.notes && !isMissing ? '<h3 style="margin-top:16px">' + esc(t('notes')) + '</h3><p class="notes">' + esc(f.notes) + '</p>' : '') +
     (isPending ? '<p class="unconfirmed-note">' + esc(t('unconfirmed_note')) + '</p>' : '') +
     '<button class="share-btn" id="shareBtn">↗ ' + esc(t('share')) + '</button>' +
     (isMissing ? '' : '<button class="share-btn" id="cardBtn" style="margin-left:8px">🃏 ' + esc(t('card_btn')) + '</button>') +
