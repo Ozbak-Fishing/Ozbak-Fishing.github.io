@@ -212,6 +212,9 @@ textarea{min-height:74px;resize:vertical}
 .pending-item{display:flex;justify-content:space-between;gap:10px;align-items:center;
   border:1px solid var(--border);border-radius:10px;padding:10px 14px;margin-top:8px;flex-wrap:wrap}
 .small{font-size:.86rem;color:var(--muted)}
+.gb-msg{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:12px 14px;margin-top:10px}
+.gb-msg .gb-meta{font-size:.86rem;color:var(--muted);margin-bottom:4px}
+.gb-msg p{margin:0;line-height:1.5}
 
 /* ----- home carousels (Latest catches + Priority quests) ----- */
 .carousel{overflow:hidden;margin-top:16px;border-radius:14px;touch-action:pan-y;cursor:grab}

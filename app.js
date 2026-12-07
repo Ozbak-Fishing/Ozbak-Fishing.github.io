@@ -111,7 +111,14 @@ const T = {
     source_bundled: 'Bundled copy in the app (the live data could not be reached)', refresh_btn: 'Reload data from Supabase',
     missing_admin_note: 'Admin is unlocked: you can transfer a missing species you caught from the Missing QC gallery.',
     home_admin_note: 'Admin: add a fish to my lifelist',
-    required: 'English, French and scientific names are required.'
+    required: 'English, French and scientific names are required.',
+    gb_title: 'Guestbook', gb_intro: 'Leave a message for Ozbak — it will be published once he approves it.',
+    gb_name: 'Your name (optional)', gb_message: 'Your message', gb_contact: 'Your Instagram / Facebook (optional)',
+    gb_send: 'Send', gb_sent: 'Thank you! Your message will be published once approved.',
+    gb_empty: 'No message yet — be the first to sign!', gb_anon: 'Anonymous',
+    gb_msg_required: 'Write a message first.', gb_error: 'Could not send the message — try again later.',
+    gb_admin_title: 'Guestbook', gb_visits: 'Visits', gb_pending_title: 'Messages awaiting approval',
+    gb_approve: 'Approve', gb_pending_empty: 'No message awaiting approval.', gb_approved_count: 'Published messages'
   },
   fr: {
     nav_home: 'Accueil', nav_main: 'Espèces principales', nav_sub: 'Sous-espèces et variants', nav_hyb: 'Hybrides',
@@ -200,7 +207,14 @@ const T = {
     source_bundled: "Copie intégrée à l'app (données en direct injoignables)", refresh_btn: 'Recharger les données depuis Supabase',
     missing_admin_note: 'Admin déverrouillé : tu peux transférer une espèce manquante que tu as prise depuis la galerie Manquants QC.',
     home_admin_note: 'Admin : ajouter un poisson à ma lifelist',
-    required: 'Les noms anglais, français et scientifique sont obligatoires.'
+    required: 'Les noms anglais, français et scientifique sont obligatoires.',
+    gb_title: "Livre d'or", gb_intro: "Laisse un message pour Ozbak — il sera publié après son approbation.",
+    gb_name: 'Ton nom (facultatif)', gb_message: 'Ton message', gb_contact: 'Ton Instagram / Facebook (facultatif)',
+    gb_send: 'Envoyer', gb_sent: 'Merci ! Ton message sera publié après validation.',
+    gb_empty: 'Aucun message pour l’instant — sois le premier à signer !', gb_anon: 'Anonyme',
+    gb_msg_required: 'Écris un message d’abord.', gb_error: "Impossible d'envoyer le message — réessaie plus tard.",
+    gb_admin_title: "Livre d'or", gb_visits: 'Visites', gb_pending_title: 'Messages en attente d’approbation',
+    gb_approve: 'Approuver', gb_pending_empty: 'Aucun message en attente.', gb_approved_count: 'Messages publiés'
   }
 };
 const t = (k) => (T[lang] && T[lang][k]) || T.en[k] || k;
@@ -331,7 +345,38 @@ async function fetchLiveDataset() {
     const trow = (meta || []).find((m) => m.key === 'stat_targets');
     serverTargets = trow && trow.value ? trow.value : null;
   } catch (e) { /* app_meta unavailable: keep the local markers */ }
+  /* Guestbook: approved messages are public (anon SELECT). Unapproved
+     ones only reach an admin (the anon policy hides them), so the
+     moderation list is fetched with the admin token when signed in. */
+  let gb = [];
+  try { gb = await sbGet('/rest/v1/guestbook?select=*&approved=eq.true&order=created_at.desc'); } catch (e) { gb = []; }
+  const mapGb = (r) => ({ id: r.id, name: r.name || '', message: r.message || '', contact: r.contact || '', created_at: r.created_at || '' });
+  state.guestbook = (gb || []).map(mapGb);
+  if (session && adminVerified) {
+    try {
+      const pend = await sbGet('/rest/v1/guestbook?select=*&approved=eq.false&order=created_at.asc', session.access_token);
+      state.guestbookPending = (pend || []).map(mapGb);
+    } catch (e) { /* moderation list stays as-is */ }
+  }
+  try {
+    const vs = await sbGet('/rest/v1/visit_stats?select=total&id=eq.1');
+    if (Array.isArray(vs) && vs[0] && typeof vs[0].total === 'number') state.visits = vs[0].total;
+  } catch (e) { /* counter stays as-is */ }
   return { fish: species.map(mapSpeciesRow).concat((pend || []).map(mapPendingRow)).concat(missing.map(mapMissingRow)) };
+}
+
+/* ----- visitor counter (one counted visit per device per day) -----
+   A device holding an admin session never counts (the owner browsing his
+   own site is not a visitor). The RPC bumps the single visit_stats row;
+   the total is shown only in the Admin panel, never on the public site. */
+async function countVisit() {
+  try {
+    if (session || adminUnlocked) return;
+    const key = 'ozbakVisitDay';
+    if (localStorage.getItem(key) === todayLocalISO()) return;
+    const r = await fetchT(SB_URL + '/rest/v1/rpc/bump_visits', { method: 'POST', headers: sbHeaders() }, 9000);
+    if (r.ok) { localStorage.setItem(key, todayLocalISO()); if (typeof state.visits === 'number') state.visits += 1; }
+  } catch (e) { /* offline: the visit simply is not counted */ }
 }
 
 /* ----- auth (Supabase Auth, email + password) ----- */
@@ -588,6 +633,10 @@ async function executeOp(op) {
        cleanup below is then never attempted). */
     await sbWrite('DELETE', '/rest/v1/species?id=eq.' + op.dbId, null);
     if (op.photoFile) await deletePhotoFile(op.photoFile);
+  } else if (op.kind === 'guestbookApprove') {
+    await sbWrite('PATCH', '/rest/v1/guestbook?id=eq.' + op.dbId, { approved: true });
+  } else if (op.kind === 'guestbookDelete') {
+    await sbWrite('DELETE', '/rest/v1/guestbook?id=eq.' + op.dbId, null);
   }
 }
 /* Best-effort photo cleanup, only after the row is gone. Any failure is
@@ -686,7 +735,7 @@ function seedFromData(data) {
 }
 function saveState() {
   if (!state) return;
-  const payload = (fish) => JSON.stringify({ fish, pending: state.pending, outbox: state.outbox, syncMode: state.syncMode, syncError: state.syncError || null });
+  const payload = (fish) => JSON.stringify({ fish, pending: state.pending, outbox: state.outbox, syncMode: state.syncMode, syncError: state.syncError || null, guestbook: state.guestbook || [], guestbookPending: state.guestbookPending || [], visits: state.visits });
   try { localStorage.setItem(LS_KEY, payload(state.fish)); return; } catch (e) { /* fall through to the trimmed retry */ }
   /* Trimmed retry: pending catches and outbox ops (with their photos) are
      essential and are kept whole; only the re-fetchable dataset cache is
@@ -707,11 +756,11 @@ async function initApp() {
   let stored = null;
   try { const raw = localStorage.getItem(LS_KEY); if (raw) stored = JSON.parse(raw); } catch (e) {}
   if (stored && Array.isArray(stored.fish)) {
-    state = { fish: stored.fish, pending: stored.pending || [], outbox: stored.outbox || [], syncMode: stored.syncMode || 'wifi', dataSource: 'cache', syncError: stored.syncError || null };
+    state = { fish: stored.fish, pending: stored.pending || [], outbox: stored.outbox || [], syncMode: stored.syncMode || 'wifi', dataSource: 'cache', syncError: stored.syncError || null, guestbook: stored.guestbook || [], guestbookPending: stored.guestbookPending || [], visits: typeof stored.visits === 'number' ? stored.visits : null };
   } else {
     let mode = 'wifi';
     try { const v1 = JSON.parse(localStorage.getItem('ozbakAppV1') || 'null'); if (v1 && v1.syncMode) mode = v1.syncMode; } catch (e) {}
-    state = { fish: [], pending: [], outbox: [], syncMode: mode, dataSource: 'bundled', syncError: null };
+    state = { fish: [], pending: [], outbox: [], syncMode: mode, dataSource: 'bundled', syncError: null, guestbook: [], guestbookPending: [], visits: null };
     try {
       const data = await (await fetch('data.json')).json();
       state.fish = seedFromData(data).fish;
@@ -720,6 +769,7 @@ async function initApp() {
   saveState();
   try { await refreshDataset(); saveState(); } catch (e) { /* offline: keep cache/bundled */ }
   render();
+  countVisit();
   const m = location.hash.match(/fish=([^&]+)/);
   if (m) openPopup(decodeURIComponent(m[1]));
   restoreSession();
@@ -744,7 +794,7 @@ function applyStaticI18n() {
 function updateAdminBadge() {
   const b = document.getElementById('adminBadge');
   if (!b) return;
-  const n = state ? (state.pending.length + state.fish.filter((f) => f.status === 'pending').length + state.outbox.length) : 0;
+  const n = state ? (state.pending.length + state.fish.filter((f) => f.status === 'pending').length + (state.guestbookPending || []).length + state.outbox.length) : 0;
   const due = n === 0 && state && backupDue();
   b.hidden = n === 0 && !due;
   b.textContent = n > 0 ? String(n) : (due ? '•' : '');
@@ -770,7 +820,7 @@ function render() {
   stopCarousels();
   applyStaticI18n(); setActiveNav(); updateAdminBadge();
   const v = $('#view');
-  if (route.name === 'home') { v.innerHTML = homeHTML(); v.querySelectorAll('[data-fish]').forEach((el) => el.addEventListener('click', () => openPopup(el.getAttribute('data-fish')))); initCarousels(v); }
+  if (route.name === 'home') { v.innerHTML = homeHTML(); v.querySelectorAll('[data-fish]').forEach((el) => el.addEventListener('click', () => openPopup(el.getAttribute('data-fish')))); initCarousels(v); const gf = $('#gbForm'); if (gf) gf.addEventListener('submit', submitGuestbook); }
   else if (route.name === 'gallery') { v.innerHTML = galleryHTML(route.gallery); wireGallery(route.gallery); }
   else if (route.name === 'stats') { v.innerHTML = statsPageHTML(); }
   else if (route.name === 'admin') { v.innerHTML = adminHTML(); wireAdmin(); }
@@ -922,7 +972,42 @@ function homeHTML() {
     carouselHTML(latest.map((f) => carCardHTML(f)).join('')) + '</section>' +
     (prios.length ? '<section class="section"><h2>' + esc(t('prio_title')) + '</h2>' +
       carouselHTML(prios.map((f) => carCardHTML(f)).join('')) + '</section>' : '') +
-    '<section class="section stats-teaser"><a class="btn" href="#" data-go="stats">📊 ' + esc(t('stats_open')) + '</a></section>';
+    '<section class="section stats-teaser"><a class="btn" href="#" data-go="stats">📊 ' + esc(t('stats_open')) + '</a></section>' +
+    guestbookHTML();
+}
+
+/* ----- guestbook (public form + approved messages) ----- */
+function guestbookHTML() {
+  const items = state.guestbook || [];
+  const list = items.length
+    ? items.map((g) => '<div class="gb-msg"><div class="gb-meta"><b>' + esc(g.name || t('gb_anon')) + '</b>' + (g.created_at ? ' · ' + esc(g.created_at.slice(0, 10)) : '') + (g.contact ? ' · ' + esc(g.contact) : '') + '</div><p>' + esc(g.message) + '</p></div>').join('')
+    : '<p class="small">' + esc(t('gb_empty')) + '</p>';
+  return '<section class="section"><h2>📖 ' + esc(t('gb_title')) + '</h2><p class="lead">' + esc(t('gb_intro')) + '</p>' +
+    '<form id="gbForm"><label>' + esc(t('gb_name')) + '</label><input id="gbName" maxlength="80">' +
+    '<label>' + esc(t('gb_message')) + ' *</label><textarea id="gbMessage" required maxlength="1000"></textarea>' +
+    '<label>' + esc(t('gb_contact')) + '</label><input id="gbContact" maxlength="120" placeholder="Instagram / Facebook">' +
+    '<div style="margin-top:10px"><button class="btn" type="submit">' + esc(t('gb_send')) + '</button></div>' +
+    '<div id="gbMsg" style="margin-top:8px"></div></form>' +
+    '<div style="margin-top:16px">' + list + '</div></section>';
+}
+async function submitGuestbook(e) {
+  e.preventDefault();
+  const msg = ($('#gbMessage') || {}).value || '';
+  const box = $('#gbMsg');
+  if (!msg.trim()) { if (box) box.innerHTML = '<div class="warn">' + esc(t('gb_msg_required')) + '</div>'; return; }
+  const btn = e.target.querySelector('button[type=submit]');
+  if (btn) btn.disabled = true;
+  try {
+    /* Anonymous insert: the policy only accepts rows with approved=false,
+       which the column default provides — never send approved ourselves. */
+    const r = await fetchT(SB_URL + '/rest/v1/guestbook', { method: 'POST', headers: sbHeaders(), body: JSON.stringify({ name: ($('#gbName').value || '').trim() || null, message: msg.trim(), contact: ($('#gbContact').value || '').trim() || null }) }, 12000);
+    if (!r.ok) throw new Error('guestbook ' + r.status);
+    if (box) box.innerHTML = '<div class="ok">' + esc(t('gb_sent')) + '</div>';
+    e.target.reset();
+  } catch (err) {
+    if (box) box.innerHTML = '<div class="warn">' + esc(t('gb_error')) + '</div>';
+  }
+  if (btn) btn.disabled = false;
 }
 
 /* ----- gallery ----- */
@@ -1443,6 +1528,13 @@ function adminHTML() {
       '<span><button class="btn small" data-confirm-pending="' + f.id + '">' + esc(t('confirm_btn')) + '</button> ' +
       '<button class="btn small danger" data-delete-pending="' + f.id + '">' + esc(t('delete_btn')) + '</button></span></div>').join('')
     : '<p class="small">' + esc(t('pending_empty')) + '</p>';
+  /* Guestbook moderation: messages awaiting approval (admin token read),
+     plus the visit counter — Admin-only, never shown on the public site. */
+  const gbPendingList = (state.guestbookPending || []).length
+    ? state.guestbookPending.map((g) => '<div class="pending-item"><span><b>' + esc(g.name || t('gb_anon')) + '</b>' + (g.contact ? ' · ' + esc(g.contact) : '') + '<br><span class="small">' + esc(g.message) + '</span></span>' +
+      '<span><button class="btn small" data-approve-gb="' + g.id + '">' + esc(t('gb_approve')) + '</button> ' +
+      '<button class="btn small danger" data-delete-gb="' + g.id + '">' + esc(t('delete_btn')) + '</button></span></div>').join('')
+    : '<p class="small">' + esc(t('gb_pending_empty')) + '</p>';
   return '<h1 style="color:var(--blue)">' + esc(t('admin_title')) + '</h1><div id="adminMsg"></div>' +
     '<div class="panel"><h3>' + esc(t('signed_in_as')) + '</h3><p>' + esc(session ? session.email || '' : '') + '</p>' +
     '<button class="btn ghost" id="signOutBtn">' + esc(t('sign_out')) + '</button></div>' +
@@ -1466,6 +1558,10 @@ function adminHTML() {
     '</div><p class="small">' + esc(t('goals_note')) + '</p>' +
     '<button class="btn" id="goalsSaveBtn" type="button">' + esc(t('save_btn')) + '</button></div>' +
     '<div class="panel"><h3>' + esc(t('pending_title')) + ' (' + state.pending.length + ')</h3>' + pendingList + '</div>' +
+    '<div class="panel"><h3>📖 ' + esc(t('gb_admin_title')) + '</h3>' +
+    '<p>' + esc(t('gb_visits')) + ' : <b>' + (typeof state.visits === 'number' ? state.visits : '—') + '</b></p>' +
+    '<h3 style="margin-top:14px">' + esc(t('gb_pending_title')) + ' (' + (state.guestbookPending || []).length + ')</h3>' + gbPendingList +
+    '<p class="small">' + esc(t('gb_approved_count')) + ' : ' + (state.guestbook || []).length + '</p></div>' +
     '<div class="panel"><h3 id="formTitle">' + esc(t('add_title')) + '</h3>' +
     '<label>' + esc(t('edit_existing')) + '</label><select id="editSelect"><option value="">' + esc(t('choose_fish')) + '</option>' + editOptions + '</select>' +
     '<form id="fishForm"><div class="form-grid">' +
@@ -1619,7 +1715,7 @@ function wireAdmin() {
       e.preventDefault();
       const btn = $('#loginBtn'); if (btn) btn.disabled = true;
       const ok = await sbSignIn($('#loginEmail').value.trim(), $('#loginPass').value);
-      if (ok) loginError = '';
+      if (ok) { loginError = ''; try { await refreshDataset(); saveState(); } catch (e) {} }
       render();
       if (ok) processOutbox(false);
     });
@@ -1705,6 +1801,20 @@ function wireAdmin() {
     state.fish = state.fish.filter((x) => x.id !== f.id);
     if (f.dbId) queueOp({ kind: 'deletePending', dbId: f.dbId, photoFile: storageFileNameFromUrl(f.photo) });
     else state.outbox = state.outbox.filter((o) => !(o.kind === 'insertPending' && o.localId === f.id));
+    saveState(); render();
+  }));
+  document.querySelectorAll('[data-approve-gb]').forEach((b) => b.addEventListener('click', () => {
+    const id = b.getAttribute('data-approve-gb');
+    const g = (state.guestbookPending || []).find((x) => String(x.id) === String(id));
+    state.guestbookPending = (state.guestbookPending || []).filter((x) => String(x.id) !== String(id));
+    if (g) state.guestbook = [g].concat(state.guestbook || []);
+    queueOp({ kind: 'guestbookApprove', dbId: id });
+    saveState(); render();
+  }));
+  document.querySelectorAll('[data-delete-gb]').forEach((b) => b.addEventListener('click', () => {
+    const id = b.getAttribute('data-delete-gb');
+    state.guestbookPending = (state.guestbookPending || []).filter((x) => String(x.id) !== String(id));
+    queueOp({ kind: 'guestbookDelete', dbId: id });
     saveState(); render();
   }));
   document.querySelectorAll('[data-remove-op]').forEach((b) => b.addEventListener('click', () => {
