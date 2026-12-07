@@ -828,8 +828,9 @@ function render() {
   stopCarousels();
   applyStaticI18n(); setActiveNav(); updateAdminBadge();
   const v = $('#view');
-  if (route.name === 'home') { v.innerHTML = homeHTML(); v.querySelectorAll('[data-fish]').forEach((el) => el.addEventListener('click', () => openPopup(el.getAttribute('data-fish')))); initCarousels(v); const gf = $('#gbForm'); if (gf) gf.addEventListener('submit', submitGuestbook); }
+  if (route.name === 'home') { v.innerHTML = homeHTML(); v.querySelectorAll('[data-fish]').forEach((el) => el.addEventListener('click', () => openPopup(el.getAttribute('data-fish')))); initCarousels(v); }
   else if (route.name === 'gallery') { v.innerHTML = galleryHTML(route.gallery); wireGallery(route.gallery); }
+  else if (route.name === 'guestbook') { v.innerHTML = guestbookHTML(); const gf = $('#gbForm'); if (gf) gf.addEventListener('submit', submitGuestbook); }
   else if (route.name === 'stats') { v.innerHTML = statsPageHTML(); }
   else if (route.name === 'admin') { v.innerHTML = adminHTML(); wireAdmin(); }
   window.scrollTo(0, 0);
@@ -980,8 +981,7 @@ function homeHTML() {
     carouselHTML(latest.map((f) => carCardHTML(f)).join('')) + '</section>' +
     (prios.length ? '<section class="section"><h2>' + esc(t('prio_title')) + '</h2>' +
       carouselHTML(prios.map((f) => carCardHTML(f)).join('')) + '</section>' : '') +
-    '<section class="section stats-teaser"><a class="btn" href="#" data-go="stats">📊 ' + esc(t('stats_open')) + '</a></section>' +
-    guestbookHTML();
+    '<section class="section stats-teaser"><a class="btn" href="#" data-go="stats">📊 ' + esc(t('stats_open')) + '</a> <a class="btn" href="#" data-go="guestbook">📖 ' + esc(t('gb_title')) + '</a></section>';
 }
 
 /* ----- guestbook (public form + approved messages) ----- */
@@ -2001,7 +2001,7 @@ document.addEventListener('click', (e) => {
   const nav = e.target.closest('a[data-nav]');
   if (nav) { e.preventDefault(); const n = nav.getAttribute('data-nav'); go(n === 'home' ? { name: 'home' } : n === 'admin' ? { name: 'admin' } : { name: 'gallery', gallery: n }); return; }
   const g = e.target.closest('[data-go]');
-  if (g) { e.preventDefault(); const n = g.getAttribute('data-go'); go(n === 'admin' ? { name: 'admin' } : n === 'stats' ? { name: 'stats' } : n === 'home' ? { name: 'home' } : { name: 'gallery', gallery: n }); return; }
+  if (g) { e.preventDefault(); const n = g.getAttribute('data-go'); go(n === 'admin' ? { name: 'admin' } : n === 'stats' ? { name: 'stats' } : n === 'guestbook' ? { name: 'guestbook' } : n === 'home' ? { name: 'home' } : { name: 'gallery', gallery: n }); return; }
   const qr = e.target.closest('[data-qr]');
   if (qr) { e.preventDefault(); openQr(); }
 });
