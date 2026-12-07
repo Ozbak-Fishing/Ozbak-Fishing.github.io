@@ -115,6 +115,13 @@ main{max-width:1150px;margin:0 auto;padding:20px 16px 40px}
 .badge{position:absolute;top:10px;left:10px;z-index:2;background:var(--blue);color:#fff;
   font-weight:800;border-radius:999px;padding:4px 11px;font-size:.85rem}
 .badge.unc{left:auto;right:10px;background:#E8B84B;color:#072036}
+/* Code badges for missing fish: Qc = blue, Rt = green (one species = one
+   code, decided 3 Dec 2026). */
+.badge.qc{background:var(--blue)}
+.badge.rt{background:#2E7D32}
+.count.rt{background:#e6f4ea;color:#1d6b34}
+.rowcard .right .num.qc{color:var(--blue)}
+.rowcard .right .num.rt{color:#2E7D32}
 .prio{position:absolute;top:10px;right:10px;z-index:2;background:#f5a623;color:#fff;
   font-weight:800;border-radius:999px;padding:4px 11px;font-size:.8rem}
 .card.unc{border:2px solid #E8B84B}

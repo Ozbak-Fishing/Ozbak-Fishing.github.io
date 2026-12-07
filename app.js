@@ -26,7 +26,7 @@ let editId = null;           // fish id being edited
 const T = {
   en: {
     nav_home: 'Home', nav_main: 'Main species', nav_sub: 'Subspecies and variants', nav_hyb: 'Hybrids',
-    nav_missing: 'Missing QC', nav_admin: 'Admin',
+    nav_missing: 'Missing', nav_admin: 'Admin',
     footer_text: 'Ozbak — Lifelist · Catch & release',
     hero_title: 'Ozbak — Lifelist',
     hero_intro: "I'm Ozbak, a lifelister from Montréal (Anjou), Québec. I fish from shore, almost always catch & release, and I keep track of every species I catch.",
@@ -62,7 +62,8 @@ const T = {
     gal_main_d: 'My main collection of caught fish species.',
     gal_sub_d: 'Subspecies and variants I have caught.',
     gal_hyb_d: 'Hybrids I have caught.',
-    gal_missing_d: 'Fish of Québec I have not caught yet.',
+    gal_missing_d: 'Fish I have not caught yet — in Québec and on road trips.',
+    miss_qc: 'Québec', miss_rt: 'Road trip', all_regions: 'All regions', regions: 'Regions',
     transfer: 'Transfer (I caught it!)',
     admin_title: 'Admin',
     login_title: 'Admin login',
@@ -98,7 +99,7 @@ const T = {
     unconfirmed: 'Unconfirmed',
     unconfirmed_note: 'Identification awaiting confirmation — the number and species may still change.',
     saved_pending: 'Saved as pending — no number, shown as "Unconfirmed" on the site until confirmed.',
-    saved_caught: 'Saved and published with #', transferred: 'Transferred! It left Missing QC.',
+    saved_caught: 'Saved and published with #', transferred: 'Transferred! It left Missing.',
     updated: 'Fish updated.',
     family_required: 'Family is required — the species table refuses a fish without one.',
     confirm_queued: 'Confirmation already queued — it will go through once sync clears.',
@@ -109,7 +110,7 @@ const T = {
     deleted_msg: 'Fish deleted.',
     data_source: 'Data source', source_live: 'Supabase — live data', source_cache: 'Saved copy on this device (the live data could not be reached)',
     source_bundled: 'Bundled copy in the app (the live data could not be reached)', refresh_btn: 'Reload data from Supabase',
-    missing_admin_note: 'Admin is unlocked: you can transfer a missing species you caught from the Missing QC gallery.',
+    missing_admin_note: 'Admin is unlocked: you can transfer a missing species you caught from the Missing gallery.',
     home_admin_note: 'Admin: add a fish to my lifelist',
     required: 'English, French and scientific names are required.',
     gb_title: 'Guestbook', gb_intro: 'Leave a message for Ozbak — it will be published once he approves it.',
@@ -122,7 +123,7 @@ const T = {
   },
   fr: {
     nav_home: 'Accueil', nav_main: 'Espèces principales', nav_sub: 'Sous-espèces et variants', nav_hyb: 'Hybrides',
-    nav_missing: 'Manquants QC', nav_admin: 'Admin',
+    nav_missing: 'Manquants', nav_admin: 'Admin',
     footer_text: 'Ozbak — Lifelist · Remise à l’eau',
     hero_title: 'Ozbak — Lifelist',
     hero_intro: "Je suis Ozbak, un lifelister de Montréal (Anjou), au Québec. Je pêche du bord, presque toujours en remise à l'eau, et je note chaque espèce que je capture.",
@@ -158,7 +159,8 @@ const T = {
     gal_main_d: 'Ma collection principale d’espèces de poissons capturées.',
     gal_sub_d: 'Sous-espèces et variants que j’ai capturés.',
     gal_hyb_d: 'Hybrides que j’ai capturés.',
-    gal_missing_d: 'Les poissons du Québec que je n’ai pas encore capturés.',
+    gal_missing_d: 'Les poissons que je n’ai pas encore capturés — au Québec et en road trip.',
+    miss_qc: 'Québec', miss_rt: 'Road trip', all_regions: 'Toutes les régions', regions: 'Régions',
     transfer: 'Transférer (je l’ai pris !)',
     admin_title: 'Admin',
     login_title: 'Connexion admin',
@@ -194,7 +196,7 @@ const T = {
     unconfirmed: 'Non confirmé',
     unconfirmed_note: 'Identification en attente de confirmation — le numéro et l’espèce peuvent encore changer.',
     saved_pending: "Enregistré en attente — pas de numéro, affiché « Non confirmé » sur le site jusqu'à confirmation.",
-    saved_caught: 'Enregistré et publié avec le #', transferred: 'Transféré ! Il a quitté les Manquants QC.',
+    saved_caught: 'Enregistré et publié avec le #', transferred: 'Transféré ! Il a quitté les Manquants.',
     updated: 'Poisson mis à jour.',
     family_required: 'La famille est obligatoire — la table des prises refuse un poisson sans famille.',
     confirm_queued: 'Confirmation déjà en attente — elle partira quand la synchro se débloque.',
@@ -205,7 +207,7 @@ const T = {
     deleted_msg: 'Poisson effacé.',
     data_source: 'Source des données', source_live: 'Supabase — données en direct', source_cache: "Copie enregistrée sur cet appareil (données en direct injoignables)",
     source_bundled: "Copie intégrée à l'app (données en direct injoignables)", refresh_btn: 'Recharger les données depuis Supabase',
-    missing_admin_note: 'Admin déverrouillé : tu peux transférer une espèce manquante que tu as prise depuis la galerie Manquants QC.',
+    missing_admin_note: 'Admin déverrouillé : tu peux transférer une espèce manquante que tu as prise depuis la galerie Manquants.',
     home_admin_note: 'Admin : ajouter un poisson à ma lifelist',
     required: 'Les noms anglais, français et scientifique sont obligatoires.',
     gb_title: "Livre d'or", gb_intro: "Laisse un message pour Ozbak — il sera publié après son approbation.",
@@ -306,7 +308,24 @@ function mapMissingRow(r) {
     name_en: r.english_name || '', name_fr: m ? String(r.french_name).slice(m[0].length) : (r.french_name || ''),
     scientific: r.scientific_name || '', family: r.family || '', date: '', country: '', place: '',
     notes: '', photo: r.image_url || null, inaturalist: '', status: 'missing', priority: !!r.is_priority,
-    suggested_place: '', when: ''
+    suggested_place: '', when: '',
+    /* Regions the species occurs in (Supabase column `regions`, comma
+       separated). Fallback Québec when the column is not filled yet. */
+    regions: r.regions ? String(r.regions).split(',').map((s) => s.trim()).filter(Boolean) : ['Québec']
+  };
+}
+/* Road-trip missing species (table missing_rt): same shape as a QC quest,
+   but gallery 'missing_rt' — NEVER 'missing', or the Québec counter
+   (qcCount, via missingAll) would count them. The quest field carries
+   the Rt code, so the shared number sort works on both galleries. */
+function mapMissingRtRow(r) {
+  return {
+    id: 'dbr-' + r.id, dbId: r.id, num: null, quest: String(r.rt_code), gallery: 'missing_rt', category: '', water: '',
+    name_en: r.name_en || '', name_fr: r.name_fr || '',
+    scientific: r.scientific_name || '', family: r.family || '', date: '', country: '', place: '',
+    notes: r.notes || '', photo: r.photo || null, inaturalist: '', status: 'missing', priority: false,
+    suggested_place: '', when: '', endemic: !!r.is_endemic,
+    regions: r.regions ? String(r.regions).split(',').map((s) => s.trim()).filter(Boolean) : []
   };
 }
 /* Pending catches published on the site as "Unconfirmed": same columns as
@@ -338,6 +357,10 @@ async function fetchLiveDataset() {
      exist on an old deploy: an empty list then, never a crash). */
   let pend = [];
   try { pend = await sbGet('/rest/v1/pending_species?select=*'); } catch (e) { pend = []; }
+  /* Road-trip missing species: if the table does not exist yet (before the
+     SQL runs), an empty list — never a crash, like pending. */
+  let rt = [];
+  try { rt = await sbGet('/rest/v1/missing_rt?select=*'); } catch (e) { rt = []; }
   try {
     const meta = await sbGet('/rest/v1/app_meta?select=*');
     const row = (meta || []).find((m) => m.key === 'last_backup');
@@ -365,7 +388,7 @@ async function fetchLiveDataset() {
     const vs = await sbGet('/rest/v1/visit_stats?select=total&id=eq.1');
     if (Array.isArray(vs) && vs[0] && typeof vs[0].total === 'number') state.visits = vs[0].total;
   } catch (e) { /* counter stays as-is */ }
-  return { fish: species.map(mapSpeciesRow).concat((pend || []).map(mapPendingRow)).concat(missing.map(mapMissingRow)) };
+  return { fish: species.map(mapSpeciesRow).concat((pend || []).map(mapPendingRow)).concat(missing.map(mapMissingRow)).concat(rt.map(mapMissingRtRow)) };
 }
 
 /* ----- visitor counter (one counted visit per device per day) -----
@@ -510,14 +533,14 @@ function queueInsert(localFish, opts) {
   const snap = Object.assign({}, localFish);
   const photoDataUrl = isDataUrl(snap.photo) ? snap.photo : null;
   if (photoDataUrl) snap.photo = null;
-  queueOp({ kind: 'insert', localId: localFish.id, fish: snap, photoDataUrl, transferDbId: opts.transferDbId || null, insertedDbId: null });
+  queueOp({ kind: 'insert', localId: localFish.id, fish: snap, photoDataUrl, transferDbId: opts.transferDbId || null, transferTable: opts.transferTable || 'missing_species', insertedDbId: null });
 }
 function queueInsertPending(localFish, opts) {
   opts = opts || {};
   const snap = Object.assign({}, localFish);
   const photoDataUrl = isDataUrl(snap.photo) ? snap.photo : null;
   if (photoDataUrl) snap.photo = null;
-  queueOp({ kind: 'insertPending', localId: localFish.id, fish: snap, photoDataUrl, transferDbId: opts.transferDbId || null, insertedDbId: null });
+  queueOp({ kind: 'insertPending', localId: localFish.id, fish: snap, photoDataUrl, transferDbId: opts.transferDbId || null, transferTable: opts.transferTable || 'missing_species', insertedDbId: null });
 }
 function queueUpdate(fish, snap, photoDataUrl, shiftOps) {
   (shiftOps || []).forEach((op) => state.outbox.push(op));
@@ -582,7 +605,9 @@ async function executeOp(op) {
         saveState(); // remember the insert succeeded before the transfer delete runs
       }
     }
-    if (op.transferDbId) await sbWrite('DELETE', '/rest/v1/missing_species?id=eq.' + op.transferDbId, null);
+    /* Transfer: delete the source missing row — from missing_species for a
+       QC quest, from missing_rt for a road-trip species. */
+    if (op.transferDbId) await sbWrite('DELETE', '/rest/v1/' + (op.transferTable || 'missing_species') + '?id=eq.' + op.transferDbId, null);
   } else if (op.kind === 'update') {
     const f = Object.assign({}, op.fish);
     if (op.photoDataUrl) f.photo = await uploadPhoto(op.photoDataUrl);
@@ -610,7 +635,9 @@ async function executeOp(op) {
         saveState();
       }
     }
-    if (op.transferDbId) await sbWrite('DELETE', '/rest/v1/missing_species?id=eq.' + op.transferDbId, null);
+    /* Transfer: delete the source missing row — from missing_species for a
+       QC quest, from missing_rt for a road-trip species. */
+    if (op.transferDbId) await sbWrite('DELETE', '/rest/v1/' + (op.transferTable || 'missing_species') + '?id=eq.' + op.transferDbId, null);
   } else if (op.kind === 'confirmPending') {
     /* Confirmation moves a pending row to the species table: insert first
        (recorded in insertedDbId so a retry never duplicates it), then
@@ -700,7 +727,11 @@ async function refreshDataset() {
      live copy while its delete waits to sync. */
   const pendingDeletes = new Set(state.outbox.filter((o) => o.kind === 'delete').map((o) => o.dbId));
   const pendingPendingDeletes = new Set(state.outbox.filter((o) => o.kind === 'deletePending').map((o) => o.dbId));
-  state.fish = live.fish.filter((f) => !pendingDeletes.has(f.dbId) && !(f.status === 'pending' && pendingPendingDeletes.has(f.dbId))).concat(unsynced);
+  /* A missing fish whose transfer is still queued must not resurrect from
+     the live copy while its delete waits to sync (QC and Rt alike: the
+     transfer op carries the source table in transferTable). */
+  const pendingTransfers = new Set(state.outbox.filter((o) => o.transferDbId).map((o) => String(o.transferDbId)));
+  state.fish = live.fish.filter((f) => !pendingDeletes.has(f.dbId) && !(f.status === 'pending' && pendingPendingDeletes.has(f.dbId)) && !(f.status === 'missing' && pendingTransfers.has(String(f.dbId)))).concat(unsynced);
   state.dataSource = 'live';
   /* The shared backup marker wins when it is the newest: one backup on any
      device clears the reminder dot on every device. */
@@ -737,7 +768,19 @@ function seedFromData(data) {
     gallery: 'missing', category: '', water: '', name_en: x.name_en || '', name_fr: x.name_fr || '',
     scientific: x.scientific || '', family: x.family || '', date: '', country: '', place: '',
     notes: x.notes || '', photo: x.photo || null, inaturalist: '', status: 'missing', priority: !!x.priority,
-    suggested_place: x.suggested_place || '', when: x.when || ''
+    suggested_place: x.suggested_place || '', when: x.when || '',
+    regions: x.regions ? String(x.regions).split(',').map((s) => s.trim()).filter(Boolean) : ['Québec']
+  }));
+  /* Road-trip missing species (data.json missing_rt): same shape as a QC
+     quest, gallery 'missing_rt' — never 'missing', or the Québec counter
+     (qcCount, via missingAll) would count them. */
+  (data.missing_rt || []).forEach((x, i) => fish.push({
+    id: 'missing-rt-' + i + '-' + slug(x.scientific), dbId: null, num: null, quest: String(x.rt_code),
+    gallery: 'missing_rt', category: '', water: '', name_en: x.name_en || '', name_fr: x.name_fr || '',
+    scientific: x.scientific || '', family: x.family || '', date: '', country: '', place: '',
+    notes: x.notes || '', photo: x.photo || null, inaturalist: '', status: 'missing', priority: false,
+    suggested_place: '', when: '', endemic: !!x.endemic,
+    regions: x.regions ? String(x.regions).split(',').map((s) => s.trim()).filter(Boolean) : []
   }));
   return { fish };
 }
@@ -785,6 +828,13 @@ async function initApp() {
 }
 const caught = (gallery) => state.fish.filter((f) => f.gallery === gallery && f.status === 'caught');
 const missingAll = () => state.fish.filter((f) => f.gallery === 'missing' && f.status === 'missing');
+const missingRtAll = () => state.fish.filter((f) => f.gallery === 'missing_rt' && f.status === 'missing');
+/* The unified Missing gallery: QC quests + road-trip species. */
+const missingUnified = () => missingAll().concat(missingRtAll());
+/* Code badge for a missing fish: « Qc 8 » (blue) or « Rt 97 » (green) —
+   one species = one code, decided 3 Dec 2026. */
+const codeBadge = (f) => (f.gallery === 'missing_rt' ? 'Rt ' : 'Qc ') + (f.quest || '');
+const codeBadgeCls = (f) => f.gallery === 'missing_rt' ? 'rt' : 'qc';
 
 /* ---------------- rendering ---------------- */
 function setActiveNav() {
@@ -897,9 +947,9 @@ function statsPageHTML() {
 let carouselCleanups = [];
 function stopCarousels() { carouselCleanups.forEach((fn) => { try { fn(); } catch (e) {} }); carouselCleanups = []; }
 function carCardHTML(f) {
-  const badge = f.status === 'missing' ? ('★ #' + esc(f.quest)) : ('#' + f.num);
+  const badge = f.status === 'missing' ? codeBadge(f) : ('#' + f.num);
   const sub = f.status === 'missing' ? f.scientific : (f.date || '');
-  return '<button class="car-card" data-fish="' + f.id + '"><span class="car-ph">' + photoHTML(f) + '<span class="badge">' + badge + '</span></span>' +
+  return '<button class="car-card" data-fish="' + f.id + '"><span class="car-ph">' + photoHTML(f) + '<span class="badge' + (f.status === 'missing' ? ' ' + codeBadgeCls(f) : '') + '">' + badge + '</span></span>' +
     '<span class="car-body"><span class="primary">' + esc(primaryName(f)) + '</span><span class="car-sub">' + esc(sub || '') + '</span></span></button>';
 }
 function carouselHTML(cardsHtml) {
@@ -951,6 +1001,7 @@ function initCarousels(root) {
 }
 /* ----- priority quests: the owner's star toggle (admin, option B) ----- */
 function togglePriority(f) {
+  if (f.gallery !== 'missing') return; // priorities are QC quests only
   const val = !f.priority;
   if (val && state.fish.filter((x) => x.status === 'missing' && x.priority).length >= 5) { alert(t('prio_full')); return; }
   f.priority = val;
@@ -959,7 +1010,7 @@ function togglePriority(f) {
   closePopup(); render();
 }
 function homeHTML() {
-  const cM = caught('main').length, cS = caught('subspecies').length, cH = caught('hybrids').length, cQ = missingAll().length;
+  const cM = caught('main').length, cS = caught('subspecies').length, cH = caught('hybrids').length, cQ = missingAll().length + missingRtAll().length;
   const latest = state.fish.filter((f) => f.status === 'caught').slice()
     .sort((a, b) => (b.date || '').localeCompare(a.date || '') || ((b.num || 0) - (a.num || 0))).slice(0, 5);
   const prios = missingAll().filter((f) => f.priority)
@@ -970,7 +1021,7 @@ function homeHTML() {
     '<a class="pill" href="#" data-go="main">' + cM + ' Main species</a>' +
     '<a class="pill" href="#" data-go="subspecies">' + cS + ' Subspecies and variants</a>' +
     '<a class="pill" href="#" data-go="hybrids">' + cH + ' Hybrids</a>' +
-    '<a class="pill secondary" href="#" data-go="missing">' + cQ + ' Missing QC</a></div>' +
+    '<a class="pill secondary" href="#" data-go="missing">' + cQ + ' Missing</a></div>' +
     '<div class="socials"><span style="align-self:center;font-weight:700;color:var(--blue)">' + esc(t('follow')) + ' :</span>' +
     '<a href="https://www.youtube.com/@Ozbak-fishing" target="_blank" rel="noopener">YouTube</a><a href="https://www.instagram.com/ozbak.fishing/" target="_blank" rel="noopener">Instagram</a><a href="https://www.facebook.com/profile.php?id=61596772891004" target="_blank" rel="noopener">Facebook</a><a href="https://www.inaturalist.org/people/6703182" target="_blank" rel="noopener">iNaturalist</a></div>' +
     '<div class="qr-block"><button type="button" class="qr-btn" data-qr aria-label="QR code — https://ozbak-fishing.github.io/"><img src="qr-site.svg" alt="QR code — https://ozbak-fishing.github.io/"></button>' +
@@ -1021,9 +1072,12 @@ async function submitGuestbook(e) {
 /* ----- gallery ----- */
 const GAL_TITLE = { main: 'nav_main', subspecies: 'nav_sub', hybrids: 'nav_hyb', missing: 'nav_missing' };
 const GAL_DESC = { main: 'gal_main_d', subspecies: 'gal_sub_d', hybrids: 'gal_hyb_d', missing: 'gal_missing_d' };
-let galFilters = { q: '', family: '', type: '', country: '', place: '', year: '', sort: 'number', dir: 'desc' };
+/* The 11 regions of the road-trip checklist (French labels, used by the
+   region filter on the unified Missing page and by the regions data). */
+const REGIONS = ['Québec', 'Ontario', 'New Jersey', 'Maine', 'Vermont', 'New York', 'Pennsylvanie', 'Connecticut', 'Massachusetts', 'New Hampshire', 'Rhode Island'];
+let galFilters = { q: '', family: '', type: '', country: '', place: '', year: '', region: '', sort: 'number', dir: 'desc' };
 function galleryItems(gallery) {
-  if (gallery === 'missing') return missingAll();
+  if (gallery === 'missing') return missingUnified();
   /* Unconfirmed catches sit in their gallery too (badged), ahead of the
      confirmed ones — they never count in the counters or the stats. */
   return caught(gallery).concat(state.fish.filter((f) => f.gallery === gallery && f.status === 'pending'));
@@ -1036,13 +1090,15 @@ function galleryHTML(gallery) {
   const places = [...new Set(items.filter((f) => !galFilters.country || f.country === galFilters.country).map((f) => f.place).filter(Boolean))].sort();
   const years = [...new Set(items.map((f) => (f.date || '').slice(0, 4)).filter(Boolean))].sort().reverse();
   const opt = (vals, allLabel) => '<option value="">' + esc(allLabel) + '</option>' + vals.map((v) => '<option value="' + esc(v) + '">' + esc(v) + '</option>').join('');
-  return '<div class="gal-head"><h1>' + esc(t(GAL_TITLE[gallery])) + '</h1><p>' + esc(t(GAL_DESC[gallery])) + '</p></div>' +
+  return '<div class="gal-head"><h1>' + esc(t(GAL_TITLE[gallery])) + '</h1><p>' + esc(t(GAL_DESC[gallery])) + '</p>' +
+    (gallery === 'missing' ? '<p><span class="count">' + missingAll().length + ' ' + esc(t('miss_qc')) + '</span> <span class="count rt">' + missingRtAll().length + ' ' + esc(t('miss_rt')) + '</span></p>' : '') + '</div>' +
     (gallery === 'missing' && adminUnlocked ? '<div class="ok">' + esc(t('missing_admin_note')) + '</div>' : '') +
     '<div class="toolbar"><input type="search" id="gq" placeholder="' + esc(t('search_ph')) + '" value="' + esc(galFilters.q) + '">' +
     '<div class="row"><select id="gfam">' + opt(fams, t('all_families')) + '</select>' +
     '<select id="gtype">' + opt(types, t('all_types')) + '</select>' +
     '<select id="gcountry">' + opt(countries, t('all_countries')) + '</select>' +
     '<select id="gplace">' + opt(places, t('all_places')) + '</select>' +
+    (gallery === 'missing' ? '<select id="gregion">' + opt(REGIONS, t('all_regions')) + '</select>' : '') +
     (gallery === 'missing' ? '' : '<select id="gyear">' + opt(years, t('all_years')) + '</select>') +
     '<select id="gsort"><option value="number">' + esc(t('sort_number')) + '</option><option value="name">' + esc(t('sort_name')) + '</option><option value="family">' + esc(t('sort_family')) + '</option></select>' +
     '<button id="gdir" type="button"></button></div>' +
@@ -1089,7 +1145,7 @@ async function doBackup(btn) {
   try {
     const files = [{ name: 'ozbak-data.json', data: new TextEncoder().encode(JSON.stringify({ exported_at: new Date().toISOString(), fish: state.fish, pending: state.pending }, null, 2)) }];
     const urls = new Map();
-    state.fish.forEach((f) => { if (f.photo && f.photo.indexOf('http') === 0) urls.set(f.photo, (f.gallery === 'missing' ? 'illustrations/' : 'photos/') + zipFileName(f.photo)); });
+    state.fish.forEach((f) => { if (f.photo && f.photo.indexOf('http') === 0) urls.set(f.photo, ((f.gallery === 'missing' || f.gallery === 'missing_rt') ? 'illustrations/' : 'photos/') + zipFileName(f.photo)); });
     for (const pair of urls) {
       try { const r = await fetch(pair[0]); if (r.ok) files.push({ name: pair[1], data: new Uint8Array(await r.arrayBuffer()) }); } catch (e) { /* unreachable photo: skipped, its URL stays in the JSON */ }
     }
@@ -1114,6 +1170,10 @@ function filteredItems(gallery) {
     if (galFilters.type && f.category !== galFilters.type) return false;
     if (galFilters.country && f.country !== galFilters.country) return false;
     if (galFilters.place && f.place !== galFilters.place) return false;
+    /* Region filter, Missing page only: a fiche appears under each of its
+       regions (QC quests carry Québec + the road-trip regions where the
+       species also occurs). */
+    if (gallery === 'missing' && galFilters.region && !(f.regions || []).includes(galFilters.region)) return false;
     return true;
   });
   const questNum = (f) => { const n = parseInt(f.quest, 10); return isNaN(n) ? 9999 : n; };
@@ -1121,8 +1181,8 @@ function filteredItems(gallery) {
   if (galFilters.sort === 'name') items.sort((a, b) => dirF * primaryName(a).localeCompare(primaryName(b)));
   else if (galFilters.sort === 'family') items.sort((a, b) => dirF * ((a.family || '').localeCompare(b.family || '') || (a.num || 0) - (b.num || 0)));
   else items.sort((a, b) => dirF * (gallery === 'missing' ? questNum(a) - questNum(b) || String(a.quest).localeCompare(String(b.quest)) : (a.num || 0) - (b.num || 0)));
-  /* Missing QC: the owner's priority quests always sit on top of the
-     gallery; the chosen sort still applies inside each group. */
+  /* Missing (QC priorities only): the owner's priority quests always sit
+     on top of the gallery; the chosen sort still applies inside each group. */
   if (gallery === 'missing') items = items.filter((f) => f.priority).concat(items.filter((f) => !f.priority));
   /* Unconfirmed catches always sit on top of their gallery, whatever the
      sort — they are the ones waiting for an identification. */
@@ -1135,10 +1195,10 @@ function photoHTML(f, cls) {
 }
 function cardHTML(f, gallery) {
   const isPending = f.status === 'pending';
-  const badge = gallery === 'missing' ? ('#' + esc(f.quest)) : (isPending ? '?' : ('#' + f.num));
+  const badge = f.status === 'missing' ? codeBadge(f) : (isPending ? '?' : ('#' + f.num));
   const wlab = f.gallery === 'subspecies' ? (f.water || 'Freshwater') : (f.category || '—');
   let h = '<div><button class="card' + (isPending ? ' unc' : '') + '" data-fish="' + f.id + '"><span class="ph">' + photoHTML(f) +
-    '<span class="badge">' + badge + '</span>' + (f.photo ? '<span class="sci">' + esc(f.scientific) + '</span>' : '') +
+    '<span class="badge' + (f.status === 'missing' ? ' ' + codeBadgeCls(f) : '') + '">' + badge + '</span>' + (f.photo ? '<span class="sci">' + esc(f.scientific) + '</span>' : '') +
     (f.endemic ? '<span class="end-star">★</span>' : '') +
     (isPending ? '<span class="badge unc">' + esc(t('unconfirmed')) + '</span>' : '') +
     (gallery === 'missing' && f.priority ? '<span class="prio">' + esc(t('priority')) + '</span>' : '') + '</span>' +
@@ -1151,12 +1211,12 @@ function cardHTML(f, gallery) {
 }
 function rowHTML(f, gallery) {
   const isPending = f.status === 'pending';
-  const badge = gallery === 'missing' ? ('#' + esc(f.quest)) : (isPending ? '?' : ('#' + f.num));
+  const badge = f.status === 'missing' ? codeBadge(f) : (isPending ? '?' : ('#' + f.num));
   const thumb = f.photo ? '<img class="thumb" src="' + f.photo + '" alt="">' : '<span class="thumb ph"><img src="ozbak-logo.png" alt=""></span>';
   let h = '<div><button class="rowcard" data-fish="' + f.id + '">' + thumb +
     '<span class="mid"><span class="primary">' + esc(primaryName(f)) + '</span><br><span class="sci">' + esc(f.scientific) + '</span><br>' +
     '<span class="sub">' + esc([placeLabel(f), f.date, isPending ? t('unconfirmed') : ''].filter(Boolean).join(' • ')) + '</span></span>' +
-    '<span class="right"><span class="num">' + badge + (f.endemic ? ' <span class="end-star">★</span>' : '') + '</span><br><span class="fam">' + esc(f.family) + '</span></span></button>';
+    '<span class="right"><span class="num' + (f.status === 'missing' ? ' ' + codeBadgeCls(f) : '') + '">' + badge + (f.endemic ? ' <span class="end-star">★</span>' : '') + '</span><br><span class="fam">' + esc(f.family) + '</span></span></button>';
   if (gallery === 'missing' && adminUnlocked) h += '<button class="transfer-btn" data-transfer="' + f.id + '">' + esc(t('transfer')) + '</button>';
   return h + '</div>';
 }
@@ -1172,7 +1232,7 @@ function drawGalleryResults(gallery) {
   box.querySelectorAll('[data-transfer]').forEach((el) => el.addEventListener('click', (e) => { e.stopPropagation(); startTransfer(el.getAttribute('data-transfer')); }));
 }
 function wireGallery(gallery) {
-  if (window._lastGal !== gallery) { galFilters = { q: '', family: '', type: '', country: '', place: '', sort: 'number', dir: gallery === 'missing' ? 'asc' : 'desc' }; window._lastGal = gallery; }
+  if (window._lastGal !== gallery) { galFilters = { q: '', family: '', type: '', country: '', place: '', year: '', region: '', sort: 'number', dir: gallery === 'missing' ? 'asc' : 'desc' }; window._lastGal = gallery; }
   const on = () => drawGalleryResults(gallery);
   if (galFilters.family) $('#gfam').value = galFilters.family;
   if (galFilters.type) $('#gtype').value = galFilters.type;
@@ -1197,6 +1257,10 @@ function wireGallery(gallery) {
   $('#gtype').addEventListener('change', (e) => { galFilters.type = e.target.value; on(); });
   if (countrySel) countrySel.addEventListener('change', (e) => { galFilters.country = e.target.value; refreshPlaces(); on(); });
   placeSel.addEventListener('change', (e) => { galFilters.place = e.target.value; on(); });
+  /* Region filter, Missing page only (a fiche appears under each of its
+     regions). The select only exists on that page. */
+  const regionSel = $('#gregion');
+  if (regionSel) { regionSel.value = galFilters.region || ''; regionSel.addEventListener('change', (e) => { galFilters.region = e.target.value; on(); }); }
   $('#gsort').addEventListener('change', (e) => { galFilters.sort = e.target.value; on(); });
   const dirBtn = $('#gdir');
   const setDirLabel = () => { dirBtn.textContent = t(galFilters.dir === 'desc' ? 'dir_desc' : 'dir_asc'); };
@@ -1213,7 +1277,7 @@ function openPopup(id) {
   if (!f) return;
   const isMissing = f.status === 'missing';
   const isPending = f.status === 'pending';
-  const title = isMissing ? ('#' + esc(f.quest) + ' · ' + esc(primaryName(f)))
+  const title = isMissing ? (codeBadge(f) + ' · ' + esc(primaryName(f)))
     : (isPending ? esc(primaryName(f)) : ('#' + f.num + ' ' + esc(primaryName(f))));
   const waterLabel = f.gallery === 'subspecies' ? (f.water || 'Freshwater') : (f.category || '—');
   const big = f.photo ? '<img class="bigphoto" src="' + f.photo + '" alt="' + esc(primaryName(f)) + '">'
@@ -1221,6 +1285,7 @@ function openPopup(id) {
   let captureRows = '';
   if (isMissing) {
     captureRows =
+      ((f.regions || []).length ? '<div><dt>' + esc(t('regions')) + ':</dt><dd>' + esc(f.regions.join(', ')) + '</dd></div>' : '') +
       (f.suggested_place ? '<div><dt>' + esc(t('suggested_place')) + ':</dt><dd>' + esc(f.suggested_place) + '</dd></div>' : '') +
       (f.when ? '<div><dt>' + esc(t('when')) + ':</dt><dd>' + esc(f.when) + '</dd></div>' : '');
   } else {
@@ -1244,7 +1309,7 @@ function openPopup(id) {
     (isPending ? '<p class="unconfirmed-note">' + esc(t('unconfirmed_note')) + '</p>' : '') +
     '<button class="share-btn" id="shareBtn">↗ ' + esc(t('share')) + '</button>' +
     (isMissing ? '' : '<button class="share-btn" id="cardBtn" style="margin-left:8px">🃏 ' + esc(t('card_btn')) + '</button>') +
-    (isMissing && adminUnlocked && f.dbId ? '<button class="share-btn" id="prioBtn" style="margin-left:8px">' + esc(f.priority ? t('prio_remove') : t('prio_add')) + '</button>' : '');
+    (isMissing && f.gallery === 'missing' && adminUnlocked && f.dbId ? '<button class="share-btn" id="prioBtn" style="margin-left:8px">' + esc(f.priority ? t('prio_remove') : t('prio_add')) + '</button>' : '');
   $('#popup').hidden = false;
   $('#shareBtn').addEventListener('click', () => shareFish(f));
   const cb = $('#cardBtn'); if (cb) cb.addEventListener('click', () => makeCard(f));
@@ -1777,7 +1842,7 @@ function wireAdmin() {
     if (li >= 0) { /* legacy local-only pending item: the old path */
       const f = state.pending.splice(li, 1)[0];
       f.status = 'caught'; f.num = nextNum(f.gallery); state.fish.push(f);
-      queueInsert(f, { transferDbId: f.transferDbId || null }); delete f.transferDbId;
+      queueInsert(f, { transferDbId: f.transferDbId || null, transferTable: f.transferTable || 'missing_species' }); delete f.transferDbId; delete f.transferTable;
       saveState(); render();
       adminMsg(esc(t('saved_caught')) + f.num, true);
       return;
@@ -1973,18 +2038,18 @@ function wireAdmin() {
     const asPending = $('#af_status').value === 'pending';
     const nf = Object.assign({ id: 'local-' + Date.now(), dbId: null, num: null, quest: null, gallery, status: asPending ? 'pending' : 'caught', suggested_place: '', when: '' }, base);
     const wasTransfer = !!transferFromId;
-    let transferDbId = null;
+    let transferDbId = null, transferTable = 'missing_species';
     if (wasTransfer) {
       const tf = state.fish.find((x) => x.id === transferFromId);
-      if (tf) transferDbId = tf.dbId || null;
+      if (tf) { transferDbId = tf.dbId || null; transferTable = tf.gallery === 'missing_rt' ? 'missing_rt' : 'missing_species'; }
       state.fish = state.fish.filter((x) => x.id !== transferFromId);
     }
     if (asPending) {
       /* Published as "Unconfirmed": it joins the gallery at once (badged),
          and the pending insert queues for sync like any other write. */
-      state.fish.push(nf); queueInsertPending(nf, { transferDbId });
+      state.fish.push(nf); queueInsertPending(nf, { transferDbId, transferTable });
     }
-    else { nf.num = nextNum(gallery); state.fish.push(nf); queueInsert(nf, { transferDbId }); }
+    else { nf.num = nextNum(gallery); state.fish.push(nf); queueInsert(nf, { transferDbId, transferTable }); }
     transferFromId = null; saveState(); render();
     adminMsg(esc(wasTransfer ? t('transferred') + ' ' : '') + esc(asPending ? t('saved_pending') : t('saved_caught') + nf.num), true);
   });
