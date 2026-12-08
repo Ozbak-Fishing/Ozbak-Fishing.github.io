@@ -1154,7 +1154,7 @@ const RAY_FAMILIES = new Set(['Rajidae', 'Dasyatidae', 'Myliobatidae', 'Rhinopte
 const KNOWN_VARIANTS = new Set(['carassius auratus', 'cyprinus carpio ssp. carpio']);
 const QC_FAM_ICON = { Anguillidae: 'eel-gold.png', Clupeidae: 'herring-gold.png', Gadidae: 'cod-gold.png', Umbridae: 'minnow-gold.png', Acipenseridae: 'sturgeon-gold.png', Cyprinidae: 'carp-gold.png', Fundulidae: 'minnow-gold.png', Gobiidae: 'goby-gold.png', Hiodontidae: 'herring-gold.png', Moronidae: 'bass-gold.png', Esocidae: 'pike-gold.png', Centrarchidae: 'sunfish-gold.png' };
 const FAM_ICON = { Cyprinidae: 'carp-gold.png', Centrarchidae: 'sunfish-gold.png' };
-const PATCH_BY_PLACE = { 'Québec': 'patch-quebec.png', 'Vermont': 'patch-vermont.png', 'Maine': 'patch-maine.png' };
+const CONTOUR_BY_PLACE = { 'Québec': 'contour-quebec.png', 'Vermont': 'contour-vermont.png', 'Maine': 'contour-maine.png' };
 const trL = (en, fr) => lang === 'fr' ? fr : en;
 const isTrueSubspecies = (f) => f.gallery === 'subspecies' && !KNOWN_VARIANTS.has(norm(f.scientific)) && String(f.scientific || '').trim().split(/\s+/).length >= 3;
 /* Le test par nom découpe en mots : « Bar rayé » n'est pas une raie
@@ -1323,7 +1323,7 @@ function computeTrophies() {
     .map((p) => ({
       title: p,
       desc: trL('First catch: ', 'Première prise : ') + fmtDay(byPlace[p].date),
-      img: PATCH_BY_PLACE[p] || 'mappin-gold.png', patch: !!PATCH_BY_PLACE[p], unlocked: true
+      img: CONTOUR_BY_PLACE[p] || 'mappin-gold.png', unlocked: true
     }));
   const sections = [
     { title: t('tr_jalons'), cards: jalons },
@@ -1340,10 +1340,8 @@ function trCardHTML(c) {
   const tag = c.unlocked
     ? '<span class="tr-tag ok">' + esc(t('tr_unlocked')) + '</span>'
     : '<span class="tr-tag no">' + esc(t('tr_locked')) + '</span>';
-  const vis = c.patch
-    ? '<div class="tr-patch"><img src="trophies/' + c.img + '" alt=""></div>'
-    : '<div class="tr-sil"><img src="trophies/' + c.img + '" alt=""></div>';
-  const star = c.patch ? '' : '<div class="tr-star">' + (c.unlocked ? '★' : '☆') + '</div>';
+  const vis = '<div class="tr-sil"><img src="trophies/' + c.img + '" alt=""></div>';
+  const star = '<div class="tr-star">' + (c.unlocked ? '★' : '☆') + '</div>';
   return '<div class="tr-card' + (c.unlocked ? '' : ' locked') + '">' + star +
     '<div class="tr-txt"><h3>' + esc(c.title) + '</h3><p>' + c.desc + '</p>' + tag + '</div>' + vis + '</div>';
 }

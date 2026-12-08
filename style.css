@@ -272,6 +272,4 @@ textarea{min-height:74px;resize:vertical}
 .tr-tag{display:inline-block;font-size:.72rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;border-radius:99px;padding:2px 8px;margin-top:6px}
 .tr-tag.ok{background:#E8B84B;color:#072036}
 .tr-tag.no{background:transparent;border:1px solid #7A8A96;color:#B9C4CC}
-.tr-patch{flex:0 0 168px;display:flex;justify-content:center;align-self:center}
-.tr-patch img{display:block;width:168px;height:96px;filter:drop-shadow(0 2px 4px rgba(0,0,0,.45))}
-@media (max-width:520px){.tr-patch{flex-basis:120px}.tr-patch img{width:120px;height:69px}.tr-sil{flex-basis:72px}.tr-sil img{max-width:72px;max-height:48px}}
+@media (max-width:520px){.tr-sil{flex-basis:72px}.tr-sil img{max-width:72px;max-height:48px}}
