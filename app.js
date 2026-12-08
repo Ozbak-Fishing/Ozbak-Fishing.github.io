@@ -43,6 +43,11 @@ const T = {
     stat_goal_lifelist: 'Lifelist — main species', stat_goal_qc: 'Québec — freshwater fish',
     stat_records: 'Records',
     rec_best_day: 'Biggest day', rec_best_month: 'Best month', rec_streak: 'Years in a row', rec_outings: 'Fishing outings',
+    stats_short: 'Statistics',
+    tr_title: 'Trophies', tr_note: 'Trophies unlock automatically from your catches — nothing to enter, nothing to maintain.',
+    tr_trophies_word: 'trophies', tr_unlocked_word: 'unlocked',
+    tr_unlocked: 'Unlocked', tr_locked: 'Locked',
+    tr_jalons: 'Milestones', tr_firsts: 'Firsts', tr_collections: 'Collections', tr_quebec: 'Québec', tr_dest: 'Destinations',
     goals_title: 'Goals', goal_life_target: 'Lifelist goal',
     goal_qc_target: 'Québec goal', goals_note: 'Both counts are automatic: the lifelist count is your main species caught, and the Québec count is the goal minus your remaining Missing QC quests.',
     goals_saved: 'Goals saved — they will apply on all your devices.', save_btn: 'Save',
@@ -142,6 +147,11 @@ const T = {
     stat_goal_lifelist: 'Lifelist — espèces principales', stat_goal_qc: 'Québec — poissons d\'eau douce',
     stat_records: 'Records',
     rec_best_day: 'Plus grosse sortie', rec_best_month: 'Meilleur mois', rec_streak: 'Années de suite', rec_outings: 'Sorties de pêche',
+    stats_short: 'Statistiques',
+    tr_title: 'Trophées', tr_note: 'Les trophées se débloquent tout seuls à partir de tes prises — rien à saisir, rien à entretenir.',
+    tr_trophies_word: 'trophées', tr_unlocked_word: 'débloqués',
+    tr_unlocked: 'Débloqué', tr_locked: 'Verrouillé',
+    tr_jalons: 'Jalons', tr_firsts: 'Premières fois', tr_collections: 'Collections', tr_quebec: 'Québec', tr_dest: 'Destinations',
     goals_title: 'Objectifs', goal_life_target: 'Objectif lifelist',
     goal_qc_target: 'Objectif Québec', goals_note: 'Les deux nombres sont automatiques : celui de la lifelist, ce sont tes espèces principales prises ; celui du Québec, c\'est l\'objectif moins tes quêtes Missing QC restantes.',
     goals_saved: 'Objectifs enregistrés — ils s\'appliqueront sur tous tes appareils.', save_btn: 'Enregistrer',
@@ -894,6 +904,7 @@ function render() {
   else if (route.name === 'gallery') { v.innerHTML = galleryHTML(route.gallery); wireGallery(route.gallery); }
   else if (route.name === 'guestbook') { v.innerHTML = guestbookHTML(); const gf = $('#gbForm'); if (gf) gf.addEventListener('submit', submitGuestbook); }
   else if (route.name === 'stats') { v.innerHTML = statsPageHTML(); }
+  else if (route.name === 'trophies') { v.innerHTML = trophiesHTML(); }
   else if (route.name === 'admin') { v.innerHTML = adminHTML(); wireAdmin(); }
   window.scrollTo(0, 0);
 }
@@ -991,6 +1002,365 @@ function statsPageHTML() {
     '<div class="stats-grid">' + goalBarHTML(t('stat_goal_lifelist'), caught('main').length, tg.lifelist) + goalBarHTML(t('stat_goal_qc'), qcCount(), tg.qcTarget) + '</div>' +
     cumulativeCurveHTML() + recordsHTML() + statsHTML() + '</section>';
 }
+/* ----- trophies (page dédiée) ----- */
+/* Prototype v24 validé par Ozbak le 7 déc. 2026, section par section.
+   Les trophées se calculent tout seuls depuis state.fish — rien à saisir,
+   rien à entretenir. Règles validées :
+   - Jalons : 10/25/50/75/100 espèces (le #N donne le poisson), 4 saisons.
+   - Premières fois : variante / sous-espèce / hybride / endémique /
+     eau salée / requin / raie. La barbue RESTE pour la 1re prise
+     (« c'est le début de l'aventure ») ; les paliers 10/25/50 sont des
+     médailles qui évoluent (bronze, argent, or), puis coupe (75) et
+     couronne (100).
+   - Collections : une famille apparaît à partir de 5 espèces et se
+     débloque à 10 ; jalons eau douce / eau salée 25/50/100 ; familles
+     25/50/75 ; variantes et sous-espèces 5/10/15 ; hybrides 5/10/15.
+     Les paliers ont les couleurs bronze / argent / or.
+   - Québec : un trophée par famille des 117, mais seulement les familles
+     complètes ou au moins à moitié complètes ; les autres apparaissent
+     toutes seules quand elles atteignent la moitié. Le total par famille
+     vient des 117 (prises + quêtes restantes) ; une prise ne compte que
+     si son nom scientifique est dans les 117 (ex. le 2e Gadidae, la
+     goberge, n'est pas un poisson du Québec).
+   - Destinations : un trophée par lieu de capture (Québec, Vermont,
+     Maine aujourd'hui) ; une nouvelle destination apparaît quand Ozbak
+     y prend un poisson — jamais de destination verrouillée en avance.
+   Les noms scientifiques des 117 viennent de la checklist Québec
+   (Checklist roadtrip.xlsx, onglet « Checklist Québec »). */
+const QC117 = new Set([
+  'acipenser oxyrinchus',
+  'alosa aestivalis',
+  'alosa pseudoharengus',
+  'alosa sapidissima',
+  'ambloplites rupestris',
+  'ameiurus natalis',
+  'ameiurus nebulosus',
+  'amia ocellicauda',
+  'ammocrypta pellucida',
+  'anguilla rostrata',
+  'apeltes quadracus',
+  'aplodinotus grunniens',
+  'carassius auratus',
+  'carpiodes cyprinus',
+  'catostomus catostomus',
+  'catostomus commersonii',
+  'chrosomus eos',
+  'chrosomus neogaeus',
+  'coregonus artedi',
+  'coregonus clupeaformis',
+  'cottus bairdii',
+  'cottus cognatus',
+  'cottus ricei',
+  'couesius plumbeus',
+  'ctenopharyngodon idella',
+  'culaea inconstans',
+  'cyprinella spiloptera',
+  'cyprinus carpio',
+  'cyprinus rubrofuscus',
+  'dorosoma cepedianum',
+  'esox americanus',
+  'esox americanus ssp. vermiculatus',
+  'esox lucius',
+  'esox masquinongy',
+  'esox niger',
+  'etheostoma exile',
+  'etheostoma flabellare',
+  'etheostoma nigrum',
+  'etheostoma olmstedi',
+  'exoglossum maxillingua',
+  'fundulus diaphanus',
+  'fundulus heteroclitus',
+  'gasterosteus aculeatus',
+  'gasterosteus wheatlandi',
+  'hiodon alosoides',
+  'hiodon tergisus',
+  'hudsonius hudsonius',
+  'huso fulvescens',
+  'hybognathus hankinsoni',
+  'hybognathus regius',
+  'ictalurus punctatus',
+  'labidesthes sicculus',
+  'lepisosteus osseus',
+  'lepomis cyanellus',
+  'lepomis gibbosus',
+  'lepomis macrochirus',
+  'lepomis peltastes',
+  'lota lota',
+  'luxilus cornutus',
+  'margariscus nachtriebi',
+  'microgadus tomcod',
+  'micropterus dolomieu',
+  'micropterus nigricans',
+  'miniellus anogenus',
+  'miniellus heterodon',
+  'miniellus stramineus',
+  'morone americana',
+  'morone chrysops',
+  'morone saxatilis',
+  'moxostoma anisurum',
+  'moxostoma carinatum',
+  'moxostoma hubbsi',
+  'moxostoma macrolepidotum',
+  'moxostoma valenciennesi',
+  'myoxocephalus quadricornis',
+  'myoxocephalus thompsonii',
+  'neogobius melanostomus',
+  'notemigonus crysoleucas',
+  'notropis atherinoides',
+  'notropis bifrenatus',
+  'notropis heterolepis',
+  'notropis rubellus',
+  'noturus flavus',
+  'noturus gyrinus',
+  'noturus insignis',
+  'oncorhynchus clarkii',
+  'oncorhynchus gorbuscha',
+  'oncorhynchus kisutch',
+  'oncorhynchus mykiss',
+  'oncorhynchus nerka',
+  'oncorhynchus tshawytscha',
+  'osmerus mordax',
+  'paranotropis volucellus',
+  'perca flavescens',
+  'percina caprodes',
+  'percina copelandi',
+  'percopsis omiscomaycus',
+  'pimephales notatus',
+  'pimephales promelas',
+  'pomoxis nigromaculatus',
+  'prosopium cylindraceum',
+  'proterorhinus semilunaris',
+  'pungitius pungitius',
+  'rhinichthys atratulus',
+  'rhinichthys cataractae',
+  'salmo salar',
+  'salmo trutta',
+  'salvelinus alpinus',
+  'salvelinus fontinalis',
+  'salvelinus namaycush',
+  'sander canadensis',
+  'sander vitreus',
+  'scardinius erythrophthalmus',
+  'semotilus atromaculatus',
+  'semotilus corporalis',
+  'tinca tinca',
+  'umbra limi',
+]);
+const SHARK_FAMILIES = new Set(['Carcharhinidae', 'Lamnidae', 'Sphyrnidae', 'Triakidae', 'Squalidae', 'Etmopteridae', 'Scyliorhinidae', 'Alopiidae', 'Cetorhinidae', 'Rhincodontidae', 'Orectolobidae', 'Heterodontidae', 'Ginglymostomatidae', 'Hexanchidae', 'Squatinidae']);
+const RAY_FAMILIES = new Set(['Rajidae', 'Dasyatidae', 'Myliobatidae', 'Rhinopteridae', 'Mobulidae', 'Gymnuridae', 'Urolophidae', 'Narcinidae', 'Torpedinidae', 'Rhinobatidae', 'Pristidae', 'Arhynchobatidae']);
+/* Les 2 variants connus (décision d'Ozbak, 7 déc. 2026) : ce ne sont pas
+   de vraies sous-espèces, même si la carpe miroir porte « ssp. carpio »
+   dans son nom scientifique. Une vraie sous-espèce a un nom trinomial. */
+const KNOWN_VARIANTS = new Set(['carassius auratus', 'cyprinus carpio ssp. carpio']);
+const QC_FAM_ICON = { Anguillidae: 'eel-gold.png', Clupeidae: 'herring-gold.png', Gadidae: 'cod-gold.png', Umbridae: 'minnow-gold.png', Acipenseridae: 'sturgeon-gold.png', Cyprinidae: 'carp-gold.png', Fundulidae: 'minnow-gold.png', Gobiidae: 'goby-gold.png', Hiodontidae: 'herring-gold.png', Moronidae: 'bass-gold.png', Esocidae: 'pike-gold.png', Centrarchidae: 'sunfish-gold.png' };
+const FAM_ICON = { Cyprinidae: 'carp-gold.png', Centrarchidae: 'sunfish-gold.png' };
+const PATCH_BY_PLACE = { 'Québec': 'patch-quebec.png', 'Vermont': 'patch-vermont.png', 'Maine': 'patch-maine.png' };
+const trL = (en, fr) => lang === 'fr' ? fr : en;
+const isTrueSubspecies = (f) => f.gallery === 'subspecies' && !KNOWN_VARIANTS.has(norm(f.scientific)) && String(f.scientific || '').trim().split(/\s+/).length >= 3;
+/* Le test par nom découpe en mots : « Bar rayé » n'est pas une raie
+   (le mot « rayé » n'est pas « raie »), et « stingray » compte. */
+const nameTokens = (f) => ((f.name_en || '') + ' ' + (f.name_fr || '')).toLowerCase().split(/[^a-zà-ÿ]+/);
+const isShark = (f) => SHARK_FAMILIES.has(f.family) || nameTokens(f).includes('shark') || nameTokens(f).includes('requin');
+const isRay = (f) => RAY_FAMILIES.has(f.family) || ['ray', 'raie', 'skate', 'stingray'].some((w) => nameTokens(f).includes(w));
+const isEndemicFish = (f) => !!f.endemic || isKnownEndemic(f.scientific);
+const earliestByDate = (arr) => arr.slice().sort((a, b) => (a.date || '').localeCompare(b.date || ''))[0] || null;
+function computeTrophies() {
+  const main = caught('main');
+  const subs = caught('subspecies');
+  const hybs = caught('hybrids');
+  const allCaught = state.fish.filter((f) => f.status === 'caught');
+  const mainCount = main.length;
+  const byNum = (n) => main.find((f) => f.num === n) || null;
+  const fw = main.filter((f) => f.water === 'Freshwater').length;
+  const sw = main.filter((f) => f.water === 'Saltwater').length;
+  const famSet = new Set(main.map((f) => f.family).filter(Boolean));
+  const famCount = (fam) => main.filter((f) => f.family === fam).length;
+  const speciesWord = trL('species', 'espèces');
+  const milestoneDesc = (f) => '<b>#' + f.num + ' ' + esc(primaryName(f)) + '</b> — ' + fmtDay(f.date) + (f.place ? ', ' + esc(f.place) : '');
+  /* --- Jalons --- */
+  const jalons = [];
+  const first = byNum(1);
+  if (first) jalons.push({ title: trL('First catch', 'Première prise'), desc: milestoneDesc(first), img: 'catfish-gold.png', unlocked: true });
+  const medalByN = { 10: 'medal-bronze.png', 25: 'medal-silver.png', 50: 'medal-gold.png', 75: 'trophy-gold.png', 100: 'crown-gold.png' };
+  [10, 25, 50, 75, 100].forEach((n) => {
+    const f = byNum(n);
+    jalons.push({
+      title: trL(n + ' species', n + ' espèces'),
+      desc: f ? milestoneDesc(f) : '<b>' + mainCount + ' / ' + n + '</b> ' + speciesWord,
+      img: medalByN[n], unlocked: !!f
+    });
+  });
+  const seasons = new Set();
+  main.forEach((f) => {
+    const m = +(f.date || '').slice(5, 7);
+    if (m === 12 || m === 1 || m === 2) seasons.add('winter');
+    else if (m >= 3 && m <= 5) seasons.add('spring');
+    else if (m >= 6 && m <= 8) seasons.add('summer');
+    else if (m >= 9 && m <= 11) seasons.add('autumn');
+  });
+  jalons.push({ title: trL('4 seasons', '4 saisons'), desc: trL('One catch in each season', 'Une prise dans chaque saison'), img: 'seasons-gold.png', unlocked: seasons.size === 4 });
+  /* --- Premières fois --- */
+  const firsts = [];
+  const firstVariant = earliestByDate(subs);
+  firsts.push({
+    title: trL('First variant', 'Première variante'),
+    desc: firstVariant ? '<b>' + esc(primaryName(firstVariant)) + '</b> — ' + fmtDay(firstVariant.date) : trL('Unlocks when you catch your first variant', 'Se débloque à la capture de la première variante'),
+    img: 'twofish-gold.png', unlocked: !!firstVariant
+  });
+  const firstSub = earliestByDate(subs.filter(isTrueSubspecies));
+  firsts.push({
+    title: trL('First subspecies', 'Première sous-espèce'),
+    desc: firstSub ? '<b>' + esc(primaryName(firstSub)) + '</b> — ' + fmtDay(firstSub.date) : trL('Unlocks when you catch your first subspecies', 'Se débloque à la capture de la première sous-espèce'),
+    img: 'singlefish-gold.png', unlocked: !!firstSub
+  });
+  const firstHyb = earliestByDate(hybs);
+  firsts.push({
+    title: trL('First hybrid', 'Premier hybride'),
+    desc: firstHyb ? '<b>' + esc(primaryName(firstHyb)) + '</b> — ' + fmtDay(firstHyb.date) : trL('Unlocks when you catch your first hybrid', 'Se débloque à la capture du premier hybride'),
+    img: 'fishplus-gold.png', unlocked: !!firstHyb
+  });
+  const firstEnd = earliestByDate(allCaught.filter(isEndemicFish));
+  firsts.push({
+    title: trL('First endemic', 'Premier endémique'),
+    desc: firstEnd ? '<b>' + esc(primaryName(firstEnd)) + '</b> — ' + fmtDay(firstEnd.date) : trL('Unlocks when you catch your first endemic', 'Se débloque à la capture du premier endémique'),
+    img: 'star-gold.png', unlocked: !!firstEnd
+  });
+  const firstSalt = earliestByDate(main.filter((f) => f.water === 'Saltwater'));
+  firsts.push({
+    title: trL('First saltwater', 'Première eau salée'),
+    desc: firstSalt ? '<b>#' + firstSalt.num + ' ' + esc(primaryName(firstSalt)) + '</b> — ' + fmtDay(firstSalt.date) : trL('Unlocks when you catch your first saltwater species', 'Se débloque à la capture de la première espèce d’eau salée'),
+    img: 'wave-gold.png', unlocked: !!firstSalt
+  });
+  const firstShark = earliestByDate(allCaught.filter(isShark));
+  firsts.push({
+    title: trL('First shark', 'Premier requin'),
+    desc: firstShark ? '<b>#' + firstShark.num + ' ' + esc(primaryName(firstShark)) + '</b> — ' + fmtDay(firstShark.date) : trL('Unlocks when you catch your first shark', 'Se débloque à la capture du premier requin'),
+    img: 'shark-gold.png', unlocked: !!firstShark
+  });
+  const firstRay = earliestByDate(allCaught.filter(isRay));
+  firsts.push({
+    title: trL('First ray', 'Première raie'),
+    desc: firstRay ? '<b>#' + firstRay.num + ' ' + esc(primaryName(firstRay)) + '</b> — ' + fmtDay(firstRay.date) : trL('Unlocks when you catch your first ray', 'Se débloque à la capture de la première raie'),
+    img: 'ray-gold.png', unlocked: !!firstRay
+  });
+  /* --- Collections --- */
+  const collections = [];
+  [...famSet].filter((fam) => famCount(fam) >= 5)
+    .sort((a, b) => famCount(b) - famCount(a) || a.localeCompare(b))
+    .forEach((fam) => {
+      const n = famCount(fam);
+      collections.push({
+        title: trL(fam + ' family', 'Famille ' + fam),
+        desc: n >= 10 ? '<b>' + n + ' ' + speciesWord + '</b>' : '<b>' + n + ' / 10</b> ' + speciesWord,
+        img: FAM_ICON[fam] || 'singlefish-gold.png', unlocked: n >= 10
+      });
+    });
+  const tier = ['bronze', 'silver', 'gold'];
+  const ladder = (titleFn, count, rungs, iconBase, unit, suffix) => {
+    rungs.forEach((n, i) => {
+      collections.push({
+        title: titleFn(n),
+        desc: count >= n ? '<b>' + count + ' ' + unit + '</b>' + suffix : '<b>' + count + ' / ' + n + '</b> ' + unit + suffix,
+        img: iconBase + '-' + tier[i] + '.png', unlocked: count >= n
+      });
+    });
+  };
+  ladder((n) => trL(n + ' freshwater species', n + ' espèces d’eau douce'), fw, [25, 50, 100], 'droplet', speciesWord, trL(' caught in freshwater', ' pêchées en eau douce'));
+  ladder((n) => trL(n + ' saltwater species', n + ' espèces d’eau salée'), sw, [25, 50, 100], 'wave', speciesWord, trL(' caught in saltwater', ' pêchées en eau salée'));
+  ladder((n) => trL(n + ' families', n + ' familles'), famSet.size, [25, 50, 75], 'threefish', trL('different families', 'familles'), trL('', ' différentes'));
+  ladder((n) => trL(n + ' variants and subspecies', n + ' variantes et sous-espèces'), subs.length, [5, 10, 15], 'twofish', trL('variants and subspecies', 'variantes et sous-espèces'), '');
+  ladder((n) => trL(n + ' hybrids', n + ' hybrides'), hybs.length, [5, 10, 15], 'fishplus', trL('hybrids', 'hybrides'), '');
+  /* --- Québec --- */
+  const quebec = [];
+  quebec.push({
+    title: trL('50th of Québec', '50e du Québec'),
+    desc: qcCount() + ' / ' + statTargets().qcTarget + ' ' + trL('Québec freshwater fish', 'poissons d’eau douce du Québec'),
+    img: 'fleurlis-gold.png', unlocked: qcCount() >= 50
+  });
+  const famMap = {};
+  missingAll().forEach((f) => {
+    const e = (famMap[f.family] = famMap[f.family] || { total: 0, caught: 0, missing: [] });
+    e.total++; e.missing.push(f);
+  });
+  main.filter((f) => QC117.has(norm(f.scientific))).forEach((f) => {
+    const e = (famMap[f.family] = famMap[f.family] || { total: 0, caught: 0, missing: [] });
+    e.total++; e.caught++;
+  });
+  Object.keys(famMap)
+    .filter((fam) => { const e = famMap[fam]; return e.caught === e.total || (e.total > 0 && e.caught / e.total >= 0.5); })
+    .sort((a, b) => {
+      const ea = famMap[a], eb = famMap[b];
+      const ca = ea.caught === ea.total, cb = eb.caught === eb.total;
+      if (ca !== cb) return ca ? -1 : 1;
+      return a.localeCompare(b);
+    })
+    .forEach((fam) => {
+      const e = famMap[fam];
+      const complete = e.caught === e.total;
+      let desc;
+      if (complete && e.total === 1) {
+        const f = main.find((x) => x.family === fam && QC117.has(norm(x.scientific)));
+        desc = '<b>1 / 1</b> — ' + esc(primaryName(f)) + ' (#' + f.num + ')';
+      } else if (complete) {
+        desc = '<b>' + e.total + ' / ' + e.total + '</b> — ' + trL('complete', 'complète');
+      } else {
+        const names = e.missing.map((m) => esc(primaryName(m)) + ' (Qc ' + m.quest + ')').join(trL(' and ', ' et '));
+        desc = '<b>' + e.caught + ' / ' + e.total + '</b> — ' + (e.missing.length === 1 ? trL('missing ', 'manque ') : trL('missing ', 'manquent ')) + names;
+      }
+      quebec.push({
+        title: fam + (complete ? ' — ' + trL('complete', 'complète') : ''),
+        desc, img: QC_FAM_ICON[fam] || 'singlefish-gold.png', unlocked: complete
+      });
+    });
+  /* --- Destinations --- */
+  const byPlace = {};
+  allCaught.filter((f) => f.place).forEach((f) => {
+    const p = f.place;
+    if (!byPlace[p] || (f.date || '') < (byPlace[p].date || '')) byPlace[p] = f;
+  });
+  const dests = Object.keys(byPlace)
+    .sort((a, b) => (byPlace[a].date || '').localeCompare(byPlace[b].date || ''))
+    .map((p) => ({
+      title: p,
+      desc: trL('First catch: ', 'Première prise : ') + fmtDay(byPlace[p].date),
+      img: PATCH_BY_PLACE[p] || 'mappin-gold.png', patch: !!PATCH_BY_PLACE[p], unlocked: true
+    }));
+  const sections = [
+    { title: t('tr_jalons'), cards: jalons },
+    { title: t('tr_firsts'), cards: firsts },
+    { title: t('tr_collections'), cards: collections },
+    { title: t('tr_quebec'), cards: quebec },
+    { title: t('tr_dest'), cards: dests }
+  ];
+  const total = sections.reduce((s, x) => s + x.cards.length, 0);
+  const unlocked = sections.reduce((s, x) => s + x.cards.filter((c) => c.unlocked).length, 0);
+  return { total, unlocked, sections };
+}
+function trCardHTML(c) {
+  const tag = c.unlocked
+    ? '<span class="tr-tag ok">' + esc(t('tr_unlocked')) + '</span>'
+    : '<span class="tr-tag no">' + esc(t('tr_locked')) + '</span>';
+  const vis = c.patch
+    ? '<div class="tr-patch"><img src="trophies/' + c.img + '" alt=""></div>'
+    : '<div class="tr-sil"><img src="trophies/' + c.img + '" alt=""></div>';
+  const star = c.patch ? '' : '<div class="tr-star">' + (c.unlocked ? '★' : '☆') + '</div>';
+  return '<div class="tr-card' + (c.unlocked ? '' : ' locked') + '">' + star +
+    '<div class="tr-txt"><h3>' + esc(c.title) + '</h3><p>' + c.desc + '</p>' + tag + '</div>' + vis + '</div>';
+}
+function trophiesHTML() {
+  const tr = computeTrophies();
+  const pct = tr.total ? Math.round((tr.unlocked / tr.total) * 100) : 0;
+  const sec = (s) => '<h2>' + esc(s.title) + ' <span>' + s.cards.length + ' ' + esc(t('tr_trophies_word')) + '</span></h2>' + s.cards.map(trCardHTML).join('');
+  return '<section class="section"><div class="tr-page">' +
+    '<h1>★ ' + esc(t('tr_title')) + ' ★</h1>' +
+    '<p class="tr-sub">OZBAK · Lifelist</p>' +
+    '<div class="tr-progress"><b>' + tr.unlocked + ' / ' + tr.total + '</b> ' + esc(t('tr_unlocked_word')) + '</div>' +
+    '<div class="tr-bar"><i style="width:' + pct + '%"></i></div>' +
+    '<div class="tr-note">' + esc(t('tr_note')) + '</div>' +
+    tr.sections.map(sec).join('') +
+    '</div></section>';
+}
+
 /* ----- home carousels: slow continuous loop, manual drag, tap = fiche ----- */
 let carouselCleanups = [];
 function stopCarousels() { carouselCleanups.forEach((fn) => { try { fn(); } catch (e) {} }); carouselCleanups = []; }
@@ -1080,7 +1450,7 @@ function homeHTML() {
     carouselHTML(latest.map((f) => carCardHTML(f)).join('')) + '</section>' +
     (prios.length ? '<section class="section"><h2>' + esc(t('prio_title')) + '</h2>' +
       carouselHTML(prios.map((f) => carCardHTML(f)).join('')) + '</section>' : '') +
-    '<section class="section stats-teaser"><a class="btn" href="#" data-go="stats">📊 ' + esc(t('stats_open')) + '</a> <a class="btn" href="#" data-go="guestbook">📖 ' + esc(t('gb_title')) + '</a></section>';
+    '<section class="section stats-teaser"><a class="btn" href="#" data-go="stats">📊 ' + esc(t('stats_short')) + '</a> <a class="btn" href="#" data-go="trophies">🏆 ' + esc(t('tr_title')) + '</a> <a class="btn" href="#" data-go="guestbook">📖 ' + esc(t('gb_title')) + '</a></section>';
 }
 
 /* ----- guestbook (public form + approved messages) ----- */
@@ -2122,7 +2492,7 @@ document.addEventListener('click', (e) => {
   const nav = e.target.closest('a[data-nav]');
   if (nav) { e.preventDefault(); const n = nav.getAttribute('data-nav'); go(n === 'home' ? { name: 'home' } : n === 'admin' ? { name: 'admin' } : { name: 'gallery', gallery: n }); return; }
   const g = e.target.closest('[data-go]');
-  if (g) { e.preventDefault(); const n = g.getAttribute('data-go'); go(n === 'admin' ? { name: 'admin' } : n === 'stats' ? { name: 'stats' } : n === 'guestbook' ? { name: 'guestbook' } : n === 'home' ? { name: 'home' } : { name: 'gallery', gallery: n }); return; }
+  if (g) { e.preventDefault(); const n = g.getAttribute('data-go'); go(n === 'admin' ? { name: 'admin' } : n === 'stats' ? { name: 'stats' } : n === 'trophies' ? { name: 'trophies' } : n === 'guestbook' ? { name: 'guestbook' } : n === 'home' ? { name: 'home' } : { name: 'gallery', gallery: n }); return; }
   const qr = e.target.closest('[data-qr]');
   if (qr) { e.preventDefault(); openQr(); }
 });
