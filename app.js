@@ -35,7 +35,7 @@ const T = {
     follow: 'Follow me',
     qr_caption: 'Scan to see my lifelist',
     galleries: 'Galleries', latest_title: 'Latest catches',
-    prio_title: '★ Priority quests', prio_add: '☆ Make priority', prio_remove: '★ Remove from priorities',
+    prio_title_qc: '★ Québec priorities', prio_title_voy: '★ Travel priorities', prio_add: '☆ Make priority', prio_remove: '★ Remove from priorities',
     prio_full: 'You already have 5 priority quests — remove one first.',
     stats: 'Statistics',
     stat_year: 'By year', stat_place: 'By country / place', stat_water: 'Freshwater vs Saltwater', stat_family: 'By family',
@@ -139,7 +139,7 @@ const T = {
     follow: 'Suivez-moi',
     qr_caption: 'Scanne pour voir ma lifelist',
     galleries: 'Galeries', latest_title: 'Dernières prises',
-    prio_title: '★ Quêtes prioritaires', prio_add: '☆ Mettre en prioritaire', prio_remove: '★ Retirer des prioritaires',
+    prio_title_qc: '★ Priorités Québec', prio_title_voy: '★ Priorités Voyages', prio_add: '☆ Mettre en prioritaire', prio_remove: '★ Retirer des prioritaires',
     prio_full: 'Tu as déjà 5 quêtes prioritaires — retire-en une d\'abord.',
     stats: 'Statistiques',
     stat_year: 'Par année', stat_place: 'Par pays / lieu', stat_water: 'Eau douce vs eau salée', stat_family: 'Par famille',
@@ -340,7 +340,7 @@ function mapMissingRtRow(r) {
     id: 'dbr-' + r.id, dbId: r.id, num: null, quest: String(r.rt_code), gallery: 'missing_rt', category: 'Freshwater', water: 'Freshwater',
     name_en: r.name_en || '', name_fr: r.name_fr || '',
     scientific: r.scientific_name || '', family: r.family || '', date: '', country: countries[0] || '', countries, place: '',
-    notes: r.notes || '', photo: r.photo || null, inaturalist: '', status: 'missing', priority: false,
+    notes: r.notes || '', photo: r.photo || null, inaturalist: '', status: 'missing', priority: !!r.is_priority,
     suggested_place: '', when: '', endemic: !!r.is_endemic, regions
   };
 }
@@ -633,7 +633,10 @@ async function executeOp(op) {
   } else if (op.kind === 'targetsMark') {
     await sbWrite('POST', '/rest/v1/app_meta', { key: 'stat_targets', value: op.value, updated_at: new Date().toISOString() }, 'resolution=merge-duplicates');
   } else if (op.kind === 'priority') {
-    await sbWrite('PATCH', '/rest/v1/missing_species?id=eq.' + op.dbId, { is_priority: op.value });
+    /* Priority star: QC quests patch missing_species, road-trip quests
+       patch missing_rt. Ops queued before this change carry no gallery
+       and default to missing_species (backward compatible). */
+    await sbWrite('PATCH', '/rest/v1/' + (op.gallery === 'missing_rt' ? 'missing_rt' : 'missing_species') + '?id=eq.' + op.dbId, { is_priority: op.value });
   } else if (op.kind === 'patchNum') {
     await sbWrite('PATCH', '/rest/v1/species?id=eq.' + op.dbId, { capture_number: op.num });
   } else if (op.kind === 'insertPending') {
@@ -800,7 +803,7 @@ function seedFromData(data) {
       id: 'missing-rt-' + i + '-' + slug(x.scientific), dbId: null, num: null, quest: String(x.rt_code),
       gallery: 'missing_rt', category: 'Freshwater', water: 'Freshwater', name_en: x.name_en || '', name_fr: x.name_fr || '',
       scientific: x.scientific || '', family: x.family || '', date: '', country: countries[0] || '', countries, place: '',
-      notes: x.notes || '', photo: x.photo || null, inaturalist: '', status: 'missing', priority: false,
+      notes: x.notes || '', photo: x.photo || null, inaturalist: '', status: 'missing', priority: !!x.is_priority,
       suggested_place: '', when: '', endemic: !!x.endemic, regions
     });
   });
@@ -1416,11 +1419,13 @@ function initCarousels(root) {
 }
 /* ----- priority quests: the owner's star toggle (admin, option B) ----- */
 function togglePriority(f) {
-  if (f.gallery !== 'missing') return; // priorities are QC quests only
+  if (f.gallery !== 'missing' && f.gallery !== 'missing_rt') return; // priorities are missing quests (QC or road trip)
   const val = !f.priority;
-  if (val && state.fish.filter((x) => x.status === 'missing' && x.priority).length >= 5) { alert(t('prio_full')); return; }
+  /* Max 5 PER LIST, counted independently: QC quests (gallery 'missing')
+     and road-trip quests (gallery 'missing_rt') each have their own 5. */
+  if (val && state.fish.filter((x) => x.status === 'missing' && x.gallery === f.gallery && x.priority).length >= 5) { alert(t('prio_full')); return; }
   f.priority = val;
-  state.outbox.push({ kind: 'priority', dbId: f.dbId, value: val });
+  state.outbox.push({ kind: 'priority', dbId: f.dbId, value: val, gallery: f.gallery });
   saveState(); updateAdminBadge(); processOutbox(false);
   closePopup(); render();
 }
@@ -1428,8 +1433,13 @@ function homeHTML() {
   const cM = caught('main').length, cS = caught('subspecies').length, cH = caught('hybrids').length, cQ = missingAll().length + missingRtAll().length;
   const latest = state.fish.filter((f) => f.status === 'caught').slice()
     .sort((a, b) => (b.date || '').localeCompare(a.date || '') || ((b.num || 0) - (a.num || 0))).slice(0, 5);
-  const prios = missingAll().filter((f) => f.priority)
+  const priosQc = missingAll().filter((f) => f.priority)
     .sort((a, b) => (parseInt(a.quest, 10) || 999) - (parseInt(b.quest, 10) || 999));
+  /* Road-trip priorities, sorted by Rt code number (the quest field holds
+     the code number as text, e.g. '5'; tolerate a 'Rt 5' shape too). */
+  const rtNum = (f) => { const n = parseInt(String(f.quest || '').replace(/^Rt\s*/i, ''), 10); return isNaN(n) ? 999 : n; };
+  const priosVoy = missingRtAll().filter((f) => f.priority)
+    .sort((a, b) => rtNum(a) - rtNum(b));
   return '<section class="hero"><img class="logo" src="ozbak-logo.png" alt="Ozbak logo">' +
     '<h1>' + esc(t('hero_title')) + '</h1><p>' + esc(t('hero_intro')) + '</p>' +
     '<div class="pills">' +
@@ -1445,8 +1455,10 @@ function homeHTML() {
     '<section class="section"><h2>' + esc(t('what_title')) + '</h2><p class="lead">' + esc(t('what_text')) + '</p></section>' +
     '<section class="section"><h2>' + esc(t('latest_title')) + '</h2>' +
     carouselHTML(latest.map((f) => carCardHTML(f)).join('')) + '</section>' +
-    (prios.length ? '<section class="section"><h2>' + esc(t('prio_title')) + '</h2>' +
-      carouselHTML(prios.map((f) => carCardHTML(f)).join('')) + '</section>' : '') +
+    (priosQc.length ? '<section class="section"><h2>' + esc(t('prio_title_qc')) + '</h2>' +
+      carouselHTML(priosQc.map((f) => carCardHTML(f)).join('')) + '</section>' : '') +
+    (priosVoy.length ? '<section class="section"><h2>' + esc(t('prio_title_voy')) + '</h2>' +
+      carouselHTML(priosVoy.map((f) => carCardHTML(f)).join('')) + '</section>' : '') +
     '<section class="section stats-teaser"><a class="btn" href="#" data-go="stats">📊 ' + esc(t('stats_short')) + '</a> <a class="btn" href="#" data-go="trophies">🏆 ' + esc(t('tr_title')) + '</a> <a class="btn" href="#" data-go="guestbook">📖 ' + esc(t('gb_title')) + '</a></section>';
 }
 
@@ -1606,8 +1618,9 @@ function filteredItems(gallery) {
   if (galFilters.sort === 'name') items.sort((a, b) => dirF * primaryName(a).localeCompare(primaryName(b)));
   else if (galFilters.sort === 'family') items.sort((a, b) => dirF * ((a.family || '').localeCompare(b.family || '') || (a.num || 0) - (b.num || 0)));
   else items.sort((a, b) => dirF * (gallery === 'missing' ? questNum(a) - questNum(b) || String(a.quest).localeCompare(String(b.quest)) : (a.num || 0) - (b.num || 0)));
-  /* Missing (QC priorities only): the owner's priority quests always sit
-     on top of the gallery; the chosen sort still applies inside each group. */
+  /* Missing (unified route 'missing', QC + road-trip quests): the owner's
+     priority quests always sit on top of the gallery; the chosen sort
+     still applies inside each group. */
   if (gallery === 'missing') items = items.filter((f) => f.priority).concat(items.filter((f) => !f.priority));
   /* Unconfirmed catches always sit on top of their gallery, whatever the
      sort — they are the ones waiting for an identification. */
@@ -1748,7 +1761,7 @@ function openPopup(id) {
     (isPending ? '<p class="unconfirmed-note">' + esc(t('unconfirmed_note')) + '</p>' : '') +
     '<button class="share-btn" id="shareBtn">↗ ' + esc(t('share')) + '</button>' +
     (isMissing ? '' : '<button class="share-btn" id="cardBtn" style="margin-left:8px">🃏 ' + esc(t('card_btn')) + '</button>') +
-    (isMissing && f.gallery === 'missing' && adminUnlocked && f.dbId ? '<button class="share-btn" id="prioBtn" style="margin-left:8px">' + esc(f.priority ? t('prio_remove') : t('prio_add')) + '</button>' : '');
+    (isMissing && (f.gallery === 'missing' || f.gallery === 'missing_rt') && adminUnlocked && f.dbId ? '<button class="share-btn" id="prioBtn" style="margin-left:8px">' + esc(f.priority ? t('prio_remove') : t('prio_add')) + '</button>' : '');
   $('#popup').hidden = false;
   $('#shareBtn').addEventListener('click', () => shareFish(f));
   const cb = $('#cardBtn'); if (cb) cb.addEventListener('click', () => makeCard(f));
