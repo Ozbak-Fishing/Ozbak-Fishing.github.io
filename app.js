@@ -864,6 +864,9 @@ const missingUnified = () => missingAll().concat(missingRtAll());
 /* Code badge for a missing fish: « Qc 8 » (blue) or « Rt 97 » (green) —
    one species = one code, decided 3 Dec 2026. */
 const codeBadge = (f) => (f.gallery === 'missing_rt' ? 'Rt ' : 'Qc ') + (f.quest || '');
+/* Searchable code of a fiche: "Rt 15" / "Qc 39" / "X4" for quests,
+   "#51" for a catch — matched space- and #-insensitively. */
+const codeOf = (f) => (f.status === 'missing' ? codeBadge(f) : ('#' + (f.num || '')));
 const codeBadgeCls = (f) => f.gallery === 'missing_rt' ? 'rt' : 'qc';
 
 /* ---------------- rendering ---------------- */
@@ -1606,8 +1609,17 @@ async function doBackup(btn) {
 
 function filteredItems(gallery) {
   const q = norm(galFilters.q);
+  /* Code search: "Rt 15", "rt15", "Qc 39", "X4", "15", "#51" match the
+     fiche code exactly, spaces and # ignored; a bare number matches that
+     number in any tier ("15" -> Qc 15 + Rt 15, not the 115s). */
+  const qc = q.replace(/[\s#]/g, '');
+  const codeMatch = (f) => {
+    if (!qc) return false;
+    const c = norm(codeOf(f)).replace(/[\s#]/g, '');
+    return qc === c || qc === c.replace(/^(rt|qc)/, '');
+  };
   let items = galleryItems(gallery).filter((f) => {
-    if (q && !(norm(f.name_en).includes(q) || norm(f.name_fr).includes(q) || norm(f.scientific).includes(q) || norm(f.local || '').includes(q))) return false;
+    if (q && !(norm(f.name_en).includes(q) || norm(f.name_fr).includes(q) || norm(f.scientific).includes(q) || norm(f.local || '').includes(q) || codeMatch(f))) return false;
     if (gallery !== 'missing' && galFilters.year && (f.date || '').slice(0, 4) !== galFilters.year) return false;
     if (galFilters.family && f.family !== galFilters.family) return false;
     if (galFilters.type && f.category !== galFilters.type) return false;
