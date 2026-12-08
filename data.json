@@ -2361,7 +2361,7 @@
       "regions": "Pennsylvanie",
       "notes": "Espèce non encore décrite officiellement (Cottus sp.).",
       "status": "missing",
-      "endemic": false,
+      "endemic": true,
       "photo": null,
       "is_priority": false
     },
@@ -3634,5 +3634,5 @@
     "missing_qc": 78,
     "missing_rt": 125
   },
-  "version": "2026-12-08-r45"
+  "version": "2026-12-08-r46"
 }

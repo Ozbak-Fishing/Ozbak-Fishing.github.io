@@ -54,7 +54,7 @@ const T = {
     search_ph: 'Search a species…',
     all_families: 'All families', all_types: 'All types', all_countries: 'All countries', all_places: 'All places', all_years: 'All years',
     f_local: 'Local name (optional)', local_name: 'Local name',
-    f_endemic: '★ Endemic species', endemic: 'Endemic',
+    f_endemic: '★ Endemic species', endemic: 'Endemic', endemic_only: '★ Endemics only',
     endemic_hint: 'Very restricted range (a single place). Ticks itself when the species is one of your known endemics.',
     bk_never: 'No backup yet on this device', bk_today: 'Last backup: today', bk_days: 'Last backup: {d} day(s) ago', bk_due: 'Backup recommended',
     sort_number: 'Sort: number', sort_name: 'Sort: name', sort_family: 'Sort: family',
@@ -158,7 +158,7 @@ const T = {
     search_ph: 'Rechercher une espèce…',
     all_families: 'Toutes les familles', all_types: 'Tous types', all_countries: 'Tous les pays', all_places: 'Tous les lieux', all_years: 'Toutes les années',
     f_local: 'Nom local (optionnel)', local_name: 'Nom local',
-    f_endemic: '★ Espèce endémique', endemic: 'Endémique',
+    f_endemic: '★ Espèce endémique', endemic: 'Endémique', endemic_only: '★ Endémiques seulement',
     endemic_hint: 'Aire de répartition très restreinte (un seul endroit). Se coche toute seule si l’espèce fait partie de tes endémiques connus.',
     bk_never: 'Aucune sauvegarde sur cet appareil', bk_today: "Dernière sauvegarde : aujourd'hui", bk_days: 'Dernière sauvegarde : il y a {d} jour(s)', bk_due: 'Sauvegarde recommandée',
     sort_number: 'Tri : numéro', sort_name: 'Tri : nom', sort_family: 'Tri : famille',
@@ -1513,7 +1513,7 @@ const REGIONS = ['Québec', 'Ontario', 'New Jersey', 'Maine', 'Vermont', 'New Yo
 const REGION_COUNTRY = { 'Québec': 'Canada', 'Ontario': 'Canada', 'New Jersey': 'Usa', 'New York': 'Usa', 'Pennsylvanie': 'Usa', 'Connecticut': 'Usa', 'Massachusetts': 'Usa', 'Rhode Island': 'Usa', 'Maine': 'Usa', 'Vermont': 'Usa', 'New Hampshire': 'Usa' };
 const countriesFor = (regions) => [...new Set((regions || []).map((r) => REGION_COUNTRY[r]).filter(Boolean))];
 const countryLabel = (f) => (f.countries && f.countries.length ? f.countries : [f.country]).filter(Boolean).join(', ');
-let galFilters = { q: '', family: '', type: '', country: '', place: '', year: '', region: '', sort: 'number', dir: 'desc' };
+let galFilters = { q: '', family: '', type: '', country: '', place: '', year: '', region: '', endemic: false, sort: 'number', dir: 'desc' };
 function galleryItems(gallery) {
   if (gallery === 'missing') return missingUnified();
   /* Unconfirmed catches sit in their gallery too (badged), ahead of the
@@ -1541,6 +1541,7 @@ function galleryHTML(gallery) {
     '<select id="gcountry">' + opt(countries, t('all_countries')) + '</select>' +
     (gallery === 'missing' ? '' : '<select id="gplace">' + opt(places, t('all_places')) + '</select>') +
     (gallery === 'missing' ? '<select id="gregion">' + opt(regions, t('all_regions')) + '</select>' : '') +
+    (gallery === 'missing' ? '<label class="chk"><input type="checkbox" id="gendemic"' + (galFilters.endemic ? ' checked' : '') + '> ' + esc(t('endemic_only')) + '</label>' : '') +
     (gallery === 'missing' ? '' : '<select id="gyear">' + opt(years, t('all_years')) + '</select>') +
     '<select id="gsort"><option value="number">' + esc(t('sort_number')) + '</option><option value="name">' + esc(t('sort_name')) + '</option><option value="family">' + esc(t('sort_family')) + '</option></select>' +
     '<button id="gdir" type="button"></button></div>' +
@@ -1616,6 +1617,10 @@ function filteredItems(gallery) {
        regions (QC quests carry Québec + the road-trip regions where the
        species also occurs). */
     if (gallery === 'missing' && galFilters.region && !(f.regions || []).includes(galFilters.region)) return false;
+    /* Endemics checkbox, Missing page only (QC + road-trip quests):
+       keeps only the endemic species (f.endemic or a known endemic by
+       scientific name — the same test as the ★ on the cards). */
+    if (gallery === 'missing' && galFilters.endemic && !isEndemicFish(f)) return false;
     return true;
   });
   const questNum = (f) => { const n = parseInt(f.quest, 10); return isNaN(n) ? 9999 : n; };
@@ -1675,7 +1680,7 @@ function drawGalleryResults(gallery) {
   box.querySelectorAll('[data-transfer]').forEach((el) => el.addEventListener('click', (e) => { e.stopPropagation(); startTransfer(el.getAttribute('data-transfer')); }));
 }
 function wireGallery(gallery) {
-  if (window._lastGal !== gallery) { galFilters = { q: '', family: '', type: '', country: '', place: '', year: '', region: '', sort: 'number', dir: gallery === 'missing' ? 'asc' : 'desc' }; window._lastGal = gallery; }
+  if (window._lastGal !== gallery) { galFilters = { q: '', family: '', type: '', country: '', place: '', year: '', region: '', endemic: false, sort: 'number', dir: gallery === 'missing' ? 'asc' : 'desc' }; window._lastGal = gallery; }
   const on = () => drawGalleryResults(gallery);
   if (galFilters.family) $('#gfam').value = galFilters.family;
   if (galFilters.type) $('#gtype').value = galFilters.type;
@@ -1714,6 +1719,10 @@ function wireGallery(gallery) {
   $('#gtype').addEventListener('change', (e) => { galFilters.type = e.target.value; on(); });
   if (countrySel) countrySel.addEventListener('change', (e) => { galFilters.country = e.target.value; refreshPlaces(); refreshRegions(); on(); });
   if (placeSel) placeSel.addEventListener('change', (e) => { galFilters.place = e.target.value; on(); });
+  /* Endemics checkbox, Missing page only. The checkbox itself lives in
+     the toolbar built by galleryHTML; toggling it re-filters. */
+  const endChk = $('#gendemic');
+  if (endChk) endChk.addEventListener('change', (e) => { galFilters.endemic = e.target.checked; on(); });
   /* Region filter, Missing page only (a fiche appears under each of its
      regions). The select only exists on that page. */
   if (regionSel) regionSel.addEventListener('change', (e) => { galFilters.region = e.target.value; on(); });

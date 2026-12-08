@@ -94,6 +94,8 @@ main{max-width:1150px;margin:0 auto;padding:20px 16px 40px}
   background:#fff;color:var(--blue);font-weight:700;cursor:pointer;width:100%}
 .toolbar .row{display:flex;gap:10px;flex-wrap:wrap}
 .toolbar .row>*{flex:1;min-width:140px}
+.toolbar .row>label.chk{flex:0 0 auto;min-width:0;display:inline-flex;align-items:center;gap:6px;padding:10px 2px;white-space:nowrap;font-weight:700}
+.toolbar .row>label.chk input{width:auto;margin:0}
 .toolbar .meta{display:flex;align-items:center;justify-content:space-between;gap:10px}
 .count{font-weight:700;color:var(--blue);background:var(--blue-pale);border-radius:999px;padding:6px 14px}
 .viewtoggle{display:flex;border:2px solid var(--blue);border-radius:10px;overflow:hidden}
