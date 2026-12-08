@@ -2348,7 +2348,7 @@
       "regions": "Connecticut",
       "notes": "Ajouté au guide du DEEP après l'édition 2009 : chabot identifié récemment dans l'est de l'État.",
       "status": "missing",
-      "endemic": true,
+      "endemic": false,
       "photo": null,
       "is_priority": false
     },
@@ -3634,5 +3634,5 @@
     "missing_qc": 78,
     "missing_rt": 125
   },
-  "version": "2026-12-08-r44"
+  "version": "2026-12-08-r45"
 }
