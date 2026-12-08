@@ -1659,7 +1659,7 @@ function cardHTML(f, gallery) {
   const wlab = f.gallery === 'subspecies' ? (f.water || 'Freshwater') : (f.category || '—');
   let h = '<div' + (f.status === 'missing' ? ' class="mcell"' : '') + '><button class="card' + (isPending ? ' unc' : '') + (f.status === 'missing' ? ' missing' : '') + '" data-fish="' + f.id + '"><span class="ph">' + photoHTML(f) +
     '<span class="badge' + (f.status === 'missing' ? ' ' + codeBadgeCls(f) : '') + '">' + badge + '</span>'  + '<span class="sci">' + esc(f.scientific) + '</span>' +
-    (f.endemic ? '<span class="end-star">★</span>' : '') +
+    (isEndemicFish(f) ? '<span class="end-star">★</span>' : '') +
     (isPending ? '<span class="badge unc">' + esc(t('unconfirmed')) + '</span>' : '') +
     (gallery === 'missing' && f.priority ? '<span class="prio">' + esc(t('priority')) + '</span>' : '') + '</span>' +
     '<span class="body" style="' + (f.status === 'missing' ? 'display:flex;flex-direction:column;flex:1' : 'display:block') + '"><span class="primary" style="display:block">' + esc(primaryName(f)) + '</span>' +
@@ -1676,7 +1676,7 @@ function rowHTML(f, gallery) {
   let h = '<div><button class="rowcard" data-fish="' + f.id + '">' + thumb +
     '<span class="mid"><span class="primary">' + esc(primaryName(f)) + '</span><br><span class="sci">' + esc(f.scientific) + '</span><br>' +
     '<span class="sub">' + esc([placeLabel(f), f.date, isPending ? t('unconfirmed') : ''].filter(Boolean).join(' • ')) + '</span></span>' +
-    '<span class="right"><span class="num' + (f.status === 'missing' ? ' ' + codeBadgeCls(f) : '') + '">' + badge + (f.endemic ? ' <span class="end-star">★</span>' : '') + '</span><br><span class="fam">' + esc(f.family) + '</span></span></button>';
+    '<span class="right"><span class="num' + (f.status === 'missing' ? ' ' + codeBadgeCls(f) : '') + '">' + badge + (isEndemicFish(f) ? ' <span class="end-star">★</span>' : '') + '</span><br><span class="fam">' + esc(f.family) + '</span></span></button>';
   if (gallery === 'missing' && adminUnlocked) h += '<button class="transfer-btn" data-transfer="' + f.id + '">' + esc(t('transfer')) + '</button>';
   return h + '</div>';
 }
@@ -1772,7 +1772,7 @@ function openPopup(id) {
       '<div><dt>' + esc(t('country')) + ':</dt><dd>' + esc(f.country || '—') + '</dd></div>' +
       '<div><dt>' + esc(t('place')) + ':</dt><dd>' + esc(f.place || '—') + '</dd></div>';
   }
-  $('#popupContent').innerHTML = '<h2>' + title + (isPending ? ' <span class="pill-unc">' + esc(t('unconfirmed')) + '</span>' : '') + (f.endemic ? ' <span class="pill-end">★ ' + esc(t('endemic')) + '</span>' : '') + '</h2>' + big +
+  $('#popupContent').innerHTML = '<h2>' + title + (isPending ? ' <span class="pill-unc">' + esc(t('unconfirmed')) + '</span>' : '') + (isEndemicFish(f) ? ' <span class="pill-end">★ ' + esc(t('endemic')) + '</span>' : '') + '</h2>' + big +
     '<div class="cols"><div><h3>' + esc(t('identification')) + '</h3><dl>' +
     '<div><dt>' + esc(t('scientific')) + ':</dt><dd><i>' + esc(f.scientific) + '</i></dd></div>' +
     '<div><dt>' + esc(t('english')) + ':</dt><dd>' + esc(f.name_en) + '</dd></div>' +
@@ -1803,7 +1803,7 @@ function openQr() {
 }
 function shareFish(f) {
   const url = location.href.split('#')[0] + '#fish=' + f.id;
-  const tag = f.num != null ? ('#' + f.num) : (f.quest ? ('#' + f.quest) : t('unconfirmed'));
+  const tag = f.status === 'missing' ? codeOf(f) : (f.num != null ? ('#' + f.num) : t('unconfirmed'));
   const text = tag + ' ' + primaryName(f) + ' (' + f.scientific + ') — Ozbak Lifelist';
   if (navigator.share) navigator.share({ title: 'Ozbak Lifelist', text, url }).catch(() => {});
   else if (navigator.clipboard) navigator.clipboard.writeText(url).then(() => alert(url));
