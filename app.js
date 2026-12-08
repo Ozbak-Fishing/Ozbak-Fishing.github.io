@@ -41,6 +41,8 @@ const T = {
     stat_year: 'By year', stat_place: 'By country / place', stat_water: 'Freshwater vs Saltwater', stat_family: 'By family',
     stat_curve: 'Cumulative progress', stats_open: 'View statistics',
     stat_goal_lifelist: 'Lifelist — main species', stat_goal_qc: 'Québec — freshwater fish',
+    stat_records: 'Records',
+    rec_best_day: 'Biggest day', rec_best_month: 'Best month', rec_streak: 'Years in a row', rec_outings: 'Fishing outings',
     goals_title: 'Goals', goal_life_target: 'Lifelist goal',
     goal_qc_target: 'Québec goal', goals_note: 'Both counts are automatic: the lifelist count is your main species caught, and the Québec count is the goal minus your remaining Missing QC quests.',
     goals_saved: 'Goals saved — they will apply on all your devices.', save_btn: 'Save',
@@ -138,6 +140,8 @@ const T = {
     stat_year: 'Par année', stat_place: 'Par pays / lieu', stat_water: 'Eau douce vs eau salée', stat_family: 'Par famille',
     stat_curve: 'Progression cumulée', stats_open: 'Voir les statistiques',
     stat_goal_lifelist: 'Lifelist — espèces principales', stat_goal_qc: 'Québec — poissons d\'eau douce',
+    stat_records: 'Records',
+    rec_best_day: 'Plus grosse sortie', rec_best_month: 'Meilleur mois', rec_streak: 'Années de suite', rec_outings: 'Sorties de pêche',
     goals_title: 'Objectifs', goal_life_target: 'Objectif lifelist',
     goal_qc_target: 'Objectif Québec', goals_note: 'Les deux nombres sont automatiques : celui de la lifelist, ce sont tes espèces principales prises ; celui du Québec, c\'est l\'objectif moins tes quêtes Missing QC restantes.',
     goals_saved: 'Objectifs enregistrés — ils s\'appliqueront sur tous tes appareils.', save_btn: 'Enregistrer',
@@ -905,6 +909,42 @@ function statBox(title, groups) {
   }).join('');
   return '<div class="stat-box"><h3>' + esc(title) + '</h3>' + rows + '</div>';
 }
+/* Month names for the Records box (best month, biggest day). */
+const MONTHS_FULL = { en: ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'], fr: ['Janvier', 'Février', 'Mars', 'Avril', 'Mai', 'Juin', 'Juillet', 'Août', 'Septembre', 'Octobre', 'Novembre', 'Décembre'] };
+const MONTHS_SHORT = { en: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'], fr: ['janv.', 'févr.', 'mars', 'avr.', 'mai', 'juin', 'juil.', 'août', 'sept.', 'oct.', 'nov.', 'déc.'] };
+const fmtDay = (iso) => { const p = (iso || '').split('-'); return p.length === 3 ? (+p[2]) + ' ' + MONTHS_SHORT[lang][+p[1] - 1] + ' ' + p[0] : (iso || ''); };
+/* Records box on the Stats page: biggest day, best month (all years
+   combined), longest run of consecutive years with a catch, and number
+   of distinct fishing outings (distinct capture dates). All computed
+   live from the caught fish. The best year is not repeated here: the
+   "By year" box above already shows it first. */
+function recordsHTML() {
+  const all = state.fish.filter((f) => f.status === 'caught' && f.date);
+  if (!all.length) return '';
+  const byDay = {};
+  const byMonth = {};
+  const years = new Set();
+  all.forEach((f) => {
+    byDay[f.date] = (byDay[f.date] || 0) + 1;
+    byMonth[+f.date.slice(5, 7)] = (byMonth[+f.date.slice(5, 7)] || 0) + 1;
+    years.add(+f.date.slice(0, 4));
+  });
+  const bestDay = Object.entries(byDay).sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))[0];
+  const bestMonth = Object.entries(byMonth).sort((a, b) => b[1] - a[1] || a[0] - b[0])[0];
+  const ys = [...years].sort((a, b) => a - b);
+  let streak = 1, cur = 1, streakEnd = ys[0];
+  for (let i = 1; i < ys.length; i++) {
+    if (ys[i] === ys[i - 1] + 1) { cur++; if (cur > streak) { streak = cur; streakEnd = ys[i]; } }
+    else cur = 1;
+  }
+  const streakStart = streakEnd - streak + 1;
+  const row = (label, val) => '<div class="stat-row"><div class="lbl"><span>' + esc(label) + '</span><b>' + esc(val) + '</b></div></div>';
+  return '<div class="stat-box"><h3>' + esc(t('stat_records')) + '</h3>' +
+    row(t('rec_best_day'), bestDay[1] + ' ' + t('species') + ' — ' + fmtDay(bestDay[0])) +
+    row(t('rec_best_month'), MONTHS_FULL[lang][+bestMonth[0] - 1] + ' — ' + bestMonth[1] + ' ' + t('species')) +
+    row(t('rec_streak'), streak + ' (' + streakStart + '–' + streakEnd + ')') +
+    row(t('rec_outings'), String(Object.keys(byDay).length)) + '</div>';
+}
 function statsHTML() {
   const all = state.fish.filter((f) => f.status === 'caught');
   const group = (keyFn) => {
@@ -949,7 +989,7 @@ function statsPageHTML() {
   const tg = statTargets();
   return '<section class="section"><h2>' + esc(t('stats')) + '</h2>' +
     '<div class="stats-grid">' + goalBarHTML(t('stat_goal_lifelist'), caught('main').length, tg.lifelist) + goalBarHTML(t('stat_goal_qc'), qcCount(), tg.qcTarget) + '</div>' +
-    cumulativeCurveHTML() + statsHTML() + '</section>';
+    cumulativeCurveHTML() + recordsHTML() + statsHTML() + '</section>';
 }
 /* ----- home carousels: slow continuous loop, manual drag, tap = fiche ----- */
 let carouselCleanups = [];
