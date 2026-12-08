@@ -294,12 +294,14 @@ async function sbGet(path, token) {
 }
 
 /* ----- row mapping: Supabase -> app fish model ----- */
-/* Known endemics (audit 1 Dec 2026, checklist): the form checkbox
-   ticks itself when the scientific name matches one of these. The
-   checkered sculpin (Cottus sp., undescribed, Rt 30) has no usable
-   scientific name, so it is covered by the manual checkbox only.
-   Extinct endemics (Sander glaucus, Coregonus johannae) are not listed. */
-const ENDEMIC_SCI = new Set(['moxostoma hubbsi', 'percina bimaculata', 'cottus girardi', 'catostomus utawana', 'coregonus nipigon', 'cottus immaculatus']);
+/* Known endemics (audit 1 Dec 2026, checklist; Cottus girardi removed
+   7 Dec 2026 — not a strict endemic: Potomac basin + James/Cowpasture):
+   the form checkbox ticks itself when the scientific name matches one
+   of these. The checkered sculpin (Cottus sp., undescribed, Rt 30) has
+   no usable scientific name, so it is covered by the manual checkbox
+   only. Extinct endemics (Sander glaucus, Coregonus johannae) are not
+   listed. */
+const ENDEMIC_SCI = new Set(['moxostoma hubbsi', 'percina bimaculata', 'catostomus utawana', 'coregonus nipigon', 'cottus immaculatus']);
 function isKnownEndemic(sci) { return ENDEMIC_SCI.has(norm(String(sci || ''))); }
 function mapSpeciesRow(r) {
   const gallery = (r.category === 'hybrid' || r.category === 'hybrids') ? 'hybrids' : (r.category || 'main');

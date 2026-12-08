@@ -2281,7 +2281,7 @@
       "name_en": "Nipigon Cisco",
       "family": "Salmonidae",
       "regions": "Ontario",
-      "notes": "DOUTE (taxonomie, niveau incertain) : non reconnue par Page et al. 2013 ni Eshenroder et al. 2017, ressuscitée comme espèce par Dunn et al. 2025. Endémique du lac Nipigon et de quelques lacs du nord-ouest ontarien. Aucun nom français officiel trouvé.",
+      "notes": "DOUTE (taxonomie, niveau incertain) : non reconnue par Page et al. 2013 ni Eshenroder et al. 2017, ressuscitée comme espèce par Dunn et al. 2025. Endémique du lac Nipigon, du lac Supérieur et de quelques lacs du nord-ouest ontarien. Aucun nom français officiel trouvé.",
       "status": "missing",
       "endemic": true,
       "photo": null,
@@ -2335,7 +2335,7 @@
       "regions": "Pennsylvanie",
       "notes": null,
       "status": "missing",
-      "endemic": true,
+      "endemic": false,
       "photo": null,
       "is_priority": false
     },
@@ -3634,5 +3634,5 @@
     "missing_qc": 78,
     "missing_rt": 125
   },
-  "version": "2026-12-07-r43"
+  "version": "2026-12-08-r44"
 }
