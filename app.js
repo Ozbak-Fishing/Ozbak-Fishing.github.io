@@ -1509,6 +1509,10 @@ function galleryHTML(gallery) {
   const types = [...new Set(items.map((f) => f.category).filter(Boolean))].sort();
   const countries = [...new Set(items.flatMap((f) => f.countries || [f.country]).filter(Boolean))].sort();
   const places = [...new Set(items.filter((f) => !galFilters.country || f.country === galFilters.country).map((f) => f.place).filter(Boolean))].sort();
+  /* Regions follow the selected Country on the Missing page, like Places
+     do elsewhere: only that country's regions (all 11 when no country
+     is selected — Québec/Ontario for Canada, the 9 states for Usa). */
+  const regions = REGIONS.filter((r) => !galFilters.country || REGION_COUNTRY[r] === galFilters.country);
   const years = [...new Set(items.map((f) => (f.date || '').slice(0, 4)).filter(Boolean))].sort().reverse();
   const opt = (vals, allLabel) => '<option value="">' + esc(allLabel) + '</option>' + vals.map((v) => '<option value="' + esc(v) + '">' + esc(v) + '</option>').join('');
   return '<div class="gal-head"><h1>' + esc(t(GAL_TITLE[gallery])) + '</h1><p>' + esc(t(GAL_DESC[gallery])) + '</p>' +
@@ -1519,7 +1523,7 @@ function galleryHTML(gallery) {
     '<select id="gtype">' + opt(types, t('all_types')) + '</select>' +
     '<select id="gcountry">' + opt(countries, t('all_countries')) + '</select>' +
     (gallery === 'missing' ? '' : '<select id="gplace">' + opt(places, t('all_places')) + '</select>') +
-    (gallery === 'missing' ? '<select id="gregion">' + opt(REGIONS, t('all_regions')) + '</select>' : '') +
+    (gallery === 'missing' ? '<select id="gregion">' + opt(regions, t('all_regions')) + '</select>' : '') +
     (gallery === 'missing' ? '' : '<select id="gyear">' + opt(years, t('all_years')) + '</select>') +
     '<select id="gsort"><option value="number">' + esc(t('sort_number')) + '</option><option value="name">' + esc(t('sort_name')) + '</option><option value="family">' + esc(t('sort_family')) + '</option></select>' +
     '<button id="gdir" type="button"></button></div>' +
@@ -1668,21 +1672,33 @@ function wireGallery(gallery) {
     placeSel.innerHTML = '<option value="">' + esc(t('all_places')) + '</option>' + vals.map((v) => '<option value="' + esc(v) + '">' + esc(v) + '</option>').join('');
     placeSel.value = galFilters.place || '';
   };
+  const regionSel = $('#gregion');
+  /* The Region list follows the selected Country on the Missing page,
+     like the Place list elsewhere: only that country's regions (all 11
+     when no country is selected). A region that is no longer valid
+     after a country change resets to "all". */
+  const refreshRegions = () => {
+    if (!regionSel) return; /* pas de filtre région hors de la page Manquants */
+    const vals = REGIONS.filter((r) => !galFilters.country || REGION_COUNTRY[r] === galFilters.country);
+    if (galFilters.region && !vals.includes(galFilters.region)) galFilters.region = '';
+    regionSel.innerHTML = '<option value="">' + esc(t('all_regions')) + '</option>' + vals.map((v) => '<option value="' + esc(v) + '">' + esc(v) + '</option>').join('');
+    regionSel.value = galFilters.region || '';
+  };
   const countrySel = $('#gcountry');
   if (countrySel) countrySel.value = galFilters.country || '';
   const yearSel = $('#gyear');
   if (yearSel) { yearSel.value = galFilters.year || ''; yearSel.addEventListener('change', (e) => { galFilters.year = e.target.value; on(); }); }
   refreshPlaces();
+  refreshRegions();
   $('#gsort').value = galFilters.sort;
   $('#gq').addEventListener('input', (e) => { galFilters.q = e.target.value; on(); });
   $('#gfam').addEventListener('change', (e) => { galFilters.family = e.target.value; on(); });
   $('#gtype').addEventListener('change', (e) => { galFilters.type = e.target.value; on(); });
-  if (countrySel) countrySel.addEventListener('change', (e) => { galFilters.country = e.target.value; refreshPlaces(); on(); });
+  if (countrySel) countrySel.addEventListener('change', (e) => { galFilters.country = e.target.value; refreshPlaces(); refreshRegions(); on(); });
   if (placeSel) placeSel.addEventListener('change', (e) => { galFilters.place = e.target.value; on(); });
   /* Region filter, Missing page only (a fiche appears under each of its
      regions). The select only exists on that page. */
-  const regionSel = $('#gregion');
-  if (regionSel) { regionSel.value = galFilters.region || ''; regionSel.addEventListener('change', (e) => { galFilters.region = e.target.value; on(); }); }
+  if (regionSel) regionSel.addEventListener('change', (e) => { galFilters.region = e.target.value; on(); });
   $('#gsort').addEventListener('change', (e) => { galFilters.sort = e.target.value; on(); });
   const dirBtn = $('#gdir');
   const setDirLabel = () => { dirBtn.textContent = t(galFilters.dir === 'desc' ? 'dir_desc' : 'dir_asc'); };
