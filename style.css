@@ -256,7 +256,6 @@ textarea{min-height:74px;resize:vertical}
 .tr-progress b{color:#E8B84B;font-size:1.15rem}
 .tr-bar{height:8px;background:#0E2F4D;border-radius:99px;overflow:hidden;margin:10px 0 18px}
 .tr-bar i{display:block;height:100%;background:#E8B84B}
-.tr-note{background:#0E2F4D;border-left:3px solid #E8B84B;padding:10px 12px;border-radius:8px;font-size:.9rem;color:#D7DEE3;margin-bottom:20px}
 .tr-page h2{color:#E8B84B;font-size:1.1rem;margin:22px 0 8px;border-bottom:1px solid #23465F;padding-bottom:4px}
 .tr-page h2 span{color:#B9C4CC;font-size:.85rem;font-weight:400}
 .tr-card{display:flex;gap:12px;align-items:center;background:#0B2A44;border:1px solid #23465F;border-radius:12px;padding:12px;margin-bottom:8px}

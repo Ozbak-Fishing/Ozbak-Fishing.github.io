@@ -44,7 +44,7 @@ const T = {
     stat_records: 'Records',
     rec_best_day: 'Biggest day', rec_best_month: 'Best month', rec_streak: 'Years in a row', rec_outings: 'Fishing outings',
     stats_short: 'Statistics',
-    tr_title: 'Trophies', tr_note: 'Trophies unlock automatically from your catches — nothing to enter, nothing to maintain.',
+    tr_title: 'Trophies',
     tr_trophies_word: 'trophies', tr_unlocked_word: 'unlocked',
     tr_unlocked: 'Unlocked', tr_locked: 'Locked',
     tr_jalons: 'Milestones', tr_firsts: 'Firsts', tr_collections: 'Collections', tr_quebec: 'Québec', tr_dest: 'Destinations',
@@ -148,7 +148,7 @@ const T = {
     stat_records: 'Records',
     rec_best_day: 'Plus grosse sortie', rec_best_month: 'Meilleur mois', rec_streak: 'Années de suite', rec_outings: 'Sorties de pêche',
     stats_short: 'Statistiques',
-    tr_title: 'Trophées', tr_note: 'Les trophées se débloquent tout seuls à partir de tes prises — rien à saisir, rien à entretenir.',
+    tr_title: 'Trophées',
     tr_trophies_word: 'trophées', tr_unlocked_word: 'débloqués',
     tr_unlocked: 'Débloqué', tr_locked: 'Verrouillé',
     tr_jalons: 'Jalons', tr_firsts: 'Premières fois', tr_collections: 'Collections', tr_quebec: 'Québec', tr_dest: 'Destinations',
@@ -1354,7 +1354,6 @@ function trophiesHTML() {
     '<p class="tr-sub">OZBAK · Lifelist</p>' +
     '<div class="tr-progress"><b>' + tr.unlocked + ' / ' + tr.total + '</b> ' + esc(t('tr_unlocked_word')) + '</div>' +
     '<div class="tr-bar"><i style="width:' + pct + '%"></i></div>' +
-    '<div class="tr-note">' + esc(t('tr_note')) + '</div>' +
     tr.sections.map(sec).join('') +
     '</div></section>';
 }
