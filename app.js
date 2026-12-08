@@ -54,7 +54,7 @@ const T = {
     search_ph: 'Search a species…',
     all_families: 'All families', all_types: 'All types', all_countries: 'All countries', all_places: 'All places', all_years: 'All years',
     f_local: 'Local name (optional)', local_name: 'Local name',
-    f_endemic: '★ Endemic species', endemic: 'Endemic', endemic_only: '★ Endemics only',
+    f_endemic: '★ Endemic species', endemic: 'Endemic', endemic_only: '★ Endemics only', unique_region: 'Unique to the region',
     endemic_hint: 'Very restricted range (a single place). Ticks itself when the species is one of your known endemics.',
     bk_never: 'No backup yet on this device', bk_today: 'Last backup: today', bk_days: 'Last backup: {d} day(s) ago', bk_due: 'Backup recommended',
     sort_number: 'Sort: number', sort_name: 'Sort: name', sort_family: 'Sort: family',
@@ -158,7 +158,7 @@ const T = {
     search_ph: 'Rechercher une espèce…',
     all_families: 'Toutes les familles', all_types: 'Tous types', all_countries: 'Tous les pays', all_places: 'Tous les lieux', all_years: 'Toutes les années',
     f_local: 'Nom local (optionnel)', local_name: 'Nom local',
-    f_endemic: '★ Espèce endémique', endemic: 'Endémique', endemic_only: '★ Endémiques seulement',
+    f_endemic: '★ Espèce endémique', endemic: 'Endémique', endemic_only: '★ Endémiques seulement', unique_region: 'Unique à la région',
     endemic_hint: 'Aire de répartition très restreinte (un seul endroit). Se coche toute seule si l’espèce fait partie de tes endémiques connus.',
     bk_never: 'Aucune sauvegarde sur cet appareil', bk_today: "Dernière sauvegarde : aujourd'hui", bk_days: 'Dernière sauvegarde : il y a {d} jour(s)', bk_due: 'Sauvegarde recommandée',
     sort_number: 'Tri : numéro', sort_name: 'Tri : nom', sort_family: 'Tri : famille',
@@ -867,6 +867,10 @@ const codeBadge = (f) => (f.gallery === 'missing_rt' ? 'Rt ' : 'Qc ') + (f.quest
 /* Searchable code of a fiche: "Rt 15" / "Qc 39" / "X4" for quests,
    "#51" for a catch — matched space- and #-insensitively. */
 const codeOf = (f) => (f.status === 'missing' ? codeBadge(f) : ('#' + (f.num || '')));
+/* Unique to one region (◆ in the checklist space): a quest present in a
+   single one of the 11 regions. Admin-only marker in the app. */
+const isUniqueRegion = (f) => f.status === 'missing' && (f.regions || []).length === 1;
+const uniqMark = (f) => (adminUnlocked && isUniqueRegion(f) ? ' <span class="uniq-mark">◆</span>' : '');
 const codeBadgeCls = (f) => f.gallery === 'missing_rt' ? 'rt' : 'qc';
 
 /* ---------------- rendering ---------------- */
@@ -1658,7 +1662,7 @@ function cardHTML(f, gallery) {
   const badge = f.status === 'missing' ? codeBadge(f) : (isPending ? '?' : ('#' + f.num));
   const wlab = f.gallery === 'subspecies' ? (f.water || 'Freshwater') : (f.category || '—');
   let h = '<div' + (f.status === 'missing' ? ' class="mcell"' : '') + '><button class="card' + (isPending ? ' unc' : '') + (f.status === 'missing' ? ' missing' : '') + '" data-fish="' + f.id + '"><span class="ph">' + photoHTML(f) +
-    '<span class="badge' + (f.status === 'missing' ? ' ' + codeBadgeCls(f) : '') + '">' + badge + '</span>'  + '<span class="sci">' + esc(f.scientific) + '</span>' +
+    '<span class="badge' + (f.status === 'missing' ? ' ' + codeBadgeCls(f) : '') + '">' + badge + uniqMark(f) + '</span>'  + '<span class="sci">' + esc(f.scientific) + '</span>' +
     (isEndemicFish(f) ? '<span class="end-star">★</span>' : '') +
     (isPending ? '<span class="badge unc">' + esc(t('unconfirmed')) + '</span>' : '') +
     (gallery === 'missing' && f.priority ? '<span class="prio">' + esc(t('priority')) + '</span>' : '') + '</span>' +
@@ -1676,7 +1680,7 @@ function rowHTML(f, gallery) {
   let h = '<div><button class="rowcard" data-fish="' + f.id + '">' + thumb +
     '<span class="mid"><span class="primary">' + esc(primaryName(f)) + '</span><br><span class="sci">' + esc(f.scientific) + '</span><br>' +
     '<span class="sub">' + esc([placeLabel(f), f.date, isPending ? t('unconfirmed') : ''].filter(Boolean).join(' • ')) + '</span></span>' +
-    '<span class="right"><span class="num' + (f.status === 'missing' ? ' ' + codeBadgeCls(f) : '') + '">' + badge + (isEndemicFish(f) ? ' <span class="end-star">★</span>' : '') + '</span><br><span class="fam">' + esc(f.family) + '</span></span></button>';
+    '<span class="right"><span class="num' + (f.status === 'missing' ? ' ' + codeBadgeCls(f) : '') + '">' + badge + uniqMark(f) + (isEndemicFish(f) ? ' <span class="end-star">★</span>' : '') + '</span><br><span class="fam">' + esc(f.family) + '</span></span></button>';
   if (gallery === 'missing' && adminUnlocked) h += '<button class="transfer-btn" data-transfer="' + f.id + '">' + esc(t('transfer')) + '</button>';
   return h + '</div>';
 }
@@ -1772,7 +1776,7 @@ function openPopup(id) {
       '<div><dt>' + esc(t('country')) + ':</dt><dd>' + esc(f.country || '—') + '</dd></div>' +
       '<div><dt>' + esc(t('place')) + ':</dt><dd>' + esc(f.place || '—') + '</dd></div>';
   }
-  $('#popupContent').innerHTML = '<h2>' + title + (isPending ? ' <span class="pill-unc">' + esc(t('unconfirmed')) + '</span>' : '') + (isEndemicFish(f) ? ' <span class="pill-end">★ ' + esc(t('endemic')) + '</span>' : '') + '</h2>' + big +
+  $('#popupContent').innerHTML = '<h2>' + title + (isPending ? ' <span class="pill-unc">' + esc(t('unconfirmed')) + '</span>' : '') + (isEndemicFish(f) ? ' <span class="pill-end">★ ' + esc(t('endemic')) + '</span>' : '') + (adminUnlocked && isUniqueRegion(f) ? ' <span class="pill-uniq">◆ ' + esc(t('unique_region')) + '</span>' : '') + '</h2>' + big +
     '<div class="cols"><div><h3>' + esc(t('identification')) + '</h3><dl>' +
     '<div><dt>' + esc(t('scientific')) + ':</dt><dd><i>' + esc(f.scientific) + '</i></dd></div>' +
     '<div><dt>' + esc(t('english')) + ':</dt><dd>' + esc(f.name_en) + '</dd></div>' +
