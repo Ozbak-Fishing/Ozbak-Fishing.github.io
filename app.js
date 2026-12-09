@@ -55,7 +55,12 @@ const T = {
     all_families: 'All families', all_types: 'All types', all_countries: 'All countries', all_places: 'All places', all_years: 'All years',
     f_local: 'Local name (optional)', local_name: 'Local name',
     f_endemic: '★ Endemic species', endemic: 'Endemic', endemic_only: '★ Endemics only', unique_only: '◆ Uniques only', unique_region: 'Unique to the region',
-    code_legend: 'Qc = Québec species (can be caught elsewhere) · Rt = road trip · V = travel · ★ = endemic',
+    code_legend: 'Qc = Québec species (can be caught elsewhere) · Rt = road trip · V = travel · Tmp = temporary, information to validate · ★ = endemic',
+    tmp_to_validate: 'Information to validate', miss_tmp: 'Temporary',
+    adm_todo: 'To handle', adm_fish: 'Fish', adm_tmp: 'Temporary Missing', adm_data: 'Data', adm_settings: 'Settings', adm_security: 'Security', adm_show: 'Show', adm_hide: 'Hide',
+    adm_backup: 'Backup', adm_visits: 'Visits', adm_todo_count: 'To handle',
+    tmp_title: 'Add a temporary Missing', tmp_text: 'Note what a local told you, on the spot. The fiche is public with a Tmp code and an “information to validate” note, outside the Qc/Rt counters, until the information is checked and converted to a real Qc / Rt / V code.',
+    tmp_region: 'Region (existing or new, e.g. Cuba)', tmp_notes: 'Notes — what the local said, where…', tmp_add: 'Add the Tmp fiche', tmp_saved: 'Tmp fiche added: ', tmp_required: 'Give at least one name (English, French or scientific).', tmp_list: 'Temporary fiches to validate', tmp_empty: 'No temporary fiche.',
     endemic_hint: 'Very restricted range (a single place). Ticks itself when the species is one of your known endemics.',
     bk_never: 'No backup yet on this device', bk_today: 'Last backup: today', bk_days: 'Last backup: {d} day(s) ago', bk_due: 'Backup recommended',
     sort_number: 'Sort: number', sort_name: 'Sort: name', sort_family: 'Sort: family',
@@ -164,7 +169,12 @@ const T = {
     all_families: 'Toutes les familles', all_types: 'Tous types', all_countries: 'Tous les pays', all_places: 'Tous les lieux', all_years: 'Toutes les années',
     f_local: 'Nom local (optionnel)', local_name: 'Nom local',
     f_endemic: '★ Espèce endémique', endemic: 'Endémique', endemic_only: '★ Endémiques seulement', unique_only: '◆ Uniques seulement', unique_region: 'Unique à la région',
-    code_legend: 'Qc = espèce du Québec (peut être prise ailleurs) · Rt = road trip · V = voyage · ★ = endémique',
+    code_legend: 'Qc = espèce du Québec (peut être prise ailleurs) · Rt = road trip · V = voyage · Tmp = temporaire, information à valider · ★ = endémique',
+    tmp_to_validate: 'Information à valider', miss_tmp: 'Temporaire',
+    adm_todo: 'À traiter', adm_fish: 'Poisson', adm_tmp: 'Missing temporaire', adm_data: 'Données', adm_settings: 'Réglages', adm_security: 'Sécurité', adm_show: 'Show', adm_hide: 'Hide',
+    adm_backup: 'Sauvegarde', adm_visits: 'Visites', adm_todo_count: 'À traiter',
+    tmp_title: 'Ajouter un Missing temporaire', tmp_text: 'Note sur place ce qu’un local t’a dit. La fiche est publique avec un code Tmp et la mention « information à valider », hors compteurs Qc/Rt, jusqu’à vérification puis conversion en vrai code Qc / Rt / V.',
+    tmp_region: 'Région (existante ou nouvelle, ex. Cuba)', tmp_notes: 'Notes — ce que le local a dit, où…', tmp_add: 'Ajouter la fiche Tmp', tmp_saved: 'Fiche Tmp ajoutée : ', tmp_required: 'Donne au moins un nom (anglais, français ou scientifique).', tmp_list: 'Fiches temporaires à valider', tmp_empty: 'Aucune fiche temporaire.',
     endemic_hint: 'Aire de répartition très restreinte (un seul endroit). Se coche toute seule si l’espèce fait partie de tes endémiques connus.',
     bk_never: 'Aucune sauvegarde sur cet appareil', bk_today: "Dernière sauvegarde : aujourd'hui", bk_days: 'Dernière sauvegarde : il y a {d} jour(s)', bk_due: 'Sauvegarde recommandée',
     sort_number: 'Tri : numéro', sort_name: 'Tri : nom', sort_family: 'Tri : famille',
@@ -359,6 +369,21 @@ function mapMissingRtRow(r) {
     suggested_place: '', when: '', endemic: !!r.is_endemic, regions
   };
 }
+/* Temporary missing species (table missing_tmp): a local's tip noted on
+   the spot, public with a Tmp code and an "information to validate"
+   note, outside the Qc/Rt counters until checked and converted. */
+function mapMissingTmpRow(r) {
+  const regions = r.regions ? String(r.regions).split(',').map((x) => x.trim()).filter(Boolean) : [];
+  const countries = countriesFor(regions);
+  const water = r.water_type || 'Freshwater';
+  return {
+    id: 'dbt-' + r.id, dbId: r.id, num: null, quest: String(r.tmp_code), gallery: 'missing_tmp', category: water, water,
+    name_en: r.name_en || '', name_fr: r.name_fr || '',
+    scientific: r.scientific_name || '', family: r.family || '', date: '', country: countries[0] || '', countries, place: '',
+    notes: r.notes || '', photo: r.photo || null, inaturalist: '', status: 'missing', priority: false,
+    suggested_place: '', when: '', regions
+  };
+}
 /* Pending catches published on the site as "Unconfirmed": same columns as
    species, minus the capture number (assigned only on confirmation). */
 function mapPendingRow(r) {
@@ -392,6 +417,8 @@ async function fetchLiveDataset() {
      SQL runs), an empty list — never a crash, like pending. */
   let rt = [];
   try { rt = await sbGet('/rest/v1/missing_rt?select=*'); } catch (e) { rt = []; }
+  let tmp = [];
+  try { tmp = await sbGet('/rest/v1/missing_tmp?select=*'); } catch (e) { tmp = []; }
   try {
     const meta = await sbGet('/rest/v1/app_meta?select=*');
     const row = (meta || []).find((m) => m.key === 'last_backup');
@@ -419,7 +446,7 @@ async function fetchLiveDataset() {
     const vs = await sbGet('/rest/v1/visit_stats?select=total&id=eq.1');
     if (Array.isArray(vs) && vs[0] && typeof vs[0].total === 'number') state.visits = vs[0].total;
   } catch (e) { /* counter stays as-is */ }
-  return { fish: species.map(mapSpeciesRow).concat((pend || []).map(mapPendingRow)).concat(missing.map(mapMissingRow)).concat(rt.map(mapMissingRtRow)) };
+  return { fish: species.map(mapSpeciesRow).concat((pend || []).map(mapPendingRow)).concat(missing.map(mapMissingRow)).concat(rt.map(mapMissingRtRow)).concat(tmp.map(mapMissingTmpRow)) };
 }
 
 /* ----- visitor counter (one counted visit per device per day) -----
@@ -702,6 +729,19 @@ async function executeOp(op) {
        cleanup below is then never attempted). */
     await sbWrite('DELETE', '/rest/v1/species?id=eq.' + op.dbId, null);
     if (op.photoFile) await deletePhotoFile(op.photoFile);
+  } else if (op.kind === 'insertTmp') {
+    if (!op.insertedDbId) {
+      const rows = await sbWrite('POST', '/rest/v1/missing_tmp', op.payload, 'return=representation');
+      const row = Array.isArray(rows) ? rows[0] : rows;
+      if (row && row.id) {
+        op.insertedDbId = row.id;
+        const local = state.fish.find((x) => x.id === op.localId);
+        if (local) { local.dbId = row.id; local.id = 'dbt-' + row.id; }
+        saveState();
+      }
+    }
+  } else if (op.kind === 'deleteTmp') {
+    await sbWrite('DELETE', '/rest/v1/missing_tmp?id=eq.' + op.dbId, null);
   } else if (op.kind === 'guestbookApprove') {
     await sbWrite('PATCH', '/rest/v1/guestbook?id=eq.' + op.dbId, { approved: true });
   } else if (op.kind === 'guestbookDelete') {
@@ -756,7 +796,7 @@ async function processOutbox(force) {
 }
 async function refreshDataset() {
   const live = await fetchLiveDataset();
-  const unsynced = state.fish.filter((f) => (f.status === 'caught' || f.status === 'pending') && !f.dbId && String(f.id).indexOf('local-') === 0);
+  const unsynced = state.fish.filter((f) => ((f.status === 'caught' || f.status === 'pending') || f.gallery === 'missing_tmp') && !f.dbId && String(f.id).indexOf('local-') === 0);
   /* A fish whose deletion is still queued must not resurrect from the
      live copy while its delete waits to sync. */
   const pendingDeletes = new Set(state.outbox.filter((o) => o.kind === 'delete').map((o) => o.dbId));
@@ -765,7 +805,8 @@ async function refreshDataset() {
      the live copy while its delete waits to sync (QC and Rt alike: the
      transfer op carries the source table in transferTable). */
   const pendingTransfers = new Set(state.outbox.filter((o) => o.transferDbId).map((o) => String(o.transferDbId)));
-  state.fish = live.fish.filter((f) => !pendingDeletes.has(f.dbId) && !(f.status === 'pending' && pendingPendingDeletes.has(f.dbId)) && !(f.status === 'missing' && pendingTransfers.has(String(f.dbId)))).concat(unsynced);
+  const pendingTmpDeletes = new Set(state.outbox.filter((o) => o.kind === 'deleteTmp').map((o) => String(o.dbId)));
+  state.fish = live.fish.filter((f) => !pendingDeletes.has(f.dbId) && !(f.status === 'pending' && pendingPendingDeletes.has(f.dbId)) && !(f.status === 'missing' && pendingTransfers.has(String(f.dbId))) && !(f.gallery === 'missing_tmp' && pendingTmpDeletes.has(String(f.dbId)))).concat(unsynced);
   state.dataSource = 'live';
   /* The shared backup marker wins when it is the newest: one backup on any
      device clears the reminder dot on every device. */
@@ -869,19 +910,21 @@ async function initApp() {
 const caught = (gallery) => state.fish.filter((f) => f.gallery === gallery && f.status === 'caught');
 const missingAll = () => state.fish.filter((f) => f.gallery === 'missing' && f.status === 'missing');
 const missingRtAll = () => state.fish.filter((f) => f.gallery === 'missing_rt' && f.status === 'missing');
-/* The unified Missing gallery: QC quests + road-trip species. */
-const missingUnified = () => missingAll().concat(missingRtAll());
+const missingTmpAll = () => state.fish.filter((f) => f.gallery === 'missing_tmp' && f.status === 'missing');
+/* The unified Missing gallery: QC quests + road-trip species + temporary
+   Tmp fiches (outside the Qc/Rt counters). */
+const missingUnified = () => missingAll().concat(missingRtAll()).concat(missingTmpAll());
 /* Code badge for a missing fish: « Qc 8 » (blue) or « Rt 97 » (green) —
    one species = one code, decided 3 Dec 2026. */
-const codeBadge = (f) => (f.gallery === 'missing_rt' ? 'Rt ' : 'Qc ') + (f.quest || '');
+const codeBadge = (f) => (f.gallery === 'missing_rt' ? 'Rt ' : f.gallery === 'missing_tmp' ? 'Tmp ' : 'Qc ') + (f.quest || '');
 /* Searchable code of a fiche: "Rt 15" / "Qc 39" / "X4" for quests,
    "#51" for a catch — matched space- and #-insensitively. */
 const codeOf = (f) => (f.status === 'missing' ? codeBadge(f) : ('#' + (f.num || '')));
 /* Unique to one region (◆ in the checklist space): a quest present in a
    single one of the 11 regions. Admin-only marker in the app. */
-const isUniqueRegion = (f) => f.status === 'missing' && (f.regions || []).length === 1;
+const isUniqueRegion = (f) => f.status === 'missing' && f.gallery !== 'missing_tmp' && (f.regions || []).length === 1;
 const uniqMark = (f) => (adminUnlocked && isUniqueRegion(f) ? ' <span class="uniq-mark">◆</span>' : '');
-const codeBadgeCls = (f) => f.gallery === 'missing_rt' ? 'rt' : 'qc';
+const codeBadgeCls = (f) => f.gallery === 'missing_rt' ? 'rt' : f.gallery === 'missing_tmp' ? 'tmp' : 'qc';
 
 /* ---------------- rendering ---------------- */
 function setActiveNav() {
@@ -1452,7 +1495,7 @@ function togglePriority(f) {
   closePopup(); render();
 }
 function homeHTML() {
-  const cM = caught('main').length, cS = caught('subspecies').length, cH = caught('hybrids').length, cQ = missingAll().length + missingRtAll().length;
+  const cM = caught('main').length, cS = caught('subspecies').length, cH = caught('hybrids').length, cQ = missingAll().length + missingRtAll().length + missingTmpAll().length;
   const latest = state.fish.filter((f) => f.status === 'caught').slice()
     .sort((a, b) => (b.date || '').localeCompare(a.date || '') || ((b.num || 0) - (a.num || 0))).slice(0, 5);
   const priosQc = missingAll().filter((f) => f.priority)
@@ -1550,7 +1593,7 @@ function galleryHTML(gallery) {
   const years = [...new Set(items.map((f) => (f.date || '').slice(0, 4)).filter(Boolean))].sort().reverse();
   const opt = (vals, allLabel) => '<option value="">' + esc(allLabel) + '</option>' + vals.map((v) => '<option value="' + esc(v) + '">' + esc(v) + '</option>').join('');
   return '<div class="gal-head"><h1>' + esc(t(GAL_TITLE[gallery])) + '</h1><p>' + esc(t(GAL_DESC[gallery])) + '</p>' +
-    (gallery === 'missing' ? '<p><span class="count">' + missingAll().length + ' ' + esc(t('miss_qc')) + '</span> <span class="count rt">' + missingRtAll().length + ' ' + esc(t('miss_rt')) + '</span></p><p class="small">' + esc(t('code_legend')) + '</p>' : '') + '</div>' +
+    (gallery === 'missing' ? '<p><span class="count">' + missingAll().length + ' ' + esc(t('miss_qc')) + '</span> <span class="count rt">' + missingRtAll().length + ' ' + esc(t('miss_rt')) + '</span>' + (missingTmpAll().length ? ' <span class="count tmp">' + missingTmpAll().length + ' ' + esc(t('miss_tmp')) + '</span>' : '') + '</p><p class="small">' + esc(t('code_legend')) + '</p>' : '') + '</div>' +
     (gallery === 'missing' && adminUnlocked ? '<div class="ok">' + esc(t('missing_admin_note')) + '</div>' : '') +
     '<div class="toolbar"><input type="search" id="gq" placeholder="' + esc(t('search_ph')) + '" value="' + esc(galFilters.q) + '">' +
     '<div class="row"><select id="gfam">' + opt(fams, t('all_families')) + '</select>' +
@@ -1606,7 +1649,7 @@ async function doBackup(btn) {
   try {
     const files = [{ name: 'ozbak-data.json', data: new TextEncoder().encode(JSON.stringify({ exported_at: new Date().toISOString(), fish: state.fish, pending: state.pending }, null, 2)) }];
     const urls = new Map();
-    state.fish.forEach((f) => { if (f.photo && f.photo.indexOf('http') === 0) urls.set(f.photo, ((f.gallery === 'missing' || f.gallery === 'missing_rt') ? 'illustrations/' : 'photos/') + zipFileName(f.photo)); });
+    state.fish.forEach((f) => { if (f.photo && f.photo.indexOf('http') === 0) urls.set(f.photo, ((f.gallery === 'missing' || f.gallery === 'missing_rt' || f.gallery === 'missing_tmp') ? 'illustrations/' : 'photos/') + zipFileName(f.photo)); });
     for (const pair of urls) {
       try { const r = await fetch(pair[0]); if (r.ok) files.push({ name: pair[1], data: new Uint8Array(await r.arrayBuffer()) }); } catch (e) { /* unreachable photo: skipped, its URL stays in the JSON */ }
     }
@@ -1631,7 +1674,7 @@ function filteredItems(gallery) {
   const codeMatch = (f) => {
     if (!qc) return false;
     const c = norm(codeOf(f)).replace(/[\s#]/g, '');
-    return qc === c || qc === c.replace(/^(rt|qc)/, '');
+    return qc === c || qc === c.replace(/^(rt|qc|tmp)/, '');
   };
   let items = galleryItems(gallery).filter((f) => {
     if (q && !(norm(f.name_en).includes(q) || norm(f.name_fr).includes(q) || norm(f.scientific).includes(q) || norm(f.local || '').includes(q) || codeMatch(f))) return false;
@@ -1794,7 +1837,7 @@ function openPopup(id) {
       '<div><dt>' + esc(t('country')) + ':</dt><dd>' + esc(f.country || '—') + '</dd></div>' +
       '<div><dt>' + esc(t('place')) + ':</dt><dd>' + esc(f.place || '—') + '</dd></div>';
   }
-  $('#popupContent').innerHTML = '<h2>' + title + (isPending ? ' <span class="pill-unc">' + esc(t('unconfirmed')) + '</span>' : '') + (isEndemicFish(f) ? ' <span class="pill-end">★ ' + esc(t('endemic')) + '</span>' : '') + (adminUnlocked && isUniqueRegion(f) ? ' <span class="pill-uniq">◆ ' + esc(t('unique_region')) + '</span>' : '') + '</h2>' + big +
+  $('#popupContent').innerHTML = '<h2>' + title + (isPending ? ' <span class="pill-unc">' + esc(t('unconfirmed')) + '</span>' : '') + (f.gallery === 'missing_tmp' ? ' <span class="pill-tmp">' + esc(t('tmp_to_validate')) + '</span>' : '') + (isEndemicFish(f) ? ' <span class="pill-end">★ ' + esc(t('endemic')) + '</span>' : '') + (adminUnlocked && isUniqueRegion(f) ? ' <span class="pill-uniq">◆ ' + esc(t('unique_region')) + '</span>' : '') + '</h2>' + big +
     '<div class="cols"><div><h3>' + esc(t('identification')) + '</h3><dl>' +
     '<div><dt>' + esc(t('scientific')) + ':</dt><dd><i>' + esc(f.scientific) + '</i></dd></div>' +
     '<div><dt>' + esc(t('english')) + ':</dt><dd>' + esc(f.name_en) + '</dd></div>' +
@@ -1805,7 +1848,7 @@ function openPopup(id) {
     '<div><h3>' + esc(t('capture')) + '</h3><dl>' + captureRows + '</dl>' +
     (f.inaturalist ? '<p><a href="' + esc(f.inaturalist) + '" target="_blank" rel="noopener">' + esc(t('inat')) + '</a></p>' : '') +
     '</div></div>' +
-    (f.notes && (!isMissing || adminUnlocked) ? '<h3 style="margin-top:16px">' + esc(t('notes')) + '</h3><p class="notes">' + esc(f.notes) + '</p>' : '') +
+    (f.notes && (!isMissing || adminUnlocked || f.gallery === 'missing_tmp') ? '<h3 style="margin-top:16px">' + esc(t('notes')) + '</h3><p class="notes">' + esc(f.notes) + '</p>' : '') +
     (isPending ? '<p class="unconfirmed-note">' + esc(t('unconfirmed_note')) + '</p>' : '') +
     '<button class="share-btn" id="shareBtn">↗ ' + esc(t('share')) + '</button>' +
     (isMissing ? '' : '<button class="share-btn" id="cardBtn" style="margin-left:8px">🃏 ' + esc(t('card_btn')) + '</button>') +
@@ -2101,11 +2144,12 @@ function offlinePanelHTML() {
   const lifelistBox = '<label style="background:#004393;color:#fff;border-color:#004393;font-weight:700"><input type="checkbox" name="offline-region" value="' + OFFLINE_LIFELIST + '" style="accent-color:#E8B84B"' + (m[OFFLINE_LIFELIST] ? ' checked' : '') + '> ' + esc(t('offline_lifelist')) + ' (' + offlineUrlsFor(OFFLINE_LIFELIST).length + ')' + (m[OFFLINE_LIFELIST] ? ' ✓' : '') + '</label>';
   const boxes = lifelistBox + offlineRegions().map((r) =>
     '<label><input type="checkbox" name="offline-region" value="' + esc(r) + '"' + (m[r] ? ' checked' : '') + '> ' + esc(r) + ' (' + offlineUrlsFor(r).length + ')' + (m[r] ? ' ✓' : '') + '</label>').join('');
-  return '<div class="panel"><h3>' + esc(t('offline_title')) + '</h3><p>' + esc(t('offline_text')) + '</p>' +
+  return '<div class="panel" id="adm-offline"><div class="panel-head"><h3>' + esc(t('offline_title')) + '</h3><button class="show-btn" type="button" data-toggle-panel="adm-offline-body">' + esc(t('adm_show')) + '</button></div>' +
+    '<div id="adm-offline-body" hidden><p>' + esc(t('offline_text')) + '</p>' +
     '<div class="radio-row">' + boxes + '</div>' +
     '<button class="btn ghost" id="offlinePrepareBtn" type="button">' + esc(t('offline_prepare')) + '</button> ' +
     '<button class="btn ghost" id="offlineRemoveBtn" type="button">' + esc(t('offline_remove')) + '</button>' +
-    '<div class="small" id="offlineStatus" style="margin-top:8px">' + offlineStatusHTML() + '</div></div>';
+    '<div class="small" id="offlineStatus" style="margin-top:8px">' + offlineStatusHTML() + '</div></div></div>';
 }
 function offlineSelected() {
   return [...document.querySelectorAll('input[name="offline-region"]:checked')].map((el) => el.value);
@@ -2221,57 +2265,49 @@ function adminHTML() {
     ? state.guestbook.map((g) => '<div class="pending-item"><span><b>' + esc(g.name || t('gb_anon')) + '</b>' + (g.contact ? ' · ' + esc(g.contact) : '') + '<br><span class="small">' + esc(g.message) + '</span></span>' +
       '<span><button class="btn small danger" data-delete-gb-pub="' + g.id + '">' + esc(t('delete_btn')) + '</button></span></div>').join('')
     : '';
-  return '<h1 style="color:var(--blue)">' + esc(t('admin_title')) + '</h1><div id="adminMsg"></div>' +
-    '<div class="panel"><h3>' + esc(t('signed_in_as')) + '</h3><p>' + esc(session ? session.email || '' : '') + '</p>' +
-    '<button class="btn ghost" id="signOutBtn">' + esc(t('sign_out')) + '</button></div>' +
-    '<div class="panel"><h3>' + esc(t('bio_panel_title')) + '</h3>' +
-    (bioGate()
-      ? '<p>' + esc(t('bio_on_text')) + '</p><button class="btn ghost" id="bioOffBtn" type="button">' + esc(t('bio_turn_off')) + '</button>'
-      : bioAvailable
-        ? '<p>' + esc(t('bio_off_text')) + '</p><button class="btn ghost" id="bioOnBtn" type="button">' + esc(t('bio_turn_on')) + '</button>'
-        : '<p class="small">' + esc(t('bio_unavailable')) + '</p>') + '</div>' +
-    '<div class="panel"><h3>' + esc(t('sync_status')) + '</h3>' +
-    '<span class="syncdot' + (pendingCount ? ' pending' : '') + '">' + syncLabel + '</span>' +
-    (state.syncError ? '<div class="warn" style="margin-top:10px">' + esc(t('sync_error')) + '<br><span class="small">' + esc(state.syncError.message || '') + (state.syncError.at ? ' · ' + esc(new Date(state.syncError.at).toLocaleString()) : '') + '</span></div>' : '') + outboxDiagHTML() +
-    '<h3 style="margin-top:18px">' + esc(t('data_control')) + '</h3><div class="radio-row">' +
-    radio('blocked', t('sync_blocked')) + radio('wifi', t('sync_wifi')) + radio('both', t('sync_both')) + '</div>' +
-    '<button class="btn ghost" id="syncNow">' + esc(t('sync_now')) + '</button> ' +
-    '<button class="btn ghost" id="backupBtn">' + esc(t('backup_btn')) + '</button>' +
-    '<div class="small" id="backupInfo" style="margin-top:8px">' + backupInfoHTML() + '</div></div>' +
-    offlinePanelHTML() +
-    '<div class="panel"><h3>' + esc(t('goals_title')) + '</h3><div class="form-grid">' +
-    '<div><label>' + esc(t('goal_life_target')) + '</label><input type="number" id="goalLife" min="1" value="' + tg.lifelist + '"></div>' +
-    '<div><label>' + esc(t('goal_qc_target')) + '</label><input type="number" id="goalQcTarget" min="1" value="' + tg.qcTarget + '"></div>' +
-    '</div><p class="small">' + esc(t('goals_note')) + '</p>' +
-    '<button class="btn" id="goalsSaveBtn" type="button">' + esc(t('save_btn')) + '</button></div>' +
-    '<div class="panel"><h3>' + esc(t('pending_title')) + ' (' + state.pending.length + ')</h3>' + pendingList + '</div>' +
-    '<div class="panel"><h3>📖 ' + esc(t('gb_admin_title')) + '</h3>' +
-    '<p>' + esc(t('gb_visits')) + ' : <b>' + (typeof state.visits === 'number' ? state.visits : '—') + '</b></p>' +
-    '<h3 style="margin-top:14px">' + esc(t('gb_pending_title')) + ' (' + (state.guestbookPending || []).length + ')</h3>' + gbPendingList +
-    '<h3 style="margin-top:14px">' + esc(t('gb_approved_count')) + ' (' + (state.guestbook || []).length + ')</h3>' + gbApprovedList + '</div>' +
-    '<div class="panel"><h3 id="formTitle">' + esc(t('add_title')) + '</h3>' +
+  const tmpItems = missingTmpAll();
+  const tmpList = tmpItems.length
+    ? tmpItems.map((f) => '<div class="pending-item"><span><b>' + esc(codeBadge(f)) + ' · ' + esc(primaryName(f)) + '</b>' + (f.scientific ? ' · <i>' + esc(f.scientific) + '</i>' : '') + '<br><span class="small">' + esc((f.regions || []).join(', ')) + '</span></span>' +
+      '<span><button class="btn small danger" data-delete-tmp="' + f.id + '">' + esc(t('delete_btn')) + '</button></span></div>').join('')
+    : '<p class="small">' + esc(t('tmp_empty')) + '</p>';
+  const todoCount = pendItems.length + (state.guestbookPending || []).length + tmpItems.length;
+  const panel = (id, title, body, open) =>
+    '<div class="panel" id="adm-' + id + '"><div class="panel-head"><h3>' + title + '</h3>' +
+    '<button class="show-btn" type="button" data-toggle-panel="adm-' + id + '-body">' + esc(t(open ? 'adm_hide' : 'adm_show')) + '</button></div>' +
+    '<div id="adm-' + id + '-body"' + (open ? '' : ' hidden') + '>' + body + '</div></div>';
+  const backupShort = state.lastBackup ? new Date(state.lastBackup).toLocaleDateString(lang === 'fr' ? 'fr-CA' : 'en-CA') : '—';
+  const summary = '<div class="admin-summary"><span>' + syncLabel + '</span>' +
+    '<span class="neutral">' + esc(t('adm_backup')) + ' : ' + esc(backupShort) + (backupDue() ? ' ●' : '') + '</span>' +
+    '<span class="neutral">' + esc(t('adm_todo_count')) + ' : ' + todoCount + '</span>' +
+    '<span class="neutral">' + esc(t('adm_visits')) + ' : ' + (typeof state.visits === 'number' ? state.visits : '—') + '</span></div>';
+  const navBtn = (id, label) => '<button type="button" data-admin-nav="adm-' + id + '">' + esc(label) + '</button>';
+  const adminNav = '<div class="admin-nav">' + navBtn('todo', t('adm_todo')) + navBtn('fish', t('adm_fish')) + navBtn('tmp', t('adm_tmp')) +
+    navBtn('offline', t('offline_title')) + navBtn('data', t('adm_data')) + navBtn('settings', t('adm_settings')) + navBtn('security', t('adm_security')) + '</div>';
+  const todoBody =
+    '<h3 style="margin-top:14px">' + esc(t('pending_title')) + ' (' + pendItems.length + ')</h3>' + pendingList +
+    '<h3 style="margin-top:14px">📖 ' + esc(t('gb_pending_title')) + ' (' + (state.guestbookPending || []).length + ')</h3>' + gbPendingList +
+    '<h3 style="margin-top:14px">' + esc(t('tmp_list')) + ' (' + tmpItems.length + ')</h3>' + tmpList +
+    '<h3 style="margin-top:14px">' + esc(t('gb_approved_count')) + ' (' + (state.guestbook || []).length + ')</h3>' + gbApprovedList;
+  const fishBody =
     '<label>' + esc(t('edit_existing')) + '</label><select id="editSelect"><option value="">' + esc(t('choose_fish')) + '</option>' + editOptions + '</select>' +
-    '<form id="fishForm"><div class="form-grid">' +
+    '<form id="fishForm"><h3 class="form-subhead">' + esc(lang === 'fr' ? 'Identité' : 'Identity') + '</h3><div class="form-grid">' +
     '<div><label>' + esc(t('f_en')) + ' *</label><input id="af_en" required></div>' +
     '<div><label>' + esc(t('f_fr')) + ' *</label><input id="af_fr" required></div>' +
     '<div><label>' + esc(t('f_sci')) + ' *</label><input id="af_sci" required></div>' +
     '<div><label>' + esc(t('f_family')) + '</label><input id="af_family" required></div>' +
     '<div><label>' + esc(t('f_local')) + '</label><input id="af_local"></div>' +
     '<div><label><input type="checkbox" id="af_endemic" style="width:auto;vertical-align:middle"> ' + esc(t('f_endemic')) + '</label><div class="small">' + esc(t('endemic_hint')) + '</div></div>' +
+    '</div><h3 class="form-subhead">' + esc(t('capture')) + '</h3><div class="form-grid">' +
     '<div><label>' + esc(t('f_gallery')) + '</label><select id="af_gallery"><option value="main">Main species</option><option value="subspecies">Subspecies and variants</option><option value="hybrids">Hybrids</option></select></div>' +
     '<div><label>' + esc(t('f_water')) + '</label><select id="af_water"><option>Freshwater</option><option>Saltwater</option><option>Variant</option></select></div>' +
-    /* The date input starts on today (the publication day, which is also
-       the payload fallback when left untouched) so the owner sees which
-       date will be used. fillForm() overwrites it with the fish's own
-       date whenever one is loaded — editing never alters an existing
-       date through this pre-fill. */
     '<div><label>' + esc(t('f_date')) + '</label><input type="date" id="af_date" value="' + todayLocalISO() + '"></div>' +
+    '<div><label>' + esc(t('f_status')) + '</label><select id="af_status"><option value="pending">' + esc(t('st_pending')) + '</option><option value="caught">' + esc(t('st_caught')) + '</option></select></div>' +
     '<div><label>' + esc(t('f_country')) + '</label><input id="af_country" placeholder="Canada"></div>' +
     '<div><label>' + esc(t('f_place')) + '</label><input id="af_place" placeholder="Québec"></div>' +
     '<div><label>' + esc(t('f_inat')) + '</label><input id="af_inat" type="url" placeholder="https://www.inaturalist.org/observations/…"></div>' +
     '</div>' +
     '<div id="numRow" hidden><label>' + esc(t('f_num')) + '</label><input type="number" id="af_num" min="1"></div>' +
-    '<label>' + esc(t('f_status')) + '</label><select id="af_status"><option value="pending">' + esc(t('st_pending')) + '</option><option value="caught">' + esc(t('st_caught')) + '</option></select>' +
+    '<h3 class="form-subhead">' + esc(lang === 'fr' ? 'Photo et notes' : 'Photo and notes') + '</h3>' +
     '<label>' + esc(t('f_notes')) + '</label><textarea id="af_notes"></textarea>' +
     '<label>' + esc(t('f_photo')) + '</label><input type="file" id="af_photo" accept="image/*">' +
     '<div class="cropbox" id="cropBox" hidden><p class="small">' + esc(t('crop_hint')) + '</p>' +
@@ -2282,9 +2318,6 @@ function adminHTML() {
     '<div id="photoPreview" style="margin-top:10px"></div>' +
     '<button class="btn" type="submit" id="saveBtn">' + esc(t('save')) + '</button> ' +
     '<button class="btn ghost" type="button" id="cancelEdit" hidden>' + esc(t('cancel_edit')) + '</button>' +
-    /* Danger zone: only revealed when an existing caught fish is loaded
-       for editing (wireAdmin toggles #deleteZone). Visually separated
-       from Save, and the delete itself needs the typed-number safety. */
     '<div class="danger-zone" id="deleteZone" hidden>' +
     '<button class="btn danger-outline" type="button" id="deleteFishBtn">' + esc(t('del_btn')) + '</button>' +
     '<div class="danger-box" id="deleteConfirm" hidden>' +
@@ -2295,9 +2328,54 @@ function adminHTML() {
     '<input id="deleteCode" inputmode="numeric" autocomplete="off" style="max-width:160px">' +
     '<button class="btn danger" type="button" id="deleteFinalBtn" disabled>' + esc(t('del_final')) + '</button> ' +
     '<button class="btn ghost" type="button" id="deleteCancelBtn">' + esc(t('del_cancel')) + '</button>' +
-    '</div></div></form></div>' +
-    '<div class="panel"><h3>' + esc(t('data_source')) + '</h3><p>' + esc(t(state.dataSource === 'live' ? 'source_live' : state.dataSource === 'bundled' ? 'source_bundled' : 'source_cache')) + '</p>' +
-    '<button class="btn ghost" id="refreshBtn">' + esc(t('refresh_btn')) + '</button></div>';
+    '</div></div></form>';
+  const regionOptions = REGIONS.map((r) => '<option value="' + esc(r) + '">').join('');
+  const tmpBody =
+    '<p>' + esc(t('tmp_text')) + '</p><form id="tmpForm"><div class="form-grid">' +
+    '<div><label>' + esc(t('f_en')) + '</label><input id="tmp_en"></div>' +
+    '<div><label>' + esc(t('f_fr')) + '</label><input id="tmp_fr"></div>' +
+    '<div><label>' + esc(t('f_sci')) + '</label><input id="tmp_sci"></div>' +
+    '<div><label>' + esc(t('f_family')) + '</label><input id="tmp_family"></div>' +
+    '<div><label>' + esc(t('tmp_region')) + '</label><input id="tmp_region" list="tmpRegions"><datalist id="tmpRegions">' + regionOptions + '</datalist></div>' +
+    '<div><label>' + esc(t('f_water')) + '</label><select id="tmp_water"><option>Freshwater</option><option>Saltwater</option></select></div>' +
+    '</div><label>' + esc(t('tmp_notes')) + '</label><textarea id="tmp_notes"></textarea>' +
+    '<button class="btn" type="submit">' + esc(t('tmp_add')) + '</button></form>';
+  const dataBody =
+    '<h3 style="margin-top:14px">' + esc(t('sync_status')) + '</h3>' +
+    '<span class="syncdot' + (pendingCount ? ' pending' : '') + '">' + syncLabel + '</span>' +
+    (state.syncError ? '<div class="warn" style="margin-top:10px">' + esc(t('sync_error')) + '<br><span class="small">' + esc(state.syncError.message || '') + (state.syncError.at ? ' · ' + esc(new Date(state.syncError.at).toLocaleString()) : '') + '</span></div>' : '') + outboxDiagHTML() +
+    '<h3 style="margin-top:18px">' + esc(t('data_control')) + '</h3><div class="radio-row">' +
+    radio('blocked', t('sync_blocked')) + radio('wifi', t('sync_wifi')) + radio('both', t('sync_both')) + '</div>' +
+    '<button class="btn ghost" id="syncNow">' + esc(t('sync_now')) + '</button> ' +
+    '<button class="btn ghost" id="backupBtn">' + esc(t('backup_btn')) + '</button>' +
+    '<div class="small" id="backupInfo" style="margin-top:8px">' + backupInfoHTML() + '</div>' +
+    '<h3 style="margin-top:18px">' + esc(t('data_source')) + '</h3><p>' + esc(t(state.dataSource === 'live' ? 'source_live' : state.dataSource === 'bundled' ? 'source_bundled' : 'source_cache')) + '</p>' +
+    '<button class="btn ghost" id="refreshBtn">' + esc(t('refresh_btn')) + '</button>';
+  const settingsBody =
+    '<h3 style="margin-top:14px">' + esc(t('goals_title')) + '</h3><div class="form-grid">' +
+    '<div><label>' + esc(t('goal_life_target')) + '</label><input type="number" id="goalLife" min="1" value="' + tg.lifelist + '"></div>' +
+    '<div><label>' + esc(t('goal_qc_target')) + '</label><input type="number" id="goalQcTarget" min="1" value="' + tg.qcTarget + '"></div>' +
+    '</div><p class="small">' + esc(t('goals_note')) + '</p>' +
+    '<button class="btn" id="goalsSaveBtn" type="button">' + esc(t('save_btn')) + '</button>';
+  const securityBody =
+    '<h3 style="margin-top:14px">' + esc(t('signed_in_as')) + '</h3><p>' + esc(session ? session.email || '' : '') + '</p>' +
+    '<button class="btn ghost" id="signOutBtn">' + esc(t('sign_out')) + '</button>' +
+    '<h3 style="margin-top:18px">' + esc(t('bio_panel_title')) + '</h3>' +
+    (bioGate()
+      ? '<p>' + esc(t('bio_on_text')) + '</p><button class="btn ghost" id="bioOffBtn" type="button">' + esc(t('bio_turn_off')) + '</button>'
+      : bioAvailable
+        ? '<p>' + esc(t('bio_off_text')) + '</p><button class="btn ghost" id="bioOnBtn" type="button">' + esc(t('bio_turn_on')) + '</button>'
+        : '<p class="small">' + esc(t('bio_unavailable')) + '</p>');
+  return '<h1 style="color:var(--blue)">' + esc(t('admin_title')) + '</h1><div id="adminMsg"></div>' + summary + adminNav +
+    panel('todo', esc(t('adm_todo')) + ' (' + todoCount + ')', todoBody, true) +
+    '<div class="panel" id="adm-fish"><div class="panel-head"><h3 id="formTitle">' + esc(t('add_title')) + '</h3>' +
+    '<button class="show-btn" type="button" data-toggle-panel="adm-fish-body">' + esc(t('adm_hide')) + '</button></div>' +
+    '<div id="adm-fish-body">' + fishBody + '</div></div>' +
+    panel('tmp', esc(t('tmp_title')), tmpBody, false) +
+    offlinePanelHTML() +
+    panel('data', esc(t('adm_data')), dataBody, !!(pendingCount || state.syncError)) +
+    panel('settings', esc(t('adm_settings')), settingsBody, false) +
+    panel('security', esc(t('adm_security')), securityBody, false);
 }
 function adminMsg(html, ok) { const m = $('#adminMsg'); if (m) m.innerHTML = '<div class="' + (ok ? 'ok' : 'warn') + '">' + html + '</div>'; }
 
@@ -2427,6 +2505,61 @@ function wireAdmin() {
   if (bioOnBtn) bioOnBtn.addEventListener('click', async () => { try { await bioRegister(); render(); } catch (e) { adminMsg(esc(t('bio_failed')), false); } });
   const bioOffBtn = $('#bioOffBtn');
   if (bioOffBtn) bioOffBtn.addEventListener('click', () => { bioDisable(); render(); });
+  document.querySelectorAll('[data-toggle-panel]').forEach((b) => b.addEventListener('click', () => {
+    const el = document.getElementById(b.getAttribute('data-toggle-panel'));
+    if (!el) return;
+    el.hidden = !el.hidden;
+    b.textContent = t(el.hidden ? 'adm_show' : 'adm_hide');
+  }));
+  document.querySelectorAll('[data-admin-nav]').forEach((b) => b.addEventListener('click', () => {
+    const panelEl = document.getElementById(b.getAttribute('data-admin-nav'));
+    if (!panelEl) return;
+    const body = panelEl.querySelector('[id$="-body"]');
+    if (body && body.hidden) {
+      body.hidden = false;
+      const btn = panelEl.querySelector('[data-toggle-panel]');
+      if (btn) btn.textContent = t('adm_hide');
+    }
+    panelEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }));
+  const tmpForm = $('#tmpForm');
+  if (tmpForm) tmpForm.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const nameEn = $('#tmp_en').value.trim(), nameFr = $('#tmp_fr').value.trim(), sci = $('#tmp_sci').value.trim();
+    if (!nameEn && !nameFr && !sci) { adminMsg(esc(t('tmp_required')), false); return; }
+    if (sci) {
+      const dup = state.fish.concat(state.pending).find((x) => norm(x.scientific) === norm(sci));
+      if (dup && !confirm(t('dup_title') + ' — ' + t('dup_msg') + (dup.status === 'missing' ? codeBadge(dup) + ' ' : '') + primaryName(dup) + ' (' + dup.scientific + '). ' + t('dup_ask'))) return;
+    }
+    const region = $('#tmp_region').value.trim();
+    const regions = region ? [region] : [];
+    const countries = countriesFor(regions);
+    const water = $('#tmp_water').value;
+    const code = missingTmpAll().reduce((m, f) => Math.max(m, parseInt(f.quest, 10) || 0), 0) + 1;
+    const nf = {
+      id: 'local-tmp-' + Date.now(), dbId: null, num: null, quest: String(code), gallery: 'missing_tmp',
+      category: water, water, name_en: nameEn, name_fr: nameFr, local: '', scientific: sci,
+      family: $('#tmp_family').value.trim(), date: '', country: countries[0] || '', countries, place: '',
+      notes: $('#tmp_notes').value.trim(), photo: null, inaturalist: '', status: 'missing', priority: false,
+      suggested_place: '', when: '', regions
+    };
+    state.fish.push(nf);
+    queueOp({ kind: 'insertTmp', localId: nf.id, insertedDbId: null, payload: {
+      tmp_code: code, scientific_name: sci || null, family: nf.family || null,
+      name_fr: nameFr || null, name_en: nameEn || null, regions: region || null,
+      water_type: water, notes: nf.notes || null, photo: null
+    } });
+    saveState(); render();
+    adminMsg(esc(t('tmp_saved')) + 'Tmp ' + code, true);
+  });
+  document.querySelectorAll('[data-delete-tmp]').forEach((b) => b.addEventListener('click', () => {
+    const f = state.fish.find((x) => x.id === b.getAttribute('data-delete-tmp'));
+    if (!f) return;
+    state.fish = state.fish.filter((x) => x.id !== f.id);
+    if (f.dbId) queueOp({ kind: 'deleteTmp', dbId: f.dbId });
+    else state.outbox = state.outbox.filter((o) => !(o.kind === 'insertTmp' && o.localId === f.id));
+    saveState(); render();
+  }));
   document.querySelectorAll('input[name=syncmode]').forEach((r) => r.addEventListener('change', () => { state.syncMode = r.value; saveState(); processOutbox(false); }));
   $('#backupBtn').addEventListener('click', () => doBackup($('#backupBtn')));
   const offPrep = $('#offlinePrepareBtn'); if (offPrep) offPrep.addEventListener('click', prepareOfflineRegions);
@@ -2652,7 +2785,7 @@ function wireAdmin() {
     let transferDbId = null, transferTable = 'missing_species';
     if (wasTransfer) {
       const tf = state.fish.find((x) => x.id === transferFromId);
-      if (tf) { transferDbId = tf.dbId || null; transferTable = tf.gallery === 'missing_rt' ? 'missing_rt' : 'missing_species'; }
+      if (tf) { transferDbId = tf.dbId || null; transferTable = tf.gallery === 'missing_rt' ? 'missing_rt' : tf.gallery === 'missing_tmp' ? 'missing_tmp' : 'missing_species'; }
       state.fish = state.fish.filter((x) => x.id !== transferFromId);
     }
     if (asPending) {

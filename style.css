@@ -279,3 +279,16 @@ textarea{min-height:74px;resize:vertical}
 .tr-tag.ok{background:#E8B84B;color:#072036}
 .tr-tag.no{background:transparent;border:1px solid #7A8A96;color:#B9C4CC}
 @media (max-width:520px){.tr-sil{flex-basis:72px}.tr-sil img{max-width:72px;max-height:48px}}
+.badge.tmp{background:#E65100}
+.count.tmp{background:#fbe9e7;color:#bf360c}
+.rowcard .right .num.tmp{color:#E65100}
+.pill-tmp{background:#E65100;color:#fff;border-radius:999px;padding:3px 10px;font-size:.78rem;font-weight:700;vertical-align:middle}
+.admin-summary{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+.admin-summary span{background:#e6f4ea;color:#1d6b34;font-weight:700;border-radius:999px;padding:7px 12px;font-size:.9rem}
+.admin-summary span.neutral{background:#e8eff8;color:var(--blue)}
+.admin-nav{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 4px}
+.admin-nav button{text-decoration:none;color:var(--blue);background:#fff;border:1px solid var(--border);border-radius:999px;padding:8px 13px;font-weight:700;font-size:.92rem;cursor:pointer}
+.panel-head{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.panel-head h3{margin:0}
+.show-btn{border:2px solid var(--blue);background:#fff;color:var(--blue);border-radius:10px;padding:7px 14px;font-weight:800;cursor:pointer}
+.form-subhead{color:var(--blue);border-bottom:2px solid #e8eff8;padding-bottom:6px;margin:22px 0 4px;font-size:1.05rem}
