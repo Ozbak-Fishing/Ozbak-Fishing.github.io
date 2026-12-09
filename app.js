@@ -20,7 +20,7 @@ let state = null;
 let adminUnlocked = false; // true only when signed in AND verified as admin in Supabase (user_roles)
 let formPhoto = null;        // dataURL chosen/cropped in the admin form
 let tmpPhotoDataUrl = null;  // optional photo chosen in the Tmp form
-const APP_VERSION = 'r57';   // shown in Admin summary; bump with data.json on each deploy
+const APP_VERSION = 'r58';   // shown in Admin summary; bump with data.json on each deploy
 let transferFromId = null;   // missing_qc fish id being transferred
 let editId = null;           // fish id being edited
 
@@ -2299,7 +2299,7 @@ function adminHTML() {
   const countryList = dataList('countryList', state.fish.flatMap((f) => f.countries || [f.country]));
   const placeList = dataList('placeList', state.fish.map((f) => f.place).concat(REGIONS));
   const fishBody =
-    '<label>' + esc(t('edit_existing')) + '</label><input type="search" id="editSearch" placeholder="' + esc(t('edit_search_ph')) + '"><select id="editSelect" style="margin-top:6px"><option value="">' + esc(t('choose_fish')) + '</option>' + editOptions + '</select>' +
+    '<label>' + esc(t('edit_existing')) + '</label><input type="search" id="editSearch" placeholder="' + esc(t('edit_search_ph')) + '"><div id="editResults"></div><select id="editSelect" style="margin-top:6px"><option value="">' + esc(t('choose_fish')) + '</option>' + editOptions + '</select>' +
     '<form id="fishForm"><h3 class="form-subhead">' + esc(lang === 'fr' ? 'Identité' : 'Identity') + '</h3><div class="form-grid">' +
     '<div><label>' + esc(t('f_en')) + ' *</label><input id="af_en" required></div>' +
     '<div><label>' + esc(t('f_fr')) + ' *</label><input id="af_fr" required></div>' +
@@ -2545,6 +2545,16 @@ function wireAdmin() {
         .filter((o, i) => i === 0 || !q || norm(o.text).includes(q))
         .map((o) => '<option value="' + esc(o.value) + '">' + esc(o.text) + '</option>').join('');
       if ([...sel.options].some((o) => o.value === keep)) sel.value = keep;
+      const box = $('#editResults');
+      if (box) {
+        const matches = q ? allEditOptions.filter((o, i) => i > 0 && norm(o.text).includes(q)).slice(0, 12) : [];
+        box.innerHTML = matches.map((o) => '<button type="button" class="btn ghost" data-edit-pick="' + esc(o.value) + '" style="display:block;width:100%;text-align:left;margin-top:4px">' + esc(o.text) + '</button>').join('');
+        box.querySelectorAll('[data-edit-pick]').forEach((b) => b.addEventListener('click', () => {
+          sel.value = b.getAttribute('data-edit-pick');
+          sel.dispatchEvent(new Event('change', { bubbles: true }));
+          box.innerHTML = '';
+        }));
+      }
     });
   }
   tmpPhotoDataUrl = null;
