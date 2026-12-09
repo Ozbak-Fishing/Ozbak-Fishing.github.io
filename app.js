@@ -20,7 +20,7 @@ let state = null;
 let adminUnlocked = false; // true only when signed in AND verified as admin in Supabase (user_roles)
 let formPhoto = null;        // dataURL chosen/cropped in the admin form
 let tmpPhotoDataUrl = null;  // optional photo chosen in the Tmp form
-const APP_VERSION = 'r71';   // shown in Admin summary; bump with data.json on each deploy
+const APP_VERSION = 'r72';   // shown in Admin summary; bump with data.json on each deploy
 let transferFromId = null;   // missing_qc fish id being transferred
 let editId = null;           // fish id being edited
 let pendingEditId = null;    // fish to load when Admin opens (popup Edit button)
@@ -2514,7 +2514,7 @@ function adminHTML() {
   const healthBody = (() => {
     const caughtAll = state.fish.filter((f) => ['main','subspecies','hybrids'].includes(f.gallery));
     const missAll = state.fish.filter((f) => String(f.gallery).startsWith('missing'));
-    const sciCount = {}; state.fish.forEach((f) => { const k = norm(f.scientific || ''); if (k) sciCount[k] = (sciCount[k] || 0) + 1; });
+    const sciCount = {}; state.fish.filter((f) => f.gallery !== 'subspecies').forEach((f) => { const k = norm(f.scientific || ''); if (k) sciCount[k] = (sciCount[k] || 0) + 1; });
     const numCount = {}; caughtAll.forEach((f) => { const k = f.gallery + ':' + f.num; numCount[k] = (numCount[k] || 0) + 1; });
     const rows = [
       ['health_no_photo', caughtAll.filter((f) => !f.photo).length],
