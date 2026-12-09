@@ -2232,7 +2232,7 @@
    "notes": null,
    "status": "missing",
    "endemic": false,
-   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/Rt18_Clinostomus-funduloides.jpg",
+   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/Rt18_Clinostomus-funduloides-v2.jpg",
    "is_priority": false
   },
   {
@@ -2596,7 +2596,7 @@
    "notes": "Micro fishing très fin au ver dans les herbiers (Nith, Grand). Minuscule (3-4 cm). Désignation COSEPAC 1989 non retrouvée dans les sources consultées : aucun statut légal connu (S4 en Ontario).",
    "status": "missing",
    "endemic": false,
-   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/Rt48_Etheostoma-microperca.jpg",
+   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/Rt48_Etheostoma-microperca-v2.jpg",
    "is_priority": false
   },
   {
@@ -2622,7 +2622,7 @@
    "notes": null,
    "status": "missing",
    "endemic": false,
-   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/Rt50_Etheostoma-variatum.jpg",
+   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/Rt50_Etheostoma-variatum-v2.jpg",
    "is_priority": false
   },
   {
@@ -2661,7 +2661,7 @@
    "notes": "Petit fondule des marais salés, souvent confondu avec le choquemort.",
    "status": "missing",
    "endemic": false,
-   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/Rt53_Fundulus-luciae.jpg",
+   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/Rt53_Fundulus-luciae-v2.jpg",
    "is_priority": false
   },
   {
@@ -3259,7 +3259,7 @@
    "notes": "PROTÉGÉ — menacée (LEP : Menacée ; Ontario : Menacée). Ne pas cibler ; remise à l'eau immédiate si capture accidentelle. COSEPAC 2011, LEP annexe 1 (2019). Aire canadienne limitée au sud-ouest ontarien, absent du Québec.",
    "status": "missing",
    "endemic": false,
-   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/Rt100_Notropis-photogenis.jpg",
+   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/Rt100_Notropis-photogenis-v2.jpg",
    "is_priority": false
   },
   {
@@ -3415,7 +3415,7 @@
    "notes": "PROTÉGÉ au NJ (espèce préoccupante, tables NJDEP) — prise interdite. Ne pas cibler ; prise accidentelle = remise à l'eau immédiate.",
    "status": "missing",
    "endemic": false,
-   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/Rt113_Percina-peltata.jpg",
+   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/Rt113_Percina-peltata-v2.jpg",
    "is_priority": false
   },
   {
@@ -3545,7 +3545,7 @@
    "notes": "Introduit.",
    "status": "missing",
    "endemic": false,
-   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/Rt123_Rhodeus-sericeus-crop.jpg",
+   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/Rt123_Rhodeus-sericeus-v2.jpg",
    "is_priority": false
   },
   {
@@ -3634,5 +3634,5 @@
   "missing_qc": 78,
   "missing_rt": 125
  },
- "version": "2026-12-09-r67"
+ "version": "2026-12-09-r68"
 }
