@@ -20,7 +20,7 @@ let state = null;
 let adminUnlocked = false; // true only when signed in AND verified as admin in Supabase (user_roles)
 let formPhoto = null;        // dataURL chosen/cropped in the admin form
 let tmpPhotoDataUrl = null;  // optional photo chosen in the Tmp form
-const APP_VERSION = 'r64';   // shown in Admin summary; bump with data.json on each deploy
+const APP_VERSION = 'r65';   // shown in Admin summary; bump with data.json on each deploy
 let transferFromId = null;   // missing_qc fish id being transferred
 let editId = null;           // fish id being edited
 let pendingEditId = null;    // fish to load when Admin opens (popup Edit button)
@@ -60,7 +60,7 @@ const T = {
     f_endemic: '★ Endemic species', endemic: 'Endemic', endemic_only: '★ Endemics only', unique_only: '◆ Uniques only', unique_region: 'Unique to the region',
     code_legend: 'Qc = Québec species (can be caught elsewhere) · Rt = road trip · V = travel · Tmp = temporary, information to validate · ★ = endemic',
     tmp_to_validate: 'Information to validate', miss_tmp: 'Temporary', miss_v: 'Travel', edit_btn: 'Edit', local_save: 'Save local name', tmp_convert: 'Convert',
-    adm_todo: 'To handle', adm_fish: 'Fish', adm_tmp: 'Temporary Missing', adm_data: 'Data', adm_settings: 'Settings', adm_security: 'Security', adm_show: 'Show', adm_hide: 'Hide',
+    adm_todo: 'To handle', adm_fish: 'Fish', adm_tmp: 'Temporary Missing', adm_data: 'Data', adm_settings: 'Settings', adm_security: 'Security', adm_trash: 'Trash', trash_text: 'Deleted in the last 30 days. Restorable in one tap; after 30 days, erased for good automatically.', trash_empty: 'Trash is empty.', trash_restore: 'Restore', trash_erase: 'Erase', trash_left: 'days left', adm_show: 'Show', adm_hide: 'Hide',
     adm_backup: 'Backup', adm_visits: 'Visits', adm_todo_count: 'To handle',
     tmp_title: 'Add a temporary Missing', tmp_text: 'Note what a local told you, on the spot. The fiche is public with a Tmp code and an “information to validate” note, outside the Qc/Rt counters, until the information is checked and converted to a real Qc / Rt / V code.',
     tmp_region: 'Region (existing or new, e.g. Cuba)', tmp_notes: 'Notes — what the local said, where…', tmp_add: 'Add the Tmp fiche', tmp_saved: 'Tmp fiche added: ', tmp_required: 'Give at least one name (English, French or scientific).', tmp_list: 'Temporary fiches to validate', tmp_empty: 'No temporary fiche.', edit_search_ph: 'Search by name, scientific name or #…', tmp_photo: 'Photo (optional)',
@@ -174,7 +174,7 @@ const T = {
     f_endemic: '★ Espèce endémique', endemic: 'Endémique', endemic_only: '★ Endémiques seulement', unique_only: '◆ Uniques seulement', unique_region: 'Unique à la région',
     code_legend: 'Qc = espèce du Québec (peut être prise ailleurs) · Rt = road trip · V = voyage · Tmp = temporaire, information à valider · ★ = endémique',
     tmp_to_validate: 'Information à valider', miss_tmp: 'Temporaire', miss_v: 'Voyage', edit_btn: 'Modifier', local_save: 'Enregistrer le nom local', tmp_convert: 'Convertir',
-    adm_todo: 'À traiter', adm_fish: 'Poisson', adm_tmp: 'Missing temporaire', adm_data: 'Données', adm_settings: 'Réglages', adm_security: 'Sécurité', adm_show: 'Show', adm_hide: 'Hide',
+    adm_todo: 'À traiter', adm_fish: 'Poisson', adm_tmp: 'Missing temporaire', adm_data: 'Données', adm_settings: 'Réglages', adm_security: 'Sécurité', adm_trash: 'Corbeille', trash_text: 'Supprimés depuis moins de 30 jours. Restaurables en un tap ; après 30 jours, effacés pour de vrai automatiquement.', trash_empty: 'La corbeille est vide.', trash_restore: 'Restaurer', trash_erase: 'Effacer', trash_left: 'jours restants', adm_show: 'Show', adm_hide: 'Hide',
     adm_backup: 'Sauvegarde', adm_visits: 'Visites', adm_todo_count: 'À traiter',
     tmp_title: 'Ajouter un Missing temporaire', tmp_text: 'Note sur place ce qu’un local t’a dit. La fiche est publique avec un code Tmp et la mention « information à valider », hors compteurs Qc/Rt, jusqu’à vérification puis conversion en vrai code Qc / Rt / V.',
     tmp_region: 'Région (existante ou nouvelle, ex. Cuba)', tmp_notes: 'Notes — ce que le local a dit, où…', tmp_add: 'Ajouter la fiche Tmp', tmp_saved: 'Fiche Tmp ajoutée : ', tmp_required: 'Donne au moins un nom (anglais, français ou scientifique).', tmp_list: 'Fiches temporaires à valider', tmp_empty: 'Aucune fiche temporaire.', edit_search_ph: 'Rechercher par nom, nom scientifique ou #…', tmp_photo: 'Photo (facultative)',
@@ -450,13 +450,25 @@ async function fetchLiveDataset() {
   const mapGb = (r) => ({ id: r.id, name: r.name || '', message: r.message || '', contact: r.contact || '', created_at: r.created_at || '' });
   /* A message whose deletion is still queued must not resurrect from the
      live copy while its delete waits to sync (same rule as fish deletes). */
-  const gbDeleted = new Set((state.outbox || []).filter((o) => o.kind === 'guestbookDelete').map((o) => String(o.dbId)));
+  const gbDeleted = new Set((state.outbox || []).filter((o) => o.kind === 'guestbookDelete' || (o.kind === 'trashDelete' && o.table === 'guestbook')).map((o) => String(o.dbId)));
   state.guestbook = (gb || []).map(mapGb).filter((g) => !gbDeleted.has(String(g.id)));
   if (session && adminVerified) {
     try {
       const pend = await sbGet('/rest/v1/guestbook?select=*&approved=eq.false&order=created_at.asc', session.access_token);
       state.guestbookPending = (pend || []).map(mapGb).filter((g) => !gbDeleted.has(String(g.id)));
     } catch (e) { /* moderation list stays as-is */ }
+  }
+  if (session && adminVerified) {
+    try {
+      const tr = await sbGet('/rest/v1/trash?select=*&order=deleted_at.desc', session.access_token);
+      const gone = new Set((state.outbox || []).filter((o) => o.kind === 'restoreTrash' || o.kind === 'purgeTrash').map((o) => String(o.trashId)));
+      state.trash = (tr || []).filter((x) => !gone.has(String(x.id)));
+      const cutoff = Date.now() - 30 * 86400000;
+      state.trash.filter((x) => new Date(x.deleted_at).getTime() < cutoff).forEach((x) => {
+        state.outbox.push({ kind: 'purgeTrash', trashId: x.id, photoFile: storageFileNameFromUrl(x.payload && (x.payload.image_url || x.payload.photo)) });
+      });
+      state.trash = state.trash.filter((x) => new Date(x.deleted_at).getTime() >= cutoff);
+    } catch (e) { /* trash unavailable: keep local copy */ }
   }
   try {
     const vs = await sbGet('/rest/v1/visit_stats?select=total&id=eq.1');
@@ -652,7 +664,7 @@ function deleteCaughtFish(f) {
     /* Numbers are NOT renumbered: the other fish keep theirs. If the
        deleted fish held the highest number of its gallery, nextNum()
        (max + 1) may hand that number to the next catch — intended. */
-    queueOp({ kind: 'delete', dbId: f.dbId, photoFile: storageFileNameFromUrl(f.photo) });
+    queueOp({ kind: 'trashDelete', table: 'species', dbId: f.dbId, label: '#' + (f.num || '?') + ' · ' + primaryName(f), payload: speciesPayload(f), trashId: null });
   } else {
     /* Local-only fish (never synced — its insert is still queued): drop
        the queued op(s) for it and forget it locally. No server call
@@ -769,6 +781,22 @@ async function executeOp(op) {
     await sbWrite('PATCH', '/rest/v1/' + op.table + '?id=eq.' + op.dbId, { local_name: op.value || null });
   } else if (op.kind === 'deleteTmp') {
     await sbWrite('DELETE', '/rest/v1/missing_tmp?id=eq.' + op.dbId, null);
+  } else if (op.kind === 'trashDelete') {
+    if (!op.trashId) {
+      const rows = await sbWrite('POST', '/rest/v1/trash', { kind: op.table, label: op.label || '', payload: op.payload }, 'return=representation');
+      const row = Array.isArray(rows) ? rows[0] : rows;
+      if (row && row.id) { op.trashId = row.id; saveState(); }
+    }
+    await sbWrite('DELETE', '/rest/v1/' + op.table + '?id=eq.' + op.dbId, null);
+  } else if (op.kind === 'restoreTrash') {
+    if (!op.restored) {
+      await sbWrite('POST', '/rest/v1/' + op.table, op.payload, 'return=representation');
+      op.restored = true; saveState();
+    }
+    await sbWrite('DELETE', '/rest/v1/trash?id=eq.' + op.trashId, null);
+  } else if (op.kind === 'purgeTrash') {
+    await sbWrite('DELETE', '/rest/v1/trash?id=eq.' + op.trashId, null);
+    if (op.photoFile) await deletePhotoFile(op.photoFile);
   } else if (op.kind === 'guestbookApprove') {
     await sbWrite('PATCH', '/rest/v1/guestbook?id=eq.' + op.dbId, { approved: true });
   } else if (op.kind === 'guestbookDelete') {
@@ -827,12 +855,12 @@ async function refreshDataset() {
   /* A fish whose deletion is still queued must not resurrect from the
      live copy while its delete waits to sync. */
   const pendingDeletes = new Set(state.outbox.filter((o) => o.kind === 'delete').map((o) => o.dbId));
-  const pendingPendingDeletes = new Set(state.outbox.filter((o) => o.kind === 'deletePending').map((o) => o.dbId));
+  const pendingPendingDeletes = new Set(state.outbox.filter((o) => o.kind === 'deletePending' || (o.kind === 'trashDelete' && o.table === 'pending_species')).map((o) => o.dbId));
   /* A missing fish whose transfer is still queued must not resurrect from
      the live copy while its delete waits to sync (QC and Rt alike: the
      transfer op carries the source table in transferTable). */
   const pendingTransfers = new Set(state.outbox.filter((o) => o.transferDbId).map((o) => String(o.transferDbId)));
-  const pendingTmpDeletes = new Set(state.outbox.filter((o) => o.kind === 'deleteTmp').map((o) => String(o.dbId)));
+  const pendingTmpDeletes = new Set(state.outbox.filter((o) => o.kind === 'deleteTmp' || (o.kind === 'trashDelete' && o.table === 'missing_tmp')).map((o) => String(o.dbId)));
   state.fish = live.fish.filter((f) => !pendingDeletes.has(f.dbId) && !(f.status === 'pending' && pendingPendingDeletes.has(f.dbId)) && !(f.status === 'missing' && pendingTransfers.has(String(f.dbId))) && !(f.gallery === 'missing_tmp' && pendingTmpDeletes.has(String(f.dbId)))).concat(unsynced);
   state.dataSource = 'live';
   /* The shared backup marker wins when it is the newest: one backup on any
@@ -894,7 +922,7 @@ function seedFromData(data) {
 }
 function saveState() {
   if (!state) return;
-  const payload = (fish) => JSON.stringify({ fish, pending: state.pending, outbox: state.outbox, syncMode: state.syncMode, syncError: state.syncError || null, guestbook: state.guestbook || [], guestbookPending: state.guestbookPending || [], visits: state.visits });
+  const payload = (fish) => JSON.stringify({ fish, pending: state.pending, outbox: state.outbox, syncMode: state.syncMode, syncError: state.syncError || null, guestbook: state.guestbook || [], guestbookPending: state.guestbookPending || [], visits: state.visits, trash: state.trash || [] });
   try { localStorage.setItem(LS_KEY, payload(state.fish)); return; } catch (e) { /* fall through to the trimmed retry */ }
   /* Trimmed retry: pending catches and outbox ops (with their photos) are
      essential and are kept whole; only the re-fetchable dataset cache is
@@ -915,11 +943,11 @@ async function initApp() {
   let stored = null;
   try { const raw = localStorage.getItem(LS_KEY); if (raw) stored = JSON.parse(raw); } catch (e) {}
   if (stored && Array.isArray(stored.fish)) {
-    state = { fish: stored.fish, pending: stored.pending || [], outbox: stored.outbox || [], syncMode: stored.syncMode || 'wifi', dataSource: 'cache', syncError: stored.syncError || null, guestbook: stored.guestbook || [], guestbookPending: stored.guestbookPending || [], visits: typeof stored.visits === 'number' ? stored.visits : null };
+    state = { fish: stored.fish, pending: stored.pending || [], outbox: stored.outbox || [], syncMode: stored.syncMode || 'wifi', dataSource: 'cache', syncError: stored.syncError || null, guestbook: stored.guestbook || [], guestbookPending: stored.guestbookPending || [], trash: stored.trash || [], visits: typeof stored.visits === 'number' ? stored.visits : null };
   } else {
     let mode = 'wifi';
     try { const v1 = JSON.parse(localStorage.getItem('ozbakAppV1') || 'null'); if (v1 && v1.syncMode) mode = v1.syncMode; } catch (e) {}
-    state = { fish: [], pending: [], outbox: [], syncMode: mode, dataSource: 'bundled', syncError: null, guestbook: [], guestbookPending: [], visits: null };
+    state = { fish: [], pending: [], outbox: [], syncMode: mode, dataSource: 'bundled', syncError: null, guestbook: [], guestbookPending: [], trash: [], visits: null };
     try {
       const data = await (await fetch('data.json')).json();
       state.fish = seedFromData(data).fish;
@@ -2401,7 +2429,7 @@ function adminHTML() {
     '<span class="neutral">' + esc(APP_VERSION) + '</span></div>';
   const navBtn = (id, label) => '<button type="button" data-admin-nav="adm-' + id + '">' + esc(label) + '</button>';
   const adminNav = '<div class="admin-nav">' + navBtn('todo', t('adm_todo')) + navBtn('fish', t('adm_fish')) + navBtn('tmp', t('adm_tmp')) +
-    navBtn('offline', t('offline_title')) + navBtn('data', t('adm_data')) + navBtn('settings', t('adm_settings')) + navBtn('security', t('adm_security')) + '</div>';
+    navBtn('offline', t('offline_title')) + navBtn('trash', t('adm_trash')) + navBtn('data', t('adm_data')) + navBtn('settings', t('adm_settings')) + navBtn('security', t('adm_security')) + '</div>';
   const todoBody =
     '<h3 style="margin-top:14px">' + esc(t('pending_title')) + ' (' + pendItems.length + ')</h3>' + pendingList +
     '<h3 style="margin-top:14px">📖 ' + esc(t('gb_pending_title')) + ' (' + (state.guestbookPending || []).length + ')</h3>' + gbPendingList +
@@ -2466,6 +2494,13 @@ function adminHTML() {
     '</div><label>' + esc(t('tmp_notes')) + '</label><textarea id="tmp_notes"></textarea>' +
     '<label>' + esc(t('tmp_photo')) + '</label><input type="file" id="tmp_photo" accept="image/*"><div class="small" id="tmpPhotoInfo"></div>' +
     '<button class="btn" type="submit">' + esc(t('tmp_add')) + '</button></form>';
+  const trashItems = state.trash || [];
+  const trashBody = '<p>' + esc(t('trash_text')) + '</p>' + (trashItems.length
+    ? trashItems.map((x) => { const left = Math.max(0, 30 - Math.floor((Date.now() - new Date(x.deleted_at).getTime()) / 86400000));
+        return '<div class="pending-item"><span><b>' + esc(x.label || x.kind) + '</b><br><span class="small">' + esc(new Date(x.deleted_at).toLocaleDateString(lang === 'fr' ? 'fr-CA' : 'en-CA')) + ' · ' + left + ' ' + esc(t('trash_left')) + '</span></span>' +
+        '<span><button class="btn small" data-restore-trash="' + x.id + '">' + esc(t('trash_restore')) + '</button> ' +
+        '<button class="btn small danger" data-purge-trash="' + x.id + '">' + esc(t('trash_erase')) + '</button></span></div>'; }).join('')
+    : '<p class="small">' + esc(t('trash_empty')) + '</p>');
   const dataBody =
     '<h3 style="margin-top:14px">' + esc(t('sync_status')) + '</h3>' +
     '<span class="syncdot' + (pendingCount ? ' pending' : '') + '">' + syncLabel + '</span>' +
@@ -2501,6 +2536,7 @@ function adminHTML() {
     offlinePanelHTML() +
     panel('data', esc(t('adm_data')), dataBody, !!(pendingCount || state.syncError)) +
     panel('settings', esc(t('adm_settings')), settingsBody, false) +
+    panel('trash', esc(t('adm_trash')) + ' (' + trashItems.length + ')', trashBody, false) +
     panel('security', esc(t('adm_security')), securityBody, false);
 }
 function adminMsg(html, ok) { const m = $('#adminMsg'); if (m) m.innerHTML = '<div class="' + (ok ? 'ok' : 'warn') + '">' + html + '</div>'; }
@@ -2727,7 +2763,7 @@ function wireAdmin() {
     const f = state.fish.find((x) => x.id === b.getAttribute('data-delete-tmp'));
     if (!f) return;
     state.fish = state.fish.filter((x) => x.id !== f.id);
-    if (f.dbId) queueOp({ kind: 'deleteTmp', dbId: f.dbId });
+    if (f.dbId) queueOp({ kind: 'trashDelete', table: 'missing_tmp', dbId: f.dbId, label: codeBadge(f) + ' · ' + primaryName(f), payload: { tmp_code: parseInt(f.quest, 10), scientific_name: f.scientific || null, family: f.family || null, name_fr: f.name_fr || null, name_en: f.name_en || null, local_name: f.local || null, regions: (f.regions || []).join(', ') || null, water_type: f.water || 'Freshwater', notes: f.notes || null, photo: f.photo || null }, trashId: null });
     else state.outbox = state.outbox.filter((o) => !(o.kind === 'insertTmp' && o.localId === f.id));
     saveState(); render();
   }));
@@ -2816,7 +2852,7 @@ function wireAdmin() {
     const f = state.fish.find((x) => x.id === id && x.status === 'pending');
     if (!f) return;
     state.fish = state.fish.filter((x) => x.id !== f.id);
-    if (f.dbId) queueOp({ kind: 'deletePending', dbId: f.dbId, photoFile: storageFileNameFromUrl(f.photo) });
+    if (f.dbId) queueOp({ kind: 'trashDelete', table: 'pending_species', dbId: f.dbId, label: '? · ' + primaryName(f), payload: pendingPayload(f), trashId: null });
     else state.outbox = state.outbox.filter((o) => !(o.kind === 'insertPending' && o.localId === f.id));
     saveState(); render();
   }));
@@ -2830,14 +2866,33 @@ function wireAdmin() {
   }));
   document.querySelectorAll('[data-delete-gb]').forEach((b) => b.addEventListener('click', () => {
     const id = b.getAttribute('data-delete-gb');
+    const g = (state.guestbookPending || []).find((x) => String(x.id) === String(id));
     state.guestbookPending = (state.guestbookPending || []).filter((x) => String(x.id) !== String(id));
-    queueOp({ kind: 'guestbookDelete', dbId: id });
+    queueOp({ kind: 'trashDelete', table: 'guestbook', dbId: id, label: 'Guestbook · ' + ((g && (g.name || g.message)) || ''), payload: { name: (g && g.name) || null, message: (g && g.message) || '', contact: (g && g.contact) || null, approved: false }, trashId: null });
     saveState(); render();
   }));
   document.querySelectorAll('[data-delete-gb-pub]').forEach((b) => b.addEventListener('click', () => {
     const id = b.getAttribute('data-delete-gb-pub');
+    const g = (state.guestbook || []).find((x) => String(x.id) === String(id));
     state.guestbook = (state.guestbook || []).filter((x) => String(x.id) !== String(id));
-    queueOp({ kind: 'guestbookDelete', dbId: id });
+    queueOp({ kind: 'trashDelete', table: 'guestbook', dbId: id, label: 'Guestbook · ' + ((g && (g.name || g.message)) || ''), payload: { name: (g && g.name) || null, message: (g && g.message) || '', contact: (g && g.contact) || null, approved: true }, trashId: null });
+    saveState(); render();
+  }));
+  document.querySelectorAll('[data-restore-trash]').forEach((b) => b.addEventListener('click', async () => {
+    const x = (state.trash || []).find((y) => String(y.id) === b.getAttribute('data-restore-trash'));
+    if (!x) return;
+    state.trash = state.trash.filter((y) => y !== x);
+    queueOp({ kind: 'restoreTrash', trashId: x.id, table: x.kind, payload: x.payload, restored: false });
+    saveState(); render();
+    await processOutbox(false);
+    try { await refreshDataset(); } catch (e) {}
+    saveState(); render();
+  }));
+  document.querySelectorAll('[data-purge-trash]').forEach((b) => b.addEventListener('click', () => {
+    const x = (state.trash || []).find((y) => String(y.id) === b.getAttribute('data-purge-trash'));
+    if (!x || !confirm(t('trash_erase') + ' — ' + (x.label || '') + ' ?')) return;
+    state.trash = state.trash.filter((y) => y !== x);
+    queueOp({ kind: 'purgeTrash', trashId: x.id, photoFile: storageFileNameFromUrl(x.payload && (x.payload.image_url || x.payload.photo)) });
     saveState(); render();
   }));
   document.querySelectorAll('[data-remove-op]').forEach((b) => b.addEventListener('click', () => {
