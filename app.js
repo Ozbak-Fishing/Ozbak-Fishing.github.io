@@ -20,7 +20,7 @@ let state = null;
 let adminUnlocked = false; // true only when signed in AND verified as admin in Supabase (user_roles)
 let formPhoto = null;        // dataURL chosen/cropped in the admin form
 let tmpPhotoDataUrl = null;  // optional photo chosen in the Tmp form
-const APP_VERSION = 'r56';   // shown in Admin summary; bump with data.json on each deploy
+const APP_VERSION = 'r57';   // shown in Admin summary; bump with data.json on each deploy
 let transferFromId = null;   // missing_qc fish id being transferred
 let editId = null;           // fish id being edited
 
@@ -2534,11 +2534,19 @@ function wireAdmin() {
     panelEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
   }));
   const editSearch = $('#editSearch');
-  if (editSearch) editSearch.addEventListener('input', () => {
-    const q = norm(editSearch.value);
-    const sel = $('#editSelect');
-    [...sel.options].forEach((opt, i) => { opt.hidden = i > 0 && !!q && !norm(opt.textContent).includes(q); });
-  });
+  if (editSearch) {
+    const sel0 = $('#editSelect');
+    const allEditOptions = [...sel0.options].map((o) => ({ value: o.value, text: o.textContent }));
+    editSearch.addEventListener('input', () => {
+      const q = norm(editSearch.value);
+      const sel = $('#editSelect');
+      const keep = sel.value;
+      sel.innerHTML = allEditOptions
+        .filter((o, i) => i === 0 || !q || norm(o.text).includes(q))
+        .map((o) => '<option value="' + esc(o.value) + '">' + esc(o.text) + '</option>').join('');
+      if ([...sel.options].some((o) => o.value === keep)) sel.value = keep;
+    });
+  }
   tmpPhotoDataUrl = null;
   const tmpPhotoInput = $('#tmp_photo');
   if (tmpPhotoInput) tmpPhotoInput.addEventListener('change', () => {
