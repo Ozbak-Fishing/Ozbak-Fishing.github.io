@@ -19,6 +19,8 @@ let route = { name: 'home' };
 let state = null;
 let adminUnlocked = false; // true only when signed in AND verified as admin in Supabase (user_roles)
 let formPhoto = null;        // dataURL chosen/cropped in the admin form
+let tmpPhotoDataUrl = null;  // optional photo chosen in the Tmp form
+const APP_VERSION = 'r56';   // shown in Admin summary; bump with data.json on each deploy
 let transferFromId = null;   // missing_qc fish id being transferred
 let editId = null;           // fish id being edited
 
@@ -60,7 +62,7 @@ const T = {
     adm_todo: 'To handle', adm_fish: 'Fish', adm_tmp: 'Temporary Missing', adm_data: 'Data', adm_settings: 'Settings', adm_security: 'Security', adm_show: 'Show', adm_hide: 'Hide',
     adm_backup: 'Backup', adm_visits: 'Visits', adm_todo_count: 'To handle',
     tmp_title: 'Add a temporary Missing', tmp_text: 'Note what a local told you, on the spot. The fiche is public with a Tmp code and an “information to validate” note, outside the Qc/Rt counters, until the information is checked and converted to a real Qc / Rt / V code.',
-    tmp_region: 'Region (existing or new, e.g. Cuba)', tmp_notes: 'Notes — what the local said, where…', tmp_add: 'Add the Tmp fiche', tmp_saved: 'Tmp fiche added: ', tmp_required: 'Give at least one name (English, French or scientific).', tmp_list: 'Temporary fiches to validate', tmp_empty: 'No temporary fiche.',
+    tmp_region: 'Region (existing or new, e.g. Cuba)', tmp_notes: 'Notes — what the local said, where…', tmp_add: 'Add the Tmp fiche', tmp_saved: 'Tmp fiche added: ', tmp_required: 'Give at least one name (English, French or scientific).', tmp_list: 'Temporary fiches to validate', tmp_empty: 'No temporary fiche.', edit_search_ph: 'Search by name, scientific name or #…', tmp_photo: 'Photo (optional)',
     endemic_hint: 'Very restricted range (a single place). Ticks itself when the species is one of your known endemics.',
     bk_never: 'No backup yet on this device', bk_today: 'Last backup: today', bk_days: 'Last backup: {d} day(s) ago', bk_due: 'Backup recommended',
     sort_number: 'Sort: number', sort_name: 'Sort: name', sort_family: 'Sort: family',
@@ -174,7 +176,7 @@ const T = {
     adm_todo: 'À traiter', adm_fish: 'Poisson', adm_tmp: 'Missing temporaire', adm_data: 'Données', adm_settings: 'Réglages', adm_security: 'Sécurité', adm_show: 'Show', adm_hide: 'Hide',
     adm_backup: 'Sauvegarde', adm_visits: 'Visites', adm_todo_count: 'À traiter',
     tmp_title: 'Ajouter un Missing temporaire', tmp_text: 'Note sur place ce qu’un local t’a dit. La fiche est publique avec un code Tmp et la mention « information à valider », hors compteurs Qc/Rt, jusqu’à vérification puis conversion en vrai code Qc / Rt / V.',
-    tmp_region: 'Région (existante ou nouvelle, ex. Cuba)', tmp_notes: 'Notes — ce que le local a dit, où…', tmp_add: 'Ajouter la fiche Tmp', tmp_saved: 'Fiche Tmp ajoutée : ', tmp_required: 'Donne au moins un nom (anglais, français ou scientifique).', tmp_list: 'Fiches temporaires à valider', tmp_empty: 'Aucune fiche temporaire.',
+    tmp_region: 'Région (existante ou nouvelle, ex. Cuba)', tmp_notes: 'Notes — ce que le local a dit, où…', tmp_add: 'Ajouter la fiche Tmp', tmp_saved: 'Fiche Tmp ajoutée : ', tmp_required: 'Donne au moins un nom (anglais, français ou scientifique).', tmp_list: 'Fiches temporaires à valider', tmp_empty: 'Aucune fiche temporaire.', edit_search_ph: 'Rechercher par nom, nom scientifique ou #…', tmp_photo: 'Photo (facultative)',
     endemic_hint: 'Aire de répartition très restreinte (un seul endroit). Se coche toute seule si l’espèce fait partie de tes endémiques connus.',
     bk_never: 'Aucune sauvegarde sur cet appareil', bk_today: "Dernière sauvegarde : aujourd'hui", bk_days: 'Dernière sauvegarde : il y a {d} jour(s)', bk_due: 'Sauvegarde recommandée',
     sort_number: 'Tri : numéro', sort_name: 'Tri : nom', sort_family: 'Tri : famille',
@@ -731,12 +733,14 @@ async function executeOp(op) {
     if (op.photoFile) await deletePhotoFile(op.photoFile);
   } else if (op.kind === 'insertTmp') {
     if (!op.insertedDbId) {
-      const rows = await sbWrite('POST', '/rest/v1/missing_tmp', op.payload, 'return=representation');
+      const payload = Object.assign({}, op.payload);
+      if (op.photoDataUrl) payload.photo = await uploadPhoto(op.photoDataUrl);
+      const rows = await sbWrite('POST', '/rest/v1/missing_tmp', payload, 'return=representation');
       const row = Array.isArray(rows) ? rows[0] : rows;
       if (row && row.id) {
         op.insertedDbId = row.id;
         const local = state.fish.find((x) => x.id === op.localId);
-        if (local) { local.dbId = row.id; local.id = 'dbt-' + row.id; }
+        if (local) { local.dbId = row.id; local.id = 'dbt-' + row.id; if (row.photo) local.photo = row.photo; }
         saveState();
       }
     }
@@ -2279,7 +2283,8 @@ function adminHTML() {
   const summary = '<div class="admin-summary"><span>' + syncLabel + '</span>' +
     '<span class="neutral">' + esc(t('adm_backup')) + ' : ' + esc(backupShort) + (backupDue() ? ' ●' : '') + '</span>' +
     '<span class="neutral">' + esc(t('adm_todo_count')) + ' : ' + todoCount + '</span>' +
-    '<span class="neutral">' + esc(t('adm_visits')) + ' : ' + (typeof state.visits === 'number' ? state.visits : '—') + '</span></div>';
+    '<span class="neutral">' + esc(t('adm_visits')) + ' : ' + (typeof state.visits === 'number' ? state.visits : '—') + '</span>' +
+    '<span class="neutral">' + esc(APP_VERSION) + '</span></div>';
   const navBtn = (id, label) => '<button type="button" data-admin-nav="adm-' + id + '">' + esc(label) + '</button>';
   const adminNav = '<div class="admin-nav">' + navBtn('todo', t('adm_todo')) + navBtn('fish', t('adm_fish')) + navBtn('tmp', t('adm_tmp')) +
     navBtn('offline', t('offline_title')) + navBtn('data', t('adm_data')) + navBtn('settings', t('adm_settings')) + navBtn('security', t('adm_security')) + '</div>';
@@ -2288,13 +2293,18 @@ function adminHTML() {
     '<h3 style="margin-top:14px">📖 ' + esc(t('gb_pending_title')) + ' (' + (state.guestbookPending || []).length + ')</h3>' + gbPendingList +
     '<h3 style="margin-top:14px">' + esc(t('tmp_list')) + ' (' + tmpItems.length + ')</h3>' + tmpList +
     '<h3 style="margin-top:14px">' + esc(t('gb_approved_count')) + ' (' + (state.guestbook || []).length + ')</h3>' + gbApprovedList;
+  const uniqVals = (vals) => [...new Set(vals.filter(Boolean))].sort((a, b) => a.localeCompare(b));
+  const dataList = (id, vals) => '<datalist id="' + id + '">' + uniqVals(vals).map((v) => '<option value="' + esc(v) + '">').join('') + '</datalist>';
+  const familyList = dataList('familyList', state.fish.map((f) => f.family));
+  const countryList = dataList('countryList', state.fish.flatMap((f) => f.countries || [f.country]));
+  const placeList = dataList('placeList', state.fish.map((f) => f.place).concat(REGIONS));
   const fishBody =
-    '<label>' + esc(t('edit_existing')) + '</label><select id="editSelect"><option value="">' + esc(t('choose_fish')) + '</option>' + editOptions + '</select>' +
+    '<label>' + esc(t('edit_existing')) + '</label><input type="search" id="editSearch" placeholder="' + esc(t('edit_search_ph')) + '"><select id="editSelect" style="margin-top:6px"><option value="">' + esc(t('choose_fish')) + '</option>' + editOptions + '</select>' +
     '<form id="fishForm"><h3 class="form-subhead">' + esc(lang === 'fr' ? 'Identité' : 'Identity') + '</h3><div class="form-grid">' +
     '<div><label>' + esc(t('f_en')) + ' *</label><input id="af_en" required></div>' +
     '<div><label>' + esc(t('f_fr')) + ' *</label><input id="af_fr" required></div>' +
     '<div><label>' + esc(t('f_sci')) + ' *</label><input id="af_sci" required></div>' +
-    '<div><label>' + esc(t('f_family')) + '</label><input id="af_family" required></div>' +
+    '<div><label>' + esc(t('f_family')) + '</label><input id="af_family" list="familyList" required></div>' +
     '<div><label>' + esc(t('f_local')) + '</label><input id="af_local"></div>' +
     '<div><label><input type="checkbox" id="af_endemic" style="width:auto;vertical-align:middle"> ' + esc(t('f_endemic')) + '</label><div class="small">' + esc(t('endemic_hint')) + '</div></div>' +
     '</div><h3 class="form-subhead">' + esc(t('capture')) + '</h3><div class="form-grid">' +
@@ -2302,8 +2312,8 @@ function adminHTML() {
     '<div><label>' + esc(t('f_water')) + '</label><select id="af_water"><option>Freshwater</option><option>Saltwater</option><option>Variant</option></select></div>' +
     '<div><label>' + esc(t('f_date')) + '</label><input type="date" id="af_date" value="' + todayLocalISO() + '"></div>' +
     '<div><label>' + esc(t('f_status')) + '</label><select id="af_status"><option value="pending">' + esc(t('st_pending')) + '</option><option value="caught">' + esc(t('st_caught')) + '</option></select></div>' +
-    '<div><label>' + esc(t('f_country')) + '</label><input id="af_country" placeholder="Canada"></div>' +
-    '<div><label>' + esc(t('f_place')) + '</label><input id="af_place" placeholder="Québec"></div>' +
+    '<div><label>' + esc(t('f_country')) + '</label><input id="af_country" list="countryList" placeholder="Canada"></div>' +
+    '<div><label>' + esc(t('f_place')) + '</label><input id="af_place" list="placeList" placeholder="Québec"></div>' +
     '<div><label>' + esc(t('f_inat')) + '</label><input id="af_inat" type="url" placeholder="https://www.inaturalist.org/observations/…"></div>' +
     '</div>' +
     '<div id="numRow" hidden><label>' + esc(t('f_num')) + '</label><input type="number" id="af_num" min="1"></div>' +
@@ -2328,17 +2338,18 @@ function adminHTML() {
     '<input id="deleteCode" inputmode="numeric" autocomplete="off" style="max-width:160px">' +
     '<button class="btn danger" type="button" id="deleteFinalBtn" disabled>' + esc(t('del_final')) + '</button> ' +
     '<button class="btn ghost" type="button" id="deleteCancelBtn">' + esc(t('del_cancel')) + '</button>' +
-    '</div></div></form>';
+    '</div></div></form>' + familyList + countryList + placeList;
   const regionOptions = REGIONS.map((r) => '<option value="' + esc(r) + '">').join('');
   const tmpBody =
     '<p>' + esc(t('tmp_text')) + '</p><form id="tmpForm"><div class="form-grid">' +
     '<div><label>' + esc(t('f_en')) + '</label><input id="tmp_en"></div>' +
     '<div><label>' + esc(t('f_fr')) + '</label><input id="tmp_fr"></div>' +
     '<div><label>' + esc(t('f_sci')) + '</label><input id="tmp_sci"></div>' +
-    '<div><label>' + esc(t('f_family')) + '</label><input id="tmp_family"></div>' +
+    '<div><label>' + esc(t('f_family')) + '</label><input id="tmp_family" list="familyList"></div>' +
     '<div><label>' + esc(t('tmp_region')) + '</label><input id="tmp_region" list="tmpRegions"><datalist id="tmpRegions">' + regionOptions + '</datalist></div>' +
     '<div><label>' + esc(t('f_water')) + '</label><select id="tmp_water"><option>Freshwater</option><option>Saltwater</option></select></div>' +
     '</div><label>' + esc(t('tmp_notes')) + '</label><textarea id="tmp_notes"></textarea>' +
+    '<label>' + esc(t('tmp_photo')) + '</label><input type="file" id="tmp_photo" accept="image/*"><div class="small" id="tmpPhotoInfo"></div>' +
     '<button class="btn" type="submit">' + esc(t('tmp_add')) + '</button></form>';
   const dataBody =
     '<h3 style="margin-top:14px">' + esc(t('sync_status')) + '</h3>' +
@@ -2522,6 +2533,33 @@ function wireAdmin() {
     }
     panelEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
   }));
+  const editSearch = $('#editSearch');
+  if (editSearch) editSearch.addEventListener('input', () => {
+    const q = norm(editSearch.value);
+    const sel = $('#editSelect');
+    [...sel.options].forEach((opt, i) => { opt.hidden = i > 0 && !!q && !norm(opt.textContent).includes(q); });
+  });
+  tmpPhotoDataUrl = null;
+  const tmpPhotoInput = $('#tmp_photo');
+  if (tmpPhotoInput) tmpPhotoInput.addEventListener('change', () => {
+    const file = tmpPhotoInput.files && tmpPhotoInput.files[0];
+    const info = $('#tmpPhotoInfo');
+    if (!file) { tmpPhotoDataUrl = null; if (info) info.textContent = ''; return; }
+    const url = URL.createObjectURL(file);
+    const img = new Image();
+    img.onload = () => {
+      const scale = Math.min(1, 1600 / Math.max(img.naturalWidth, img.naturalHeight));
+      const cv = document.createElement('canvas');
+      cv.width = Math.max(1, Math.round(img.naturalWidth * scale));
+      cv.height = Math.max(1, Math.round(img.naturalHeight * scale));
+      cv.getContext('2d').drawImage(img, 0, 0, cv.width, cv.height);
+      tmpPhotoDataUrl = cv.toDataURL('image/jpeg', 0.85);
+      if (info) info.textContent = t('photo_ready');
+      URL.revokeObjectURL(url);
+    };
+    img.onerror = () => { tmpPhotoDataUrl = null; URL.revokeObjectURL(url); };
+    img.src = url;
+  });
   const tmpForm = $('#tmpForm');
   if (tmpForm) tmpForm.addEventListener('submit', (e) => {
     e.preventDefault();
@@ -2540,11 +2578,11 @@ function wireAdmin() {
       id: 'local-tmp-' + Date.now(), dbId: null, num: null, quest: String(code), gallery: 'missing_tmp',
       category: water, water, name_en: nameEn, name_fr: nameFr, local: '', scientific: sci,
       family: $('#tmp_family').value.trim(), date: '', country: countries[0] || '', countries, place: '',
-      notes: $('#tmp_notes').value.trim(), photo: null, inaturalist: '', status: 'missing', priority: false,
+      notes: $('#tmp_notes').value.trim(), photo: tmpPhotoDataUrl, inaturalist: '', status: 'missing', priority: false,
       suggested_place: '', when: '', regions
     };
     state.fish.push(nf);
-    queueOp({ kind: 'insertTmp', localId: nf.id, insertedDbId: null, payload: {
+    queueOp({ kind: 'insertTmp', localId: nf.id, insertedDbId: null, photoDataUrl: tmpPhotoDataUrl, payload: {
       tmp_code: code, scientific_name: sci || null, family: nf.family || null,
       name_fr: nameFr || null, name_en: nameEn || null, regions: region || null,
       water_type: water, notes: nf.notes || null, photo: null
