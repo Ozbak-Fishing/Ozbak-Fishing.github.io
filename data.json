@@ -2089,7 +2089,7 @@
    "notes": "Visiteur tidal régulier des estuaires.",
    "status": "missing",
    "endemic": false,
-   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/Rt7_Anchoa-mitchilli.jpg",
+   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/Rt7_Anchoa-mitchilli-v2.jpg",
    "is_priority": false
   },
   {
@@ -2271,7 +2271,7 @@
    "notes": "COSEPAC : Données insuffisantes (2007, taxonomie incertaine). Disparue des Grands Lacs, subsiste au lac Nipigon.",
    "status": "missing",
    "endemic": false,
-   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/Rt23_Coregonus-nigripinnis.jpg",
+   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/Rt23_Coregonus-nigripinnis-v2.jpg",
    "is_priority": false
   },
   {
@@ -2310,7 +2310,7 @@
    "notes": "PROTÉGÉ — menacée (Ontario : Menacée). Ne pas cibler ; remise à l'eau immédiate si capture accidentelle. COSEPAC : Menacée (1987, 2003). Dossier fédéral renvoyé au COSEPAC en 2006 : jamais inscrite à l'annexe 1. Subsiste surtout dans le lac Supérieur.",
    "status": "missing",
    "endemic": false,
-   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/Rt26_Coregonus-zenithicus.jpg",
+   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/Rt26_Coregonus-zenithicus-v2.jpg",
    "is_priority": false
   },
   {
@@ -2388,7 +2388,7 @@
    "notes": "Parfois abondant.",
    "status": "missing",
    "endemic": false,
-   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/Rt32_Cyprinella-analostana.jpg",
+   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/Rt32_Cyprinella-analostana-v2.jpg",
    "is_priority": false
   },
   {
@@ -2973,7 +2973,7 @@
    "notes": "En voie de disparition dans l'État de NY.; PROTÉGÉ — en voie de disparition (LEP : En voie de disparition (annexe 1 partie 2, depuis 2019, populations Grands Lacs–haut Saint-Laurent) ; Ontario : Menacée (COSSARO 2012)). Ne pas cibler ; remise à l'eau immédiate si capture accidentelle. Programme de rétablissement et plan d'action fédéral final 2025 (MPO). Ontario S2. Ne pas cibler.",
    "status": "missing",
    "endemic": false,
-   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/Rt77_Macrhybopsis-storeriana.jpg",
+   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/Rt77_Macrhybopsis-storeriana-v2.jpg",
    "is_priority": false
   },
   {
@@ -3634,5 +3634,5 @@
   "missing_qc": 78,
   "missing_rt": 125
  },
- "version": "2026-12-09-r68"
+ "version": "2026-12-09-r69"
 }
