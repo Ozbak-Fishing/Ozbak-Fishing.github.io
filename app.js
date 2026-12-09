@@ -82,6 +82,10 @@ const T = {
     sync_status: 'Sync status', synchronized: 'Synchronized', pending_sync: 'Pending', sync_offline: 'Offline',
     data_control: 'Data control (sync)', sync_blocked: 'Sync blocked', sync_wifi: 'Wi-Fi only', sync_both: 'Wi-Fi + mobile data',
     sync_now: 'Sync now', backup_btn: '⬇ Full backup (ZIP: data + photos)', backup_running: 'Preparing backup…',
+    offline_title: 'Offline — Missing drawings', offline_text: 'Tick every region on your route, then one download prepares their Missing drawings. Species shared by several regions are downloaded only once.',
+    offline_prepare: 'Prepare the selection', offline_remove: 'Remove the selection', offline_none: 'No region prepared on this device yet.',
+    offline_ready: 'Ready', offline_downloading: 'Downloading… {done}/{total} images', offline_done: 'Done: {n} images ready ({mb} MB) for {regions}.',
+    offline_removed: 'Removed from this device: {regions}.', offline_select: 'Tick at least one region first.', offline_unsupported: 'Offline cache is not available in this browser.', offline_images: 'images',
     bio_lock_title: 'Admin locked', bio_lock_text: 'This device asks for your fingerprint before opening the Admin — so nobody else can touch your lifelist.',
     bio_unlock_btn: 'Unlock with fingerprint', bio_fallback: 'Fingerprint problem? Disable the lock with your password', bio_disable_pw: 'Disable the fingerprint lock',
     bio_failed: 'Fingerprint check failed — try again, or use the password option below.', bio_panel_title: 'Fingerprint lock (this device)',
@@ -187,6 +191,10 @@ const T = {
     sync_status: 'État de la synchro', synchronized: 'Synchronisé', pending_sync: 'En attente', sync_offline: 'Hors ligne',
     data_control: 'Contrôle des données (synchro)', sync_blocked: 'Synchro bloquée', sync_wifi: 'Wi-Fi seulement', sync_both: 'Wi-Fi + données mobiles',
     sync_now: 'Synchroniser', backup_btn: '⬇ Sauvegarde complète (ZIP : données + photos)', backup_running: 'Préparation de la sauvegarde…',
+    offline_title: 'Hors ligne — dessins des Manquants', offline_text: 'Coche toutes les régions sur ta route, puis un seul téléchargement prépare leurs dessins des Manquants. Les espèces communes à plusieurs régions ne sont téléchargées qu’une fois.',
+    offline_prepare: 'Préparer la sélection', offline_remove: 'Retirer la sélection', offline_none: 'Aucune région préparée sur cet appareil pour l’instant.',
+    offline_ready: 'Prêt', offline_downloading: 'Téléchargement… {done}/{total} images', offline_done: 'Terminé : {n} images prêtes ({mb} Mo) pour {regions}.',
+    offline_removed: 'Retiré de cet appareil : {regions}.', offline_select: 'Coche au moins une région d’abord.', offline_unsupported: 'Le cache hors ligne n’est pas disponible dans ce navigateur.', offline_images: 'images',
     bio_lock_title: 'Admin verrouillé', bio_lock_text: "Cet appareil demande ton empreinte avant d'ouvrir l'Admin — personne d'autre ne peut toucher à ta lifelist.",
     bio_unlock_btn: "Déverrouiller avec l'empreinte", bio_fallback: "Problème d'empreinte ? Désactive le verrou avec ton mot de passe", bio_disable_pw: "Désactiver le verrou par empreinte",
     bio_failed: "Vérification d'empreinte échouée — réessaie, ou utilise l'option mot de passe ci-dessous.", bio_panel_title: 'Verrou par empreinte (cet appareil)',
@@ -2059,6 +2067,109 @@ function outboxDiagHTML() {
   }).join('');
   return '<div style="margin-top:10px;padding-top:8px"><b>File d’attente / Outbox (diagnostic)</b>' + rows + '</div>';
 }
+
+/* ----- Offline cache by region (Admin): download only the Missing
+   drawings of the ticked regions — one download for a whole route,
+   shared species fetched once. Images live in the same photo cache
+   the service worker reads (ozbak-photos); a small manifest in
+   localStorage remembers which regions were prepared so a selection
+   can be removed later without touching the others. Future travel
+   regions appear automatically once fiches carry them. ----- */
+const OFFLINE_CACHE = 'ozbak-photos';
+const OFFLINE_KEY = 'ozbakOfflineRegionsV1';
+function offlineManifest() { try { return JSON.parse(localStorage.getItem(OFFLINE_KEY) || '{}') || {}; } catch (e) { return {}; } }
+function saveOfflineManifest(m) { try { localStorage.setItem(OFFLINE_KEY, JSON.stringify(m)); } catch (e) {} }
+function offlineRegions() {
+  const present = [...new Set(missingUnified().flatMap((f) => f.regions || []))];
+  return REGIONS.filter((r) => present.includes(r)).concat(present.filter((r) => !REGIONS.includes(r)).sort());
+}
+function offlineUrlsFor(region) {
+  return [...new Set(missingUnified().filter((f) => (f.regions || []).includes(region) && f.photo).map((f) => f.photo))];
+}
+function fmtMB(bytes) { return (bytes / 1e6).toFixed(1).replace('.', lang === 'fr' ? ',' : '.'); }
+function offlineStatusHTML() {
+  const m = offlineManifest();
+  const ready = Object.keys(m).filter((r) => m[r] && (m[r].urls || []).length);
+  if (!ready.length) return esc(t('offline_none'));
+  return ready.map((r) => '<b>' + esc(r) + '</b> : ' + m[r].urls.length + ' ' + esc(t('offline_images')) + ' · ' + fmtMB(m[r].bytes || 0) + (lang === 'fr' ? ' Mo' : ' MB') + ' · ' + esc(t('offline_ready')) + (m[r].at ? ' (' + esc(new Date(m[r].at).toLocaleDateString(lang === 'fr' ? 'fr-CA' : 'en-CA')) + ')' : '')).join('<br>');
+}
+function offlinePanelHTML() {
+  const m = offlineManifest();
+  const boxes = offlineRegions().map((r) =>
+    '<label><input type="checkbox" name="offline-region" value="' + esc(r) + '"' + (m[r] ? ' checked' : '') + '> ' + esc(r) + ' (' + offlineUrlsFor(r).length + ')' + (m[r] ? ' ✓' : '') + '</label>').join('');
+  return '<div class="panel"><h3>' + esc(t('offline_title')) + '</h3><p>' + esc(t('offline_text')) + '</p>' +
+    '<div class="radio-row">' + boxes + '</div>' +
+    '<button class="btn ghost" id="offlinePrepareBtn" type="button">' + esc(t('offline_prepare')) + '</button> ' +
+    '<button class="btn ghost" id="offlineRemoveBtn" type="button">' + esc(t('offline_remove')) + '</button>' +
+    '<div class="small" id="offlineStatus" style="margin-top:8px">' + offlineStatusHTML() + '</div></div>';
+}
+function offlineSelected() {
+  return [...document.querySelectorAll('input[name="offline-region"]:checked')].map((el) => el.value);
+}
+async function prepareOfflineRegions() {
+  const status = document.getElementById('offlineStatus');
+  const btn = document.getElementById('offlinePrepareBtn');
+  const selected = offlineSelected();
+  if (!selected.length) { if (status) status.textContent = t('offline_select'); return; }
+  if (!window.caches) { if (status) status.textContent = t('offline_unsupported'); return; }
+  const perRegion = {};
+  const all = new Set();
+  selected.forEach((r) => { perRegion[r] = offlineUrlsFor(r); perRegion[r].forEach((u) => all.add(u)); });
+  const urls = [...all];
+  const bytesByUrl = {};
+  const okUrls = new Set();
+  let done = 0;
+  if (btn) btn.disabled = true;
+  try {
+    const cache = await caches.open(OFFLINE_CACHE);
+    let idx = 0;
+    const worker = async () => {
+      while (idx < urls.length) {
+        const url = urls[idx++];
+        try {
+          const hit = await cache.match(url);
+          if (hit) { bytesByUrl[url] = (await hit.blob()).size; okUrls.add(url); }
+          else {
+            const res = await fetch(url);
+            if (!res.ok) throw new Error('HTTP ' + res.status);
+            const copy = res.clone();
+            bytesByUrl[url] = (await res.blob()).size;
+            await cache.put(url, copy);
+            okUrls.add(url);
+          }
+        } catch (e) { /* counted below as missing */ }
+        done++;
+        if (status) status.textContent = t('offline_downloading').replace('{done}', done).replace('{total}', urls.length);
+      }
+    };
+    await Promise.all([worker(), worker(), worker(), worker(), worker(), worker()]);
+    const m = offlineManifest();
+    selected.forEach((r) => {
+      const ok = perRegion[r].filter((u) => okUrls.has(u));
+      m[r] = { urls: ok, bytes: ok.reduce((sum, u) => sum + (bytesByUrl[u] || 0), 0), at: new Date().toISOString() };
+    });
+    saveOfflineManifest(m);
+    const totalBytes = [...okUrls].reduce((sum, u) => sum + (bytesByUrl[u] || 0), 0);
+    if (status) status.innerHTML = esc(t('offline_done').replace('{n}', okUrls.size).replace('{mb}', fmtMB(totalBytes)).replace('{regions}', selected.join(', '))) + '<br>' + offlineStatusHTML();
+  } finally { if (btn) btn.disabled = false; }
+}
+async function removeOfflineRegions() {
+  const status = document.getElementById('offlineStatus');
+  const selected = offlineSelected();
+  if (!selected.length) { if (status) status.textContent = t('offline_select'); return; }
+  if (!window.caches) { if (status) status.textContent = t('offline_unsupported'); return; }
+  const m = offlineManifest();
+  const removed = selected.filter((r) => m[r]);
+  const removedUrls = new Set();
+  removed.forEach((r) => { (m[r].urls || []).forEach((u) => removedUrls.add(u)); delete m[r]; });
+  const keep = new Set();
+  Object.values(m).forEach((entry) => (entry.urls || []).forEach((u) => keep.add(u)));
+  const cache = await caches.open(OFFLINE_CACHE);
+  for (const url of removedUrls) { if (!keep.has(url)) await cache.delete(url); }
+  saveOfflineManifest(m);
+  if (status) status.innerHTML = esc(t('offline_removed').replace('{regions}', removed.join(', ') || '—')) + '<br>' + offlineStatusHTML();
+}
+
 function adminHTML() {
   if (!adminUnlocked) {
     return '<h1 style="color:var(--blue)">' + esc(t('admin_title')) + '</h1><div class="panel"><h2>' + esc(t('login_title')) + '</h2>' +
@@ -2123,6 +2234,7 @@ function adminHTML() {
     '<button class="btn ghost" id="syncNow">' + esc(t('sync_now')) + '</button> ' +
     '<button class="btn ghost" id="backupBtn">' + esc(t('backup_btn')) + '</button>' +
     '<div class="small" id="backupInfo" style="margin-top:8px">' + backupInfoHTML() + '</div></div>' +
+    offlinePanelHTML() +
     '<div class="panel"><h3>' + esc(t('goals_title')) + '</h3><div class="form-grid">' +
     '<div><label>' + esc(t('goal_life_target')) + '</label><input type="number" id="goalLife" min="1" value="' + tg.lifelist + '"></div>' +
     '<div><label>' + esc(t('goal_qc_target')) + '</label><input type="number" id="goalQcTarget" min="1" value="' + tg.qcTarget + '"></div>' +
@@ -2313,6 +2425,8 @@ function wireAdmin() {
   if (bioOffBtn) bioOffBtn.addEventListener('click', () => { bioDisable(); render(); });
   document.querySelectorAll('input[name=syncmode]').forEach((r) => r.addEventListener('change', () => { state.syncMode = r.value; saveState(); processOutbox(false); }));
   $('#backupBtn').addEventListener('click', () => doBackup($('#backupBtn')));
+  const offPrep = $('#offlinePrepareBtn'); if (offPrep) offPrep.addEventListener('click', prepareOfflineRegions);
+  const offRem = $('#offlineRemoveBtn'); if (offRem) offRem.addEventListener('click', removeOfflineRegions);
   const goalsSaveBtn = $('#goalsSaveBtn');
   if (goalsSaveBtn) goalsSaveBtn.addEventListener('click', () => {
     const v = (id, dflt) => { const n = parseInt((document.getElementById(id) || {}).value, 10); return Number.isFinite(n) && n > 0 ? n : dflt; };
