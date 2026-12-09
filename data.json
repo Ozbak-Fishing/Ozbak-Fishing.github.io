@@ -2726,7 +2726,7 @@
    "notes": "INVASIVE — remise à l'eau interdite : ne pas relâcher vivant. Réglementé par le Règlement fédéral sur les espèces aquatiques envahissantes (DORS/2015-121) : possession transport et remise à l'eau de spécimens vivants interdits en Ontario. Absent de la liste d'interdiction de la Loi ontarienne de 2015 (vérifié 18 oct. 2026). Pas établie au Québec (espèce à surveiller — réseau de détection du Saint-Laurent) — vérifié le 21 oct. 2026.",
    "status": "missing",
    "endemic": false,
-   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/Rt58_Gymnocephalus-cernua-crop.jpg",
+   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/Rt58_Gymnocephalus-cernua-v2.jpg",
    "is_priority": false
   },
   {
@@ -2765,7 +2765,7 @@
    "notes": "Classée potentiellement dangereuse au NJ. Présence établie dans l'État à confirmer — ligne incluse pour que les locaux puissent trancher.",
    "status": "missing",
    "endemic": false,
-   "photo": null,
+   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/Rt61_Hypophthalmichthys-molitrix-v2.jpg",
    "is_priority": false
   },
   {
@@ -2778,7 +2778,7 @@
    "notes": "INVASIVE émergente au NJ (NJDEP). DESTRUCTION OBLIGATOIRE, ne jamais relâcher.",
    "status": "missing",
    "endemic": false,
-   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/Rt62_Hypophthalmichthys-nobilis.gif",
+   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/Rt62_Hypophthalmichthys-nobilis-v2.jpg",
    "is_priority": false
   },
   {
@@ -3634,5 +3634,5 @@
   "missing_qc": 78,
   "missing_rt": 125
  },
- "version": "2026-12-09-r69"
+ "version": "2026-12-09-r70"
 }
