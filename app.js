@@ -82,10 +82,10 @@ const T = {
     sync_status: 'Sync status', synchronized: 'Synchronized', pending_sync: 'Pending', sync_offline: 'Offline',
     data_control: 'Data control (sync)', sync_blocked: 'Sync blocked', sync_wifi: 'Wi-Fi only', sync_both: 'Wi-Fi + mobile data',
     sync_now: 'Sync now', backup_btn: '⬇ Full backup (ZIP: data + photos)', backup_running: 'Preparing backup…',
-    offline_title: 'Offline — Missing drawings', offline_text: 'Tick every region on your route, then one download prepares their Missing drawings. Species shared by several regions are downloaded only once.',
+    offline_title: 'Offline cache', offline_text: 'Tick your lifelist and/or every region on your route, then one download prepares everything. Species shared by several regions are downloaded only once.', offline_lifelist: 'My lifelist (3 galleries)',
     offline_prepare: 'Prepare the selection', offline_remove: 'Remove the selection', offline_none: 'No region prepared on this device yet.',
     offline_ready: 'Ready', offline_downloading: 'Downloading… {done}/{total} images', offline_done: 'Done: {n} images ready ({mb} MB) for {regions}.',
-    offline_removed: 'Removed from this device: {regions}.', offline_select: 'Tick at least one region first.', offline_unsupported: 'Offline cache is not available in this browser.', offline_images: 'images',
+    offline_removed: 'Removed from this device: {regions}.', offline_select: 'Tick at least one box first.', offline_unsupported: 'Offline cache is not available in this browser.', offline_images: 'images',
     bio_lock_title: 'Admin locked', bio_lock_text: 'This device asks for your fingerprint before opening the Admin — so nobody else can touch your lifelist.',
     bio_unlock_btn: 'Unlock with fingerprint', bio_fallback: 'Fingerprint problem? Disable the lock with your password', bio_disable_pw: 'Disable the fingerprint lock',
     bio_failed: 'Fingerprint check failed — try again, or use the password option below.', bio_panel_title: 'Fingerprint lock (this device)',
@@ -191,10 +191,10 @@ const T = {
     sync_status: 'État de la synchro', synchronized: 'Synchronisé', pending_sync: 'En attente', sync_offline: 'Hors ligne',
     data_control: 'Contrôle des données (synchro)', sync_blocked: 'Synchro bloquée', sync_wifi: 'Wi-Fi seulement', sync_both: 'Wi-Fi + données mobiles',
     sync_now: 'Synchroniser', backup_btn: '⬇ Sauvegarde complète (ZIP : données + photos)', backup_running: 'Préparation de la sauvegarde…',
-    offline_title: 'Hors ligne — dessins des Manquants', offline_text: 'Coche toutes les régions sur ta route, puis un seul téléchargement prépare leurs dessins des Manquants. Les espèces communes à plusieurs régions ne sont téléchargées qu’une fois.',
+    offline_title: 'Cache hors ligne', offline_text: 'Coche ta lifelist et/ou toutes les régions sur ta route, puis un seul téléchargement prépare tout. Les espèces communes à plusieurs régions ne sont téléchargées qu’une fois.', offline_lifelist: 'Ma lifelist (3 galeries)',
     offline_prepare: 'Préparer la sélection', offline_remove: 'Retirer la sélection', offline_none: 'Aucune région préparée sur cet appareil pour l’instant.',
     offline_ready: 'Prêt', offline_downloading: 'Téléchargement… {done}/{total} images', offline_done: 'Terminé : {n} images prêtes ({mb} Mo) pour {regions}.',
-    offline_removed: 'Retiré de cet appareil : {regions}.', offline_select: 'Coche au moins une région d’abord.', offline_unsupported: 'Le cache hors ligne n’est pas disponible dans ce navigateur.', offline_images: 'images',
+    offline_removed: 'Retiré de cet appareil : {regions}.', offline_select: 'Coche au moins une case d’abord.', offline_unsupported: 'Le cache hors ligne n’est pas disponible dans ce navigateur.', offline_images: 'images',
     bio_lock_title: 'Admin verrouillé', bio_lock_text: "Cet appareil demande ton empreinte avant d'ouvrir l'Admin — personne d'autre ne peut toucher à ta lifelist.",
     bio_unlock_btn: "Déverrouiller avec l'empreinte", bio_fallback: "Problème d'empreinte ? Désactive le verrou avec ton mot de passe", bio_disable_pw: "Désactiver le verrou par empreinte",
     bio_failed: "Vérification d'empreinte échouée — réessaie, ou utilise l'option mot de passe ci-dessous.", bio_panel_title: 'Verrou par empreinte (cet appareil)',
@@ -2077,6 +2077,8 @@ function outboxDiagHTML() {
    regions appear automatically once fiches carry them. ----- */
 const OFFLINE_CACHE = 'ozbak-photos';
 const OFFLINE_KEY = 'ozbakOfflineRegionsV1';
+const OFFLINE_LIFELIST = '__lifelist__';
+const offlineLabel = (key) => key === OFFLINE_LIFELIST ? t('offline_lifelist') : key;
 function offlineManifest() { try { return JSON.parse(localStorage.getItem(OFFLINE_KEY) || '{}') || {}; } catch (e) { return {}; } }
 function saveOfflineManifest(m) { try { localStorage.setItem(OFFLINE_KEY, JSON.stringify(m)); } catch (e) {} }
 function offlineRegions() {
@@ -2084,6 +2086,7 @@ function offlineRegions() {
   return REGIONS.filter((r) => present.includes(r)).concat(present.filter((r) => !REGIONS.includes(r)).sort());
 }
 function offlineUrlsFor(region) {
+  if (region === OFFLINE_LIFELIST) return [...new Set(state.fish.filter((f) => ['main', 'subspecies', 'hybrids'].includes(f.gallery) && f.photo).map((f) => f.photo))];
   return [...new Set(missingUnified().filter((f) => (f.regions || []).includes(region) && f.photo).map((f) => f.photo))];
 }
 function fmtMB(bytes) { return (bytes / 1e6).toFixed(1).replace('.', lang === 'fr' ? ',' : '.'); }
@@ -2091,11 +2094,12 @@ function offlineStatusHTML() {
   const m = offlineManifest();
   const ready = Object.keys(m).filter((r) => m[r] && (m[r].urls || []).length);
   if (!ready.length) return esc(t('offline_none'));
-  return ready.map((r) => '<b>' + esc(r) + '</b> : ' + m[r].urls.length + ' ' + esc(t('offline_images')) + ' · ' + fmtMB(m[r].bytes || 0) + (lang === 'fr' ? ' Mo' : ' MB') + ' · ' + esc(t('offline_ready')) + (m[r].at ? ' (' + esc(new Date(m[r].at).toLocaleDateString(lang === 'fr' ? 'fr-CA' : 'en-CA')) + ')' : '')).join('<br>');
+  return ready.map((r) => '<b>' + esc(offlineLabel(r)) + '</b> : ' + m[r].urls.length + ' ' + esc(t('offline_images')) + ' · ' + fmtMB(m[r].bytes || 0) + (lang === 'fr' ? ' Mo' : ' MB') + ' · ' + esc(t('offline_ready')) + (m[r].at ? ' (' + esc(new Date(m[r].at).toLocaleDateString(lang === 'fr' ? 'fr-CA' : 'en-CA')) + ')' : '')).join('<br>');
 }
 function offlinePanelHTML() {
   const m = offlineManifest();
-  const boxes = offlineRegions().map((r) =>
+  const lifelistBox = '<label style="background:#004393;color:#fff;border-color:#004393;font-weight:700"><input type="checkbox" name="offline-region" value="' + OFFLINE_LIFELIST + '" style="accent-color:#E8B84B"' + (m[OFFLINE_LIFELIST] ? ' checked' : '') + '> ' + esc(t('offline_lifelist')) + ' (' + offlineUrlsFor(OFFLINE_LIFELIST).length + ')' + (m[OFFLINE_LIFELIST] ? ' ✓' : '') + '</label>';
+  const boxes = lifelistBox + offlineRegions().map((r) =>
     '<label><input type="checkbox" name="offline-region" value="' + esc(r) + '"' + (m[r] ? ' checked' : '') + '> ' + esc(r) + ' (' + offlineUrlsFor(r).length + ')' + (m[r] ? ' ✓' : '') + '</label>').join('');
   return '<div class="panel"><h3>' + esc(t('offline_title')) + '</h3><p>' + esc(t('offline_text')) + '</p>' +
     '<div class="radio-row">' + boxes + '</div>' +
@@ -2150,7 +2154,7 @@ async function prepareOfflineRegions() {
     });
     saveOfflineManifest(m);
     const totalBytes = [...okUrls].reduce((sum, u) => sum + (bytesByUrl[u] || 0), 0);
-    if (status) status.innerHTML = esc(t('offline_done').replace('{n}', okUrls.size).replace('{mb}', fmtMB(totalBytes)).replace('{regions}', selected.join(', '))) + '<br>' + offlineStatusHTML();
+    if (status) status.innerHTML = esc(t('offline_done').replace('{n}', okUrls.size).replace('{mb}', fmtMB(totalBytes)).replace('{regions}', selected.map(offlineLabel).join(', '))) + '<br>' + offlineStatusHTML();
   } finally { if (btn) btn.disabled = false; }
 }
 async function removeOfflineRegions() {
@@ -2167,7 +2171,7 @@ async function removeOfflineRegions() {
   const cache = await caches.open(OFFLINE_CACHE);
   for (const url of removedUrls) { if (!keep.has(url)) await cache.delete(url); }
   saveOfflineManifest(m);
-  if (status) status.innerHTML = esc(t('offline_removed').replace('{regions}', removed.join(', ') || '—')) + '<br>' + offlineStatusHTML();
+  if (status) status.innerHTML = esc(t('offline_removed').replace('{regions}', removed.map(offlineLabel).join(', ') || '—')) + '<br>' + offlineStatusHTML();
 }
 
 function adminHTML() {
