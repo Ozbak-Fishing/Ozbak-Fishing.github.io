@@ -20,7 +20,7 @@ let state = null;
 let adminUnlocked = false; // true only when signed in AND verified as admin in Supabase (user_roles)
 let formPhoto = null;        // dataURL chosen/cropped in the admin form
 let tmpPhotoDataUrl = null;  // optional photo chosen in the Tmp form
-const APP_VERSION = 'r58';   // shown in Admin summary; bump with data.json on each deploy
+const APP_VERSION = 'r59';   // shown in Admin summary; bump with data.json on each deploy
 let transferFromId = null;   // missing_qc fish id being transferred
 let editId = null;           // fish id being edited
 
@@ -54,7 +54,7 @@ const T = {
     goal_qc_target: 'Québec goal', goals_note: 'Both counts are automatic: the lifelist count is your main species caught, and the Québec count is the goal minus your remaining Missing QC quests.',
     goals_saved: 'Goals saved — they will apply on all your devices.', save_btn: 'Save',
     search_ph: 'Search a species…',
-    all_families: 'All families', all_types: 'All types', all_countries: 'All countries', all_places: 'All places', all_years: 'All years',
+    all_families: 'All families', all_types: 'All types', all_codes: 'All codes', all_countries: 'All countries', all_places: 'All places', all_years: 'All years',
     f_local: 'Local name (optional)', local_name: 'Local name',
     f_endemic: '★ Endemic species', endemic: 'Endemic', endemic_only: '★ Endemics only', unique_only: '◆ Uniques only', unique_region: 'Unique to the region',
     code_legend: 'Qc = Québec species (can be caught elsewhere) · Rt = road trip · V = travel · Tmp = temporary, information to validate · ★ = endemic',
@@ -168,7 +168,7 @@ const T = {
     goal_qc_target: 'Objectif Québec', goals_note: 'Les deux nombres sont automatiques : celui de la lifelist, ce sont tes espèces principales prises ; celui du Québec, c\'est l\'objectif moins tes quêtes Missing QC restantes.',
     goals_saved: 'Objectifs enregistrés — ils s\'appliqueront sur tous tes appareils.', save_btn: 'Enregistrer',
     search_ph: 'Rechercher une espèce…',
-    all_families: 'Toutes les familles', all_types: 'Tous types', all_countries: 'Tous les pays', all_places: 'Tous les lieux', all_years: 'Toutes les années',
+    all_families: 'Toutes les familles', all_types: 'Tous types', all_codes: 'Tous les codes', all_countries: 'Tous les pays', all_places: 'Tous les lieux', all_years: 'Toutes les années',
     f_local: 'Nom local (optionnel)', local_name: 'Nom local',
     f_endemic: '★ Espèce endémique', endemic: 'Endémique', endemic_only: '★ Endémiques seulement', unique_only: '◆ Uniques seulement', unique_region: 'Unique à la région',
     code_legend: 'Qc = espèce du Québec (peut être prise ailleurs) · Rt = road trip · V = voyage · Tmp = temporaire, information à valider · ★ = endémique',
@@ -920,7 +920,12 @@ const missingTmpAll = () => state.fish.filter((f) => f.gallery === 'missing_tmp'
 const missingUnified = () => missingAll().concat(missingRtAll()).concat(missingTmpAll());
 /* Code badge for a missing fish: « Qc 8 » (blue) or « Rt 97 » (green) —
    one species = one code, decided 3 Dec 2026. */
-const codeBadge = (f) => (f.gallery === 'missing_rt' ? 'Rt ' : f.gallery === 'missing_tmp' ? 'Tmp ' : 'Qc ') + (f.quest || '');
+const codeTier = (f) => {
+  const m = String(f.quest || '').match(/^(Tmp|Qc|Rt|V)\s*\d/i);
+  if (m) return m[1].toLowerCase() === 'tmp' ? 'Tmp' : m[1][0].toUpperCase() + m[1].slice(1).toLowerCase();
+  return f.gallery === 'missing_rt' ? 'Rt' : f.gallery === 'missing_tmp' ? 'Tmp' : f.gallery === 'missing_v' ? 'V' : 'Qc';
+};
+const codeBadge = (f) => codeTier(f) + ' ' + String(f.quest || '').replace(/^(Tmp|Qc|Rt|V)\s*/i, '');
 /* Searchable code of a fiche: "Rt 15" / "Qc 39" / "X4" for quests,
    "#51" for a catch — matched space- and #-insensitively. */
 const codeOf = (f) => (f.status === 'missing' ? codeBadge(f) : ('#' + (f.num || '')));
@@ -928,7 +933,7 @@ const codeOf = (f) => (f.status === 'missing' ? codeBadge(f) : ('#' + (f.num || 
    single one of the 11 regions. Admin-only marker in the app. */
 const isUniqueRegion = (f) => f.status === 'missing' && f.gallery !== 'missing_tmp' && (f.regions || []).length === 1;
 const uniqMark = (f) => (adminUnlocked && isUniqueRegion(f) ? ' <span class="uniq-mark">◆</span>' : '');
-const codeBadgeCls = (f) => f.gallery === 'missing_rt' ? 'rt' : f.gallery === 'missing_tmp' ? 'tmp' : 'qc';
+const codeBadgeCls = (f) => codeTier(f).toLowerCase();
 
 /* ---------------- rendering ---------------- */
 function setActiveNav() {
@@ -1577,7 +1582,7 @@ const REGIONS = ['Québec', 'Ontario', 'New Jersey', 'Maine', 'Vermont', 'New Yo
 const REGION_COUNTRY = { 'Québec': 'Canada', 'Ontario': 'Canada', 'New Jersey': 'Usa', 'New York': 'Usa', 'Pennsylvanie': 'Usa', 'Connecticut': 'Usa', 'Massachusetts': 'Usa', 'Rhode Island': 'Usa', 'Maine': 'Usa', 'Vermont': 'Usa', 'New Hampshire': 'Usa' };
 const countriesFor = (regions) => [...new Set((regions || []).map((r) => REGION_COUNTRY[r]).filter(Boolean))];
 const countryLabel = (f) => (f.countries && f.countries.length ? f.countries : [f.country]).filter(Boolean).join(', ');
-let galFilters = { q: '', family: '', type: '', country: '', place: '', year: '', region: '', endemic: false, unique: false, sort: 'number', dir: 'desc' };
+let galFilters = { q: '', family: '', type: '', code: '', country: '', place: '', year: '', region: '', endemic: false, unique: false, sort: 'number', dir: 'desc' };
 function galleryItems(gallery) {
   if (gallery === 'missing') return missingUnified();
   /* Unconfirmed catches sit in their gallery too (badged), ahead of the
@@ -1601,7 +1606,7 @@ function galleryHTML(gallery) {
     (gallery === 'missing' && adminUnlocked ? '<div class="ok">' + esc(t('missing_admin_note')) + '</div>' : '') +
     '<div class="toolbar"><input type="search" id="gq" placeholder="' + esc(t('search_ph')) + '" value="' + esc(galFilters.q) + '">' +
     '<div class="row"><select id="gfam">' + opt(fams, t('all_families')) + '</select>' +
-    '<select id="gtype">' + opt(types, t('all_types')) + '</select>' +
+    (gallery === 'missing' ? '<select id="gcode">' + opt(['Qc', 'Rt', 'V', 'Tmp'], t('all_codes')) + '</select>' : '<select id="gtype">' + opt(types, t('all_types')) + '</select>') +
     '<select id="gcountry">' + opt(countries, t('all_countries')) + '</select>' +
     (gallery === 'missing' ? '' : '<select id="gplace">' + opt(places, t('all_places')) + '</select>') +
     (gallery === 'missing' ? '<select id="gregion">' + opt(regions, t('all_regions')) + '</select>' : '') +
@@ -1675,16 +1680,19 @@ function filteredItems(gallery) {
      fiche code exactly, spaces and # ignored; a bare number matches that
      number in any tier ("15" -> Qc 15 + Rt 15, not the 115s). */
   const qc = q.replace(/[\s#]/g, '');
+  const broadTier = ['qc', 'rt', 'v', 'tmp'].includes(qc) ? qc : null;
   const codeMatch = (f) => {
     if (!qc) return false;
+    if (broadTier) return f.status === 'missing' && codeTier(f).toLowerCase() === broadTier;
     const c = norm(codeOf(f)).replace(/[\s#]/g, '');
-    return qc === c || qc === c.replace(/^(rt|qc|tmp)/, '');
+    return qc === c || qc === c.replace(/^(rt|qc|tmp|v)/, '');
   };
   let items = galleryItems(gallery).filter((f) => {
-    if (q && !(norm(f.name_en).includes(q) || norm(f.name_fr).includes(q) || norm(f.scientific).includes(q) || norm(f.local || '').includes(q) || codeMatch(f))) return false;
+    if (broadTier ? !codeMatch(f) : (q && !(norm(f.name_en).includes(q) || norm(f.name_fr).includes(q) || norm(f.scientific).includes(q) || norm(f.local || '').includes(q) || codeMatch(f)))) return false;
     if (gallery !== 'missing' && galFilters.year && (f.date || '').slice(0, 4) !== galFilters.year) return false;
     if (galFilters.family && f.family !== galFilters.family) return false;
-    if (galFilters.type && f.category !== galFilters.type) return false;
+    if (gallery !== 'missing' && galFilters.type && f.category !== galFilters.type) return false;
+    if (gallery === 'missing' && galFilters.code && codeTier(f) !== galFilters.code) return false;
     if (galFilters.country && !(f.countries || [f.country]).includes(galFilters.country)) return false;
     if (galFilters.place && f.place !== galFilters.place) return false;
     /* Region filter, Missing page only: a fiche appears under each of its
@@ -1759,10 +1767,11 @@ function drawGalleryResults(gallery) {
   box.querySelectorAll('[data-transfer]').forEach((el) => el.addEventListener('click', (e) => { e.stopPropagation(); startTransfer(el.getAttribute('data-transfer')); }));
 }
 function wireGallery(gallery) {
-  if (window._lastGal !== gallery) { galFilters = { q: '', family: '', type: '', country: '', place: '', year: '', region: '', endemic: false, unique: false, sort: 'number', dir: gallery === 'missing' ? 'asc' : 'desc' }; window._lastGal = gallery; }
+  if (window._lastGal !== gallery) { galFilters = { q: '', family: '', type: '', code: '', country: '', place: '', year: '', region: '', endemic: false, unique: false, sort: 'number', dir: gallery === 'missing' ? 'asc' : 'desc' }; window._lastGal = gallery; }
   const on = () => drawGalleryResults(gallery);
   if (galFilters.family) $('#gfam').value = galFilters.family;
-  if (galFilters.type) $('#gtype').value = galFilters.type;
+  if (galFilters.type && $('#gtype')) $('#gtype').value = galFilters.type;
+  if (galFilters.code && $('#gcode')) $('#gcode').value = galFilters.code;
   /* The Place list follows the selected Country: only that country's
      places (all places when no country is selected). A place that is no
      longer valid after a country change resets to "all". */
@@ -1795,7 +1804,8 @@ function wireGallery(gallery) {
   $('#gsort').value = galFilters.sort;
   $('#gq').addEventListener('input', (e) => { galFilters.q = e.target.value; on(); });
   $('#gfam').addEventListener('change', (e) => { galFilters.family = e.target.value; on(); });
-  $('#gtype').addEventListener('change', (e) => { galFilters.type = e.target.value; on(); });
+  if ($('#gtype')) $('#gtype').addEventListener('change', (e) => { galFilters.type = e.target.value; on(); });
+  if ($('#gcode')) $('#gcode').addEventListener('change', (e) => { galFilters.code = e.target.value; on(); });
   if (countrySel) countrySel.addEventListener('change', (e) => { galFilters.country = e.target.value; refreshPlaces(); refreshRegions(); on(); });
   if (placeSel) placeSel.addEventListener('change', (e) => { galFilters.place = e.target.value; on(); });
   /* Endemics checkbox, Missing page only. The checkbox itself lives in

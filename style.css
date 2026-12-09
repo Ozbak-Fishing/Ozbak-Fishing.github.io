@@ -280,6 +280,7 @@ textarea{min-height:74px;resize:vertical}
 .tr-tag.no{background:transparent;border:1px solid #7A8A96;color:#B9C4CC}
 @media (max-width:520px){.tr-sil{flex-basis:72px}.tr-sil img{max-width:72px;max-height:48px}}
 .badge.tmp{background:#E65100}
+.badge.v{background:#7B1FA2}
 .count.tmp{background:#fbe9e7;color:#bf360c}
 .rowcard .right .num.tmp{color:#E65100}
 .pill-tmp{background:#E65100;color:#fff;border-radius:999px;padding:3px 10px;font-size:.78rem;font-weight:700;vertical-align:middle}
