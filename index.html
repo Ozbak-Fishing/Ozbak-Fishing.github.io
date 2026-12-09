@@ -9,6 +9,7 @@
 <link rel="icon" href="ozbak-logo.png">
 <link rel="manifest" href="manifest.json">
 <link rel="stylesheet" href="style.css">
+<script>try{if(localStorage.getItem('ozbakTheme')==='dark')document.documentElement.dataset.theme='dark'}catch(e){}</script>
 </head>
 <body>
 <header class="topbar">
@@ -24,6 +25,7 @@
     <a href="#" data-nav="hybrids" data-i18n="nav_hyb">Hybrids</a>
     <a href="#" data-nav="missing" data-i18n="nav_missing">Missing QC</a>
     <a href="#" data-nav="admin"><span data-i18n="nav_admin">Admin</span><span id="adminBadge" class="admin-badge" hidden></span></a>
+    <button id="themeToggle" class="langbtn" title="Dark mode / Mode sombre" aria-label="Dark mode / Mode sombre">🌙</button>
     <button id="langToggle" class="langbtn" title="Switch language / Changer de langue">FR</button>
   </nav>
 </header>

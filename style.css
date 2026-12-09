@@ -304,3 +304,17 @@ textarea{min-height:74px;resize:vertical}
 .card .foot{margin-top:auto;padding-top:9px}
 
 .tr-extra{color:#D7DEE3;font-size:.85rem;margin-left:8px}
+
+/* ---------- dark theme (button choice, stored per device) ---------- */
+html[data-theme="dark"]{--blue:#5ea9e6;--blue-dark:#2f7fd0;--blue-light:#8fc3f0;--blue-pale:#14304d;
+  --bg:#072036;--card:#0d2c47;--text:#e8f1f9;--muted:#9db4c8;--border:#1d4568}
+html[data-theme="dark"] .hero{background:linear-gradient(160deg,#0d2c47,var(--blue-pale))}
+html[data-theme="dark"] .hero p,html[data-theme="dark"] .section p.lead,
+html[data-theme="dark"] .popup .notes,html[data-theme="dark"] .panel p{color:#c7d9ea}
+html[data-theme="dark"] .langbtn,html[data-theme="dark"] .pill.secondary,html[data-theme="dark"] .socials a,
+html[data-theme="dark"] .transfer-btn,html[data-theme="dark"] .btn.ghost,html[data-theme="dark"] .show-btn,
+html[data-theme="dark"] .admin-nav button,html[data-theme="dark"] .viewtoggle button{background:var(--card)}
+html[data-theme="dark"] .mainnav{background:var(--card)}
+html[data-theme="dark"] .popup{background:var(--card);color:var(--text)}
+html[data-theme="dark"] input,html[data-theme="dark"] select,html[data-theme="dark"] textarea{background:#0a2740;color:var(--text);border-color:var(--border)}
+html[data-theme="dark"] .card.missing .ph{background:#fff}

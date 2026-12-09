@@ -20,7 +20,7 @@ let state = null;
 let adminUnlocked = false; // true only when signed in AND verified as admin in Supabase (user_roles)
 let formPhoto = null;        // dataURL chosen/cropped in the admin form
 let tmpPhotoDataUrl = null;  // optional photo chosen in the Tmp form
-const APP_VERSION = 'r70';   // shown in Admin summary; bump with data.json on each deploy
+const APP_VERSION = 'r71';   // shown in Admin summary; bump with data.json on each deploy
 let transferFromId = null;   // missing_qc fish id being transferred
 let editId = null;           // fish id being edited
 let pendingEditId = null;    // fish to load when Admin opens (popup Edit button)
@@ -137,6 +137,7 @@ const T = {
     gb_name: 'Your name (optional)', gb_message: 'Your message', gb_contact: 'Your Instagram / Facebook (optional)',
     gb_send: 'Send', gb_sent: 'Thank you! Your message will be published once approved.',
     gb_empty: 'No message yet — be the first to sign!', gb_anon: 'Anonymous',
+    adm_health: 'Data health', health_ok: 'All good — nothing to fix.', health_no_photo: 'Caught fish without photo', health_no_inat: 'Caught fish without iNaturalist link', health_no_date: 'Caught fish without date', health_no_family: 'Fish without family', health_no_drawing: 'Missing fiches without drawing', health_dup_sci: 'Duplicate scientific names', health_dup_num: 'Duplicate capture numbers',
     gb_msg_required: 'Write a message first.', gb_error: 'Could not send the message — try again later.',
     gb_admin_title: 'Guestbook', gb_visits: 'Visits', gb_pending_title: 'Messages awaiting approval',
     gb_approve: 'Approve', gb_pending_empty: 'No message awaiting approval.', gb_approved_count: 'Published messages'
@@ -174,6 +175,7 @@ const T = {
     f_endemic: '★ Espèce endémique', endemic: 'Endémique', endemic_only: '★ Endémiques seulement', unique_only: '◆ Uniques seulement', unique_region: 'Unique à la région',
     code_legend: 'Qc = espèce du Québec (peut être prise ailleurs) · Rt = road trip · V = voyage · Tmp = temporaire, information à valider · ★ = endémique',
     tmp_to_validate: 'Information à valider', miss_tmp: 'Temporaire', miss_v: 'Voyage', edit_btn: 'Modifier', local_save: 'Enregistrer le nom local', tmp_convert: 'Convertir',
+    adm_health: 'Santé des données', health_ok: 'Tout est beau — rien à corriger.', health_no_photo: 'Prises sans photo', health_no_inat: 'Prises sans lien iNaturalist', health_no_date: 'Prises sans date', health_no_family: 'Poissons sans famille', health_no_drawing: 'Fiches Manquants sans dessin', health_dup_sci: 'Noms scientifiques en double', health_dup_num: 'Numéros de capture en double',
     adm_todo: 'À traiter', adm_fish: 'Poisson', adm_tmp: 'Missing temporaire', adm_data: 'Données', adm_settings: 'Réglages', adm_security: 'Sécurité', adm_trash: 'Corbeille', trash_text: 'Supprimés depuis moins de 30 jours. Restaurables en un tap ; après 30 jours, effacés pour de vrai automatiquement.', trash_empty: 'La corbeille est vide.', trash_restore: 'Restaurer', trash_erase: 'Effacer', trash_left: 'jours restants', adm_show: 'Show', adm_hide: 'Hide',
     adm_backup: 'Sauvegarde', adm_visits: 'Visites', adm_todo_count: 'À traiter',
     tmp_title: 'Ajouter un Missing temporaire', tmp_text: 'Note sur place ce qu’un local t’a dit. La fiche est publique avec un code Tmp et la mention « information à valider », hors compteurs Qc/Rt, jusqu’à vérification puis conversion en vrai code Qc / Rt / V.',
@@ -2437,7 +2439,7 @@ function adminHTML() {
     '<span class="neutral">' + esc(APP_VERSION) + '</span></div>';
   const navBtn = (id, label) => '<button type="button" data-admin-nav="adm-' + id + '">' + esc(label) + '</button>';
   const adminNav = '<div class="admin-nav">' + navBtn('todo', t('adm_todo')) + navBtn('fish', t('adm_fish')) + navBtn('tmp', t('adm_tmp')) +
-    navBtn('offline', t('offline_title')) + navBtn('trash', t('adm_trash')) + navBtn('data', t('adm_data')) + navBtn('settings', t('adm_settings')) + navBtn('security', t('adm_security')) + '</div>';
+    navBtn('offline', t('offline_title')) + navBtn('trash', t('adm_trash')) + navBtn('data', t('adm_data')) + navBtn('health', t('adm_health')) + navBtn('settings', t('adm_settings')) + navBtn('security', t('adm_security')) + '</div>';
   const todoBody =
     '<h3 style="margin-top:14px">' + esc(t('pending_title')) + ' (' + pendItems.length + ')</h3>' + pendingList +
     '<h3 style="margin-top:14px">📖 ' + esc(t('gb_pending_title')) + ' (' + (state.guestbookPending || []).length + ')</h3>' + gbPendingList +
@@ -2509,6 +2511,24 @@ function adminHTML() {
         '<span><button class="btn small" data-restore-trash="' + x.id + '">' + esc(t('trash_restore')) + '</button> ' +
         '<button class="btn small danger" data-purge-trash="' + x.id + '">' + esc(t('trash_erase')) + '</button></span></div>'; }).join('')
     : '<p class="small">' + esc(t('trash_empty')) + '</p>');
+  const healthBody = (() => {
+    const caughtAll = state.fish.filter((f) => ['main','subspecies','hybrids'].includes(f.gallery));
+    const missAll = state.fish.filter((f) => String(f.gallery).startsWith('missing'));
+    const sciCount = {}; state.fish.forEach((f) => { const k = norm(f.scientific || ''); if (k) sciCount[k] = (sciCount[k] || 0) + 1; });
+    const numCount = {}; caughtAll.forEach((f) => { const k = f.gallery + ':' + f.num; numCount[k] = (numCount[k] || 0) + 1; });
+    const rows = [
+      ['health_no_photo', caughtAll.filter((f) => !f.photo).length],
+      ['health_no_inat', caughtAll.filter((f) => !f.inaturalist).length],
+      ['health_no_date', caughtAll.filter((f) => !f.date).length],
+      ['health_no_family', state.fish.filter((f) => !f.family).length],
+      ['health_no_drawing', missAll.filter((f) => !f.photo).length],
+      ['health_dup_sci', Object.values(sciCount).filter((n) => n > 1).length],
+      ['health_dup_num', Object.values(numCount).filter((n) => n > 1).length]
+    ];
+    const issues = rows.filter((r) => r[1] > 0 && r[0] !== 'health_no_drawing');
+    return (issues.length ? '' : '<p>✅ ' + esc(t('health_ok')) + '</p>') +
+      rows.map((r) => '<div class="pending-item"><span>' + esc(t(r[0])) + '</span><b>' + r[1] + '</b></div>').join('');
+  })();
   const dataBody =
     '<h3 style="margin-top:14px">' + esc(t('sync_status')) + '</h3>' +
     '<span class="syncdot' + (pendingCount ? ' pending' : '') + '">' + syncLabel + '</span>' +
@@ -2543,6 +2563,7 @@ function adminHTML() {
     panel('tmp', esc(t('tmp_title')), tmpBody, false) +
     offlinePanelHTML() +
     panel('data', esc(t('adm_data')), dataBody, !!(pendingCount || state.syncError)) +
+    panel('health', esc(t('adm_health')), healthBody, false) +
     panel('settings', esc(t('adm_settings')), settingsBody, false) +
     panel('trash', esc(t('adm_trash')) + ' (' + trashItems.length + ')', trashBody, false) +
     panel('security', esc(t('adm_security')), securityBody, false);
@@ -3073,6 +3094,10 @@ document.addEventListener('click', (e) => {
   const qr = e.target.closest('[data-qr]');
   if (qr) { e.preventDefault(); openQr(); }
 });
+const THEME_KEY = 'ozbakTheme';
+function syncThemeBtn() { const b = $('#themeToggle'); if (b) b.textContent = document.documentElement.dataset.theme === 'dark' ? '☀️' : '🌙'; }
+syncThemeBtn();
+$('#themeToggle').addEventListener('click', () => { const dark = document.documentElement.dataset.theme !== 'dark'; if (dark) document.documentElement.dataset.theme = 'dark'; else delete document.documentElement.dataset.theme; try { localStorage.setItem(THEME_KEY, dark ? 'dark' : 'light'); } catch (e) {} syncThemeBtn(); });
 $('#langToggle').addEventListener('click', () => { lang = lang === 'en' ? 'fr' : 'en'; localStorage.setItem(LANG_KEY, lang); render(); });
 $('#burger').addEventListener('click', () => $('#mainnav').classList.toggle('open'));
 $('#popupClose').addEventListener('click', closePopup);
