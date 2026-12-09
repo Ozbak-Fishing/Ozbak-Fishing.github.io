@@ -20,9 +20,10 @@ let state = null;
 let adminUnlocked = false; // true only when signed in AND verified as admin in Supabase (user_roles)
 let formPhoto = null;        // dataURL chosen/cropped in the admin form
 let tmpPhotoDataUrl = null;  // optional photo chosen in the Tmp form
-const APP_VERSION = 'r61';   // shown in Admin summary; bump with data.json on each deploy
+const APP_VERSION = 'r62';   // shown in Admin summary; bump with data.json on each deploy
 let transferFromId = null;   // missing_qc fish id being transferred
 let editId = null;           // fish id being edited
+let pendingEditId = null;    // fish to load when Admin opens (popup Edit button)
 
 /* ---------------- i18n ---------------- */
 const T = {
@@ -58,7 +59,7 @@ const T = {
     f_local: 'Local name (optional)', local_name: 'Local name',
     f_endemic: '★ Endemic species', endemic: 'Endemic', endemic_only: '★ Endemics only', unique_only: '◆ Uniques only', unique_region: 'Unique to the region',
     code_legend: 'Qc = Québec species (can be caught elsewhere) · Rt = road trip · V = travel · Tmp = temporary, information to validate · ★ = endemic',
-    tmp_to_validate: 'Information to validate', miss_tmp: 'Temporary',
+    tmp_to_validate: 'Information to validate', miss_tmp: 'Temporary', miss_v: 'Travel', edit_btn: 'Edit', tmp_convert: 'Convert',
     adm_todo: 'To handle', adm_fish: 'Fish', adm_tmp: 'Temporary Missing', adm_data: 'Data', adm_settings: 'Settings', adm_security: 'Security', adm_show: 'Show', adm_hide: 'Hide',
     adm_backup: 'Backup', adm_visits: 'Visits', adm_todo_count: 'To handle',
     tmp_title: 'Add a temporary Missing', tmp_text: 'Note what a local told you, on the spot. The fiche is public with a Tmp code and an “information to validate” note, outside the Qc/Rt counters, until the information is checked and converted to a real Qc / Rt / V code.',
@@ -172,7 +173,7 @@ const T = {
     f_local: 'Nom local (optionnel)', local_name: 'Nom local',
     f_endemic: '★ Espèce endémique', endemic: 'Endémique', endemic_only: '★ Endémiques seulement', unique_only: '◆ Uniques seulement', unique_region: 'Unique à la région',
     code_legend: 'Qc = espèce du Québec (peut être prise ailleurs) · Rt = road trip · V = voyage · Tmp = temporaire, information à valider · ★ = endémique',
-    tmp_to_validate: 'Information à valider', miss_tmp: 'Temporaire',
+    tmp_to_validate: 'Information à valider', miss_tmp: 'Temporaire', miss_v: 'Voyage', edit_btn: 'Modifier', tmp_convert: 'Convertir',
     adm_todo: 'À traiter', adm_fish: 'Poisson', adm_tmp: 'Missing temporaire', adm_data: 'Données', adm_settings: 'Réglages', adm_security: 'Sécurité', adm_show: 'Show', adm_hide: 'Hide',
     adm_backup: 'Sauvegarde', adm_visits: 'Visites', adm_todo_count: 'À traiter',
     tmp_title: 'Ajouter un Missing temporaire', tmp_text: 'Note sur place ce qu’un local t’a dit. La fiche est publique avec un code Tmp et la mention « information à valider », hors compteurs Qc/Rt, jusqu’à vérification puis conversion en vrai code Qc / Rt / V.',
@@ -371,6 +372,17 @@ function mapMissingRtRow(r) {
     suggested_place: '', when: '', endemic: !!r.is_endemic, regions
   };
 }
+function mapMissingVRow(r) {
+  const regions = r.regions ? String(r.regions).split(',').map((x) => x.trim()).filter(Boolean) : [];
+  const countries = countriesFor(regions);
+  return {
+    id: 'dbv-' + r.id, dbId: r.id, num: null, quest: String(r.v_code), gallery: 'missing_v', category: 'Freshwater', water: 'Freshwater',
+    name_en: r.name_en || '', name_fr: r.name_fr || '',
+    scientific: r.scientific_name || '', family: r.family || '', date: '', country: countries[0] || '', countries, place: '',
+    notes: r.notes || '', photo: r.photo || null, inaturalist: '', status: 'missing', priority: !!r.is_priority,
+    suggested_place: '', when: '', endemic: !!r.is_endemic, regions
+  };
+}
 /* Temporary missing species (table missing_tmp): a local's tip noted on
    the spot, public with a Tmp code and an "information to validate"
    note, outside the Qc/Rt counters until checked and converted. */
@@ -421,6 +433,8 @@ async function fetchLiveDataset() {
   try { rt = await sbGet('/rest/v1/missing_rt?select=*'); } catch (e) { rt = []; }
   let tmp = [];
   try { tmp = await sbGet('/rest/v1/missing_tmp?select=*'); } catch (e) { tmp = []; }
+  let vv = [];
+  try { vv = await sbGet('/rest/v1/missing_v?select=*'); } catch (e) { vv = []; }
   try {
     const meta = await sbGet('/rest/v1/app_meta?select=*');
     const row = (meta || []).find((m) => m.key === 'last_backup');
@@ -448,7 +462,7 @@ async function fetchLiveDataset() {
     const vs = await sbGet('/rest/v1/visit_stats?select=total&id=eq.1');
     if (Array.isArray(vs) && vs[0] && typeof vs[0].total === 'number') state.visits = vs[0].total;
   } catch (e) { /* counter stays as-is */ }
-  return { fish: species.map(mapSpeciesRow).concat((pend || []).map(mapPendingRow)).concat(missing.map(mapMissingRow)).concat(rt.map(mapMissingRtRow)).concat(tmp.map(mapMissingTmpRow)) };
+  return { fish: species.map(mapSpeciesRow).concat((pend || []).map(mapPendingRow)).concat(missing.map(mapMissingRow)).concat(rt.map(mapMissingRtRow)).concat(vv.map(mapMissingVRow)).concat(tmp.map(mapMissingTmpRow)) };
 }
 
 /* ----- visitor counter (one counted visit per device per day) -----
@@ -680,7 +694,7 @@ async function executeOp(op) {
     /* Priority star: QC quests patch missing_species, road-trip quests
        patch missing_rt. Ops queued before this change carry no gallery
        and default to missing_species (backward compatible). */
-    await sbWrite('PATCH', '/rest/v1/' + (op.gallery === 'missing_rt' ? 'missing_rt' : 'missing_species') + '?id=eq.' + op.dbId, { is_priority: op.value });
+    await sbWrite('PATCH', '/rest/v1/' + (op.gallery === 'missing_rt' ? 'missing_rt' : op.gallery === 'missing_v' ? 'missing_v' : 'missing_species') + '?id=eq.' + op.dbId, { is_priority: op.value });
   } else if (op.kind === 'patchNum') {
     await sbWrite('PATCH', '/rest/v1/species?id=eq.' + op.dbId, { capture_number: op.num });
   } else if (op.kind === 'insertPending') {
@@ -744,6 +758,13 @@ async function executeOp(op) {
         saveState();
       }
     }
+  } else if (op.kind === 'convertTmp') {
+    if (!op.insertedDbId) {
+      const rows = await sbWrite('POST', '/rest/v1/' + op.table, op.payload, 'return=representation');
+      const row = Array.isArray(rows) ? rows[0] : rows;
+      if (row && row.id) { op.insertedDbId = row.id; saveState(); }
+    }
+    if (op.tmpDbId) await sbWrite('DELETE', '/rest/v1/missing_tmp?id=eq.' + op.tmpDbId, null);
   } else if (op.kind === 'deleteTmp') {
     await sbWrite('DELETE', '/rest/v1/missing_tmp?id=eq.' + op.dbId, null);
   } else if (op.kind === 'guestbookApprove') {
@@ -915,9 +936,10 @@ const caught = (gallery) => state.fish.filter((f) => f.gallery === gallery && f.
 const missingAll = () => state.fish.filter((f) => f.gallery === 'missing' && f.status === 'missing');
 const missingRtAll = () => state.fish.filter((f) => f.gallery === 'missing_rt' && f.status === 'missing');
 const missingTmpAll = () => state.fish.filter((f) => f.gallery === 'missing_tmp' && f.status === 'missing');
+const missingVAll = () => state.fish.filter((f) => f.gallery === 'missing_v' && f.status === 'missing');
 /* The unified Missing gallery: QC quests + road-trip species + temporary
    Tmp fiches (outside the Qc/Rt counters). */
-const missingUnified = () => missingAll().concat(missingRtAll()).concat(missingTmpAll());
+const missingUnified = () => missingAll().concat(missingRtAll()).concat(missingVAll()).concat(missingTmpAll());
 /* Code badge for a missing fish: « Qc 8 » (blue) or « Rt 97 » (green) —
    one species = one code, decided 3 Dec 2026. */
 const codeTier = (f) => {
@@ -1493,7 +1515,7 @@ function initCarousels(root) {
 }
 /* ----- priority quests: the owner's star toggle (admin, option B) ----- */
 function togglePriority(f) {
-  if (f.gallery !== 'missing' && f.gallery !== 'missing_rt') return; // priorities are missing quests (QC or road trip)
+  if (f.gallery !== 'missing' && f.gallery !== 'missing_rt' && f.gallery !== 'missing_v') return; // priorities are missing quests (QC or road trip)
   const val = !f.priority;
   /* Max 5 PER LIST, counted independently: QC quests (gallery 'missing')
      and road-trip quests (gallery 'missing_rt') each have their own 5. */
@@ -1504,7 +1526,7 @@ function togglePriority(f) {
   closePopup(); render();
 }
 function homeHTML() {
-  const cM = caught('main').length, cS = caught('subspecies').length, cH = caught('hybrids').length, cQ = missingAll().length + missingRtAll().length + missingTmpAll().length;
+  const cM = caught('main').length, cS = caught('subspecies').length, cH = caught('hybrids').length, cQ = missingAll().length + missingRtAll().length + missingVAll().length + missingTmpAll().length;
   const latest = state.fish.filter((f) => f.status === 'caught').slice()
     .sort((a, b) => (b.date || '').localeCompare(a.date || '') || ((b.num || 0) - (a.num || 0))).slice(0, 5);
   const priosQc = missingAll().filter((f) => f.priority)
@@ -1512,7 +1534,7 @@ function homeHTML() {
   /* Road-trip priorities, sorted by Rt code number (the quest field holds
      the code number as text, e.g. '5'; tolerate a 'Rt 5' shape too). */
   const rtNum = (f) => { const n = parseInt(String(f.quest || '').replace(/^Rt\s*/i, ''), 10); return isNaN(n) ? 999 : n; };
-  const priosVoy = missingRtAll().filter((f) => f.priority)
+  const priosVoy = missingRtAll().concat(missingVAll()).filter((f) => f.priority)
     .sort((a, b) => rtNum(a) - rtNum(b));
   return '<section class="hero"><img class="logo" src="ozbak-logo.png" alt="Ozbak logo">' +
     '<h1>' + esc(t('hero_title')) + '</h1><p>' + esc(t('hero_intro')) + '</p>' +
@@ -1602,11 +1624,11 @@ function galleryHTML(gallery) {
   const years = [...new Set(items.map((f) => (f.date || '').slice(0, 4)).filter(Boolean))].sort().reverse();
   const opt = (vals, allLabel) => '<option value="">' + esc(allLabel) + '</option>' + vals.map((v) => '<option value="' + esc(v) + '">' + esc(v) + '</option>').join('');
   return '<div class="gal-head"><h1>' + esc(t(GAL_TITLE[gallery])) + '</h1><p>' + esc(t(GAL_DESC[gallery])) + '</p>' +
-    (gallery === 'missing' ? '<p><span class="count">' + missingAll().length + ' ' + esc(t('miss_qc')) + '</span> <span class="count rt">' + missingRtAll().length + ' ' + esc(t('miss_rt')) + '</span>' + (missingTmpAll().length ? ' <span class="count tmp">' + missingTmpAll().length + ' ' + esc(t('miss_tmp')) + '</span>' : '') + '</p><p class="small">' + esc(t('code_legend')) + '</p>' : '') + '</div>' +
+    (gallery === 'missing' ? '<p><span class="count">' + missingAll().length + ' ' + esc(t('miss_qc')) + '</span> <span class="count rt">' + missingRtAll().length + ' ' + esc(t('miss_rt')) + '</span>' + (missingVAll().length ? ' <span class="count v">' + missingVAll().length + ' ' + esc(t('miss_v')) + '</span>' : '') + (missingTmpAll().length ? ' <span class="count tmp">' + missingTmpAll().length + ' ' + esc(t('miss_tmp')) + '</span>' : '') + '</p><p class="small">' + esc(t('code_legend')) + '</p>' : '') + '</div>' +
     (gallery === 'missing' && adminUnlocked ? '<div class="ok">' + esc(t('missing_admin_note')) + '</div>' : '') +
     '<div class="toolbar"><input type="search" id="gq" placeholder="' + esc(t('search_ph')) + '" value="' + esc(galFilters.q) + '">' +
     '<div class="row"><select id="gfam">' + opt(fams, t('all_families')) + '</select>' +
-    (gallery === 'missing' ? '<select id="gcode">' + opt(['Qc', 'Rt', 'V', 'Tmp'], t('all_codes')) + '</select>' : '<select id="gtype">' + opt(types, t('all_types')) + '</select>') +
+    (gallery === 'missing' ? '<select id="gcode">' + '<option value="">' + esc(t('all_codes')) + '</option>' + [['Qc', missingAll().length], ['Rt', missingRtAll().length], ['V', missingVAll().length], ['Tmp', missingTmpAll().length]].map(([c, n]) => '<option value="' + c + '">' + c + ' (' + n + ')</option>').join('') + '</select>' : '<select id="gtype">' + opt(types, t('all_types')) + '</select>') +
     '<select id="gcountry">' + opt(countries, t('all_countries')) + '</select>' +
     (gallery === 'missing' ? '' : '<select id="gplace">' + opt(places, t('all_places')) + '</select>') +
     (gallery === 'missing' ? '<select id="gregion">' + opt(regions, t('all_regions')) + '</select>' : '') +
@@ -1658,7 +1680,7 @@ async function doBackup(btn) {
   try {
     const files = [{ name: 'ozbak-data.json', data: new TextEncoder().encode(JSON.stringify({ exported_at: new Date().toISOString(), fish: state.fish, pending: state.pending }, null, 2)) }];
     const urls = new Map();
-    state.fish.forEach((f) => { if (f.photo && f.photo.indexOf('http') === 0) urls.set(f.photo, ((f.gallery === 'missing' || f.gallery === 'missing_rt' || f.gallery === 'missing_tmp') ? 'illustrations/' : 'photos/') + zipFileName(f.photo)); });
+    state.fish.forEach((f) => { if (f.photo && f.photo.indexOf('http') === 0) urls.set(f.photo, ((f.gallery === 'missing' || f.gallery === 'missing_rt' || f.gallery === 'missing_v' || f.gallery === 'missing_tmp') ? 'illustrations/' : 'photos/') + zipFileName(f.photo)); });
     for (const pair of urls) {
       try { const r = await fetch(pair[0]); if (r.ok) files.push({ name: pair[1], data: new Uint8Array(await r.arrayBuffer()) }); } catch (e) { /* unreachable photo: skipped, its URL stays in the JSON */ }
     }
@@ -1866,11 +1888,13 @@ function openPopup(id) {
     (isPending ? '<p class="unconfirmed-note">' + esc(t('unconfirmed_note')) + '</p>' : '') +
     '<button class="share-btn" id="shareBtn">↗ ' + esc(t('share')) + '</button>' +
     (isMissing ? '' : '<button class="share-btn" id="cardBtn" style="margin-left:8px">🃏 ' + esc(t('card_btn')) + '</button>') +
-    (isMissing && (f.gallery === 'missing' || f.gallery === 'missing_rt') && adminUnlocked && f.dbId ? '<button class="share-btn" id="prioBtn" style="margin-left:8px">' + esc(f.priority ? t('prio_remove') : t('prio_add')) + '</button>' : '');
+    (!isMissing && adminUnlocked ? '<button class="share-btn" id="editBtn" style="margin-left:8px">✎ ' + esc(t('edit_btn')) + '</button>' : '') +
+    (isMissing && (f.gallery === 'missing' || f.gallery === 'missing_rt' || f.gallery === 'missing_v') && adminUnlocked && f.dbId ? '<button class="share-btn" id="prioBtn" style="margin-left:8px">' + esc(f.priority ? t('prio_remove') : t('prio_add')) + '</button>' : '');
   $('#popup').hidden = false;
   $('#shareBtn').addEventListener('click', () => shareFish(f));
   const cb = $('#cardBtn'); if (cb) cb.addEventListener('click', () => makeCard(f));
   const pb = $('#prioBtn'); if (pb) pb.addEventListener('click', () => togglePriority(f));
+  const eb = $('#editBtn'); if (eb) eb.addEventListener('click', () => { closePopup(); pendingEditId = f.id; go({ name: 'admin' }); });
 }
 function closePopup() { $('#popup').hidden = true; }
 /* ----- QR code to the public site (shown in person, e.g. while travelling) ----- */
@@ -2282,7 +2306,10 @@ function adminHTML() {
   const tmpItems = missingTmpAll();
   const tmpList = tmpItems.length
     ? tmpItems.map((f) => '<div class="pending-item"><span><b>' + esc(codeBadge(f)) + ' · ' + esc(primaryName(f)) + '</b>' + (f.scientific ? ' · <i>' + esc(f.scientific) + '</i>' : '') + '<br><span class="small">' + esc((f.regions || []).join(', ')) + '</span></span>' +
-      '<span><button class="btn small danger" data-delete-tmp="' + f.id + '">' + esc(t('delete_btn')) + '</button></span></div>').join('')
+      '<span><select data-convert-tier="' + f.id + '"><option>Qc</option><option selected>Rt</option><option>V</option></select> ' +
+      '<input type="number" min="1" style="width:64px" data-convert-num="' + f.id + '" placeholder="#"> ' +
+      '<button class="btn small" data-convert-tmp="' + f.id + '">' + esc(t('tmp_convert')) + '</button> ' +
+      '<button class="btn small danger" data-delete-tmp="' + f.id + '">' + esc(t('delete_btn')) + '</button></span></div>').join('')
     : '<p class="small">' + esc(t('tmp_empty')) + '</p>';
   const todoCount = pendItems.length + (state.guestbookPending || []).length + tmpItems.length;
   const panel = (id, title, body, open) =>
@@ -2626,6 +2653,30 @@ function wireAdmin() {
     else state.outbox = state.outbox.filter((o) => !(o.kind === 'insertTmp' && o.localId === f.id));
     saveState(); render();
   }));
+  document.querySelectorAll('[data-convert-tmp]').forEach((b) => b.addEventListener('click', () => {
+    const f = state.fish.find((x) => x.id === b.getAttribute('data-convert-tmp'));
+    if (!f) return;
+    const tier = document.querySelector('[data-convert-tier="' + f.id + '"]').value;
+    const num = parseInt(document.querySelector('[data-convert-num="' + f.id + '"]').value, 10);
+    if (!num || num < 1) { alert(t('tmp_convert') + ' : # ?'); return; }
+    const exists = state.fish.some((x) => x.status === 'missing' && codeTier(x) === tier && parseInt(String(x.quest).replace(/^(Tmp|Qc|Rt|V)\s*/i, ''), 10) === num);
+    if (exists) { alert(tier + ' ' + num + ' — ' + t('dup_title')); return; }
+    if (!confirm(codeBadge(f) + ' → ' + tier + ' ' + num + ' ?')) return;
+    const regions = (f.regions || []).join(', ');
+    let table, payload, gallery;
+    if (tier === 'Qc') { table = 'missing_species'; gallery = 'missing';
+      payload = { english_name: f.name_en || '', french_name: '[' + num + '] ' + (f.name_fr || ''), scientific_name: f.scientific || '', family: f.family || '', regions, notes: f.notes || '', image_url: f.photo || null, is_priority: false };
+    } else if (tier === 'Rt') { table = 'missing_rt'; gallery = 'missing_rt';
+      payload = { rt_code: num, name_en: f.name_en || '', name_fr: f.name_fr || '', scientific_name: f.scientific || '', family: f.family || '', regions, notes: f.notes || '', photo: f.photo || null, is_endemic: false, is_priority: false };
+    } else { table = 'missing_v'; gallery = 'missing_v';
+      payload = { v_code: num, name_en: f.name_en || '', name_fr: f.name_fr || '', scientific_name: f.scientific || '', family: f.family || '', regions, notes: f.notes || '', photo: f.photo || null, is_endemic: false, is_priority: false };
+    }
+    const tmpDbId = f.dbId || null;
+    if (!tmpDbId) state.outbox = state.outbox.filter((o) => !(o.kind === 'insertTmp' && o.localId === f.id));
+    f.gallery = gallery; f.quest = String(num); f.dbId = null; f.priority = false;
+    queueOp({ kind: 'convertTmp', table, payload, tmpDbId, insertedDbId: null });
+    saveState(); render();
+  }));
   document.querySelectorAll('input[name=syncmode]').forEach((r) => r.addEventListener('change', () => { state.syncMode = r.value; saveState(); processOutbox(false); }));
   $('#backupBtn').addEventListener('click', () => doBackup($('#backupBtn')));
   const offPrep = $('#offlinePrepareBtn'); if (offPrep) offPrep.addEventListener('click', prepareOfflineRegions);
@@ -2723,6 +2774,7 @@ function wireAdmin() {
     adminMsg(esc(t('op_removed')), true);
   }));
   const editSel = $('#editSelect');
+  if (pendingEditId) { const pid = pendingEditId; pendingEditId = null; setTimeout(() => { editSel.value = pid; editSel.dispatchEvent(new Event('change', { bubbles: true })); const el = $('#adm-fish'); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 0); }
   editSel.addEventListener('change', () => {
     const f = state.fish.find((x) => x.id === editSel.value);
     if (!f) { editId = null; $('#numRow').hidden = true; $('#cancelEdit').hidden = true; $('#deleteZone').hidden = true; return; }
@@ -2851,7 +2903,7 @@ function wireAdmin() {
     let transferDbId = null, transferTable = 'missing_species';
     if (wasTransfer) {
       const tf = state.fish.find((x) => x.id === transferFromId);
-      if (tf) { transferDbId = tf.dbId || null; transferTable = tf.gallery === 'missing_rt' ? 'missing_rt' : tf.gallery === 'missing_tmp' ? 'missing_tmp' : 'missing_species'; }
+      if (tf) { transferDbId = tf.dbId || null; transferTable = tf.gallery === 'missing_rt' ? 'missing_rt' : tf.gallery === 'missing_v' ? 'missing_v' : tf.gallery === 'missing_tmp' ? 'missing_tmp' : 'missing_species'; }
       state.fish = state.fish.filter((x) => x.id !== transferFromId);
     }
     if (asPending) {
