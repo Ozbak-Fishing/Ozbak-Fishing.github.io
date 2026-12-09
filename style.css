@@ -297,6 +297,7 @@ textarea{min-height:74px;resize:vertical}
 /* Cartes uniformes toutes galeries (8 déc. 2026) : même hauteur, photo entière
    sans rognage ni déformation (contain), pied aligné en bas. */
 .grid{align-items:stretch}
-.grid>.card{height:100%;display:flex;flex-direction:column}
+.grid>div{display:flex;flex-direction:column}
+.grid>div>.card{flex:1;height:100%;display:flex;flex-direction:column}
 .card .body{flex:1;display:flex;flex-direction:column}
 .card .foot{margin-top:auto;padding-top:9px}

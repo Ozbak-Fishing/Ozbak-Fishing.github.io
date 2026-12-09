@@ -20,7 +20,7 @@ let state = null;
 let adminUnlocked = false; // true only when signed in AND verified as admin in Supabase (user_roles)
 let formPhoto = null;        // dataURL chosen/cropped in the admin form
 let tmpPhotoDataUrl = null;  // optional photo chosen in the Tmp form
-const APP_VERSION = 'r60';   // shown in Admin summary; bump with data.json on each deploy
+const APP_VERSION = 'r61';   // shown in Admin summary; bump with data.json on each deploy
 let transferFromId = null;   // missing_qc fish id being transferred
 let editId = null;           // fish id being edited
 
@@ -1737,7 +1737,7 @@ function cardHTML(f, gallery) {
     (isEndemicFish(f) ? '<span class="end-star">★</span>' : '') +
     (isPending ? '<span class="badge unc">' + esc(t('unconfirmed')) + '</span>' : '') +
     (gallery === 'missing' && f.priority ? '<span class="prio">' + esc(t('priority')) + '</span>' : '') + '</span>' +
-    '<span class="body" style="' + (f.status === 'missing' ? 'display:flex;flex-direction:column;flex:1' : 'display:block') + '"><span class="primary" style="display:block">' + esc(primaryName(f)) + '</span>' +
+    '<span class="body" style="display:flex;flex-direction:column;flex:1"><span class="primary" style="display:block">' + esc(primaryName(f)) + '</span>' +
     '<span class="secondary" style="display:block">' + esc(secondaryName(f)) + '</span>' +
     '<span class="foot"><span class="water' + (wlab === 'Saltwater' ? ' salt' : '') + '">' + esc(wlab) + '</span>' +
     '<span class="place">' + esc(placeLabel(f)) + '</span></span></span></button>';
