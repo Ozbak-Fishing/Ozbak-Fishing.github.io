@@ -20,7 +20,7 @@ let state = null;
 let adminUnlocked = false; // true only when signed in AND verified as admin in Supabase (user_roles)
 let formPhoto = null;        // dataURL chosen/cropped in the admin form
 let tmpPhotoDataUrl = null;  // optional photo chosen in the Tmp form
-const APP_VERSION = 'r65';   // shown in Admin summary; bump with data.json on each deploy
+const APP_VERSION = 'r66';   // shown in Admin summary; bump with data.json on each deploy
 let transferFromId = null;   // missing_qc fish id being transferred
 let editId = null;           // fish id being edited
 let pendingEditId = null;    // fish to load when Admin opens (popup Edit button)
@@ -50,7 +50,7 @@ const T = {
     tr_title: 'Trophies',
     tr_trophies_word: 'trophies', tr_unlocked_word: 'unlocked',
     tr_unlocked: 'Unlocked', tr_locked: 'Locked',
-    tr_jalons: 'Milestones', tr_firsts: 'Firsts', tr_collections: 'Collections', tr_quebec: 'Québec', tr_dest: 'Destinations',
+    tr_jalons: 'Milestones', tr_firsts: 'Firsts', tr_collections: 'Collections', tr_quebec: 'Québec', tr_dest: 'Destinations', tr_external: 'Trophées externes', tr_minimum: 'Minimum', tr_external: 'External trophies', tr_minimum: 'Minimum',
     goals_title: 'Goals', goal_life_target: 'Lifelist goal',
     goal_qc_target: 'Québec goal', goals_note: 'Both counts are automatic: the lifelist count is your main species caught, and the Québec count is the goal minus your remaining Missing QC quests.',
     goals_saved: 'Goals saved — they will apply on all your devices.', save_btn: 'Save',
@@ -1454,12 +1454,20 @@ function computeTrophies() {
       desc: trL('First catch: ', 'Première prise : ') + fmtDay(byPlace[p].date),
       img: CONTOUR_BY_PLACE[p] || 'mappin-gold.png', unlocked: true
     }));
+  /* --- External trophies: won in outside programs (Master Angler
+     style), only unlocked ones shown, counted in the total. --- */
+  const external = [
+    { title: 'Channel Catfish', desc: '28 October 2023', img: 'mepps-catfish.png', unlocked: true, extra: t('tr_minimum') + ' : 10 lb' },
+    { title: 'Smallmouth Bass', desc: '26 May 2024', img: 'mepps-bass.png', unlocked: true, extra: t('tr_minimum') + ' : 2 lb' },
+    { title: 'Yellow Perch', desc: '1 June 2024', img: 'mepps-perch.png', unlocked: true, extra: t('tr_minimum') + ' : 1 lb' }
+  ];
   const sections = [
     { title: t('tr_jalons'), cards: jalons },
     { title: t('tr_firsts'), cards: firsts },
     { title: t('tr_collections'), cards: collections },
     { title: t('tr_quebec'), cards: quebec },
-    { title: t('tr_dest'), cards: dests }
+    { title: t('tr_dest'), cards: dests },
+    { title: t('tr_external'), cards: external }
   ];
   const total = sections.reduce((s, x) => s + x.cards.length, 0);
   const unlocked = sections.reduce((s, x) => s + x.cards.filter((c) => c.unlocked).length, 0);
@@ -1472,7 +1480,7 @@ function trCardHTML(c) {
   const vis = '<div class="tr-sil"><img src="trophies/' + c.img + '" alt=""></div>';
   const star = '<div class="tr-star">' + (c.unlocked ? '★' : '☆') + '</div>';
   return '<div class="tr-card' + (c.unlocked ? '' : ' locked') + '">' + star +
-    '<div class="tr-txt"><h3>' + esc(c.title) + '</h3><p>' + c.desc + '</p>' + tag + '</div>' + vis + '</div>';
+    '<div class="tr-txt"><h3>' + esc(c.title) + '</h3><p>' + c.desc + '</p>' + tag + (c.extra ? ' <span class="tr-extra">' + esc(c.extra) + '</span>' : '') + '</div>' + vis + '</div>';
 }
 function trophiesHTML() {
   const tr = computeTrophies();
