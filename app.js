@@ -20,7 +20,7 @@ let state = null;
 let adminUnlocked = false; // true only when signed in AND verified as admin in Supabase (user_roles)
 let formPhoto = null;        // dataURL chosen/cropped in the admin form
 let tmpPhotoDataUrl = null;  // optional photo chosen in the Tmp form
-const APP_VERSION = 'r62';   // shown in Admin summary; bump with data.json on each deploy
+const APP_VERSION = 'r63';   // shown in Admin summary; bump with data.json on each deploy
 let transferFromId = null;   // missing_qc fish id being transferred
 let editId = null;           // fish id being edited
 let pendingEditId = null;    // fish to load when Admin opens (popup Edit button)
@@ -59,7 +59,7 @@ const T = {
     f_local: 'Local name (optional)', local_name: 'Local name',
     f_endemic: '★ Endemic species', endemic: 'Endemic', endemic_only: '★ Endemics only', unique_only: '◆ Uniques only', unique_region: 'Unique to the region',
     code_legend: 'Qc = Québec species (can be caught elsewhere) · Rt = road trip · V = travel · Tmp = temporary, information to validate · ★ = endemic',
-    tmp_to_validate: 'Information to validate', miss_tmp: 'Temporary', miss_v: 'Travel', edit_btn: 'Edit', tmp_convert: 'Convert',
+    tmp_to_validate: 'Information to validate', miss_tmp: 'Temporary', miss_v: 'Travel', edit_btn: 'Edit', local_save: 'Save local name', tmp_convert: 'Convert',
     adm_todo: 'To handle', adm_fish: 'Fish', adm_tmp: 'Temporary Missing', adm_data: 'Data', adm_settings: 'Settings', adm_security: 'Security', adm_show: 'Show', adm_hide: 'Hide',
     adm_backup: 'Backup', adm_visits: 'Visits', adm_todo_count: 'To handle',
     tmp_title: 'Add a temporary Missing', tmp_text: 'Note what a local told you, on the spot. The fiche is public with a Tmp code and an “information to validate” note, outside the Qc/Rt counters, until the information is checked and converted to a real Qc / Rt / V code.',
@@ -173,7 +173,7 @@ const T = {
     f_local: 'Nom local (optionnel)', local_name: 'Nom local',
     f_endemic: '★ Espèce endémique', endemic: 'Endémique', endemic_only: '★ Endémiques seulement', unique_only: '◆ Uniques seulement', unique_region: 'Unique à la région',
     code_legend: 'Qc = espèce du Québec (peut être prise ailleurs) · Rt = road trip · V = voyage · Tmp = temporaire, information à valider · ★ = endémique',
-    tmp_to_validate: 'Information à valider', miss_tmp: 'Temporaire', miss_v: 'Voyage', edit_btn: 'Modifier', tmp_convert: 'Convertir',
+    tmp_to_validate: 'Information à valider', miss_tmp: 'Temporaire', miss_v: 'Voyage', edit_btn: 'Modifier', local_save: 'Enregistrer le nom local', tmp_convert: 'Convertir',
     adm_todo: 'À traiter', adm_fish: 'Poisson', adm_tmp: 'Missing temporaire', adm_data: 'Données', adm_settings: 'Réglages', adm_security: 'Sécurité', adm_show: 'Show', adm_hide: 'Hide',
     adm_backup: 'Sauvegarde', adm_visits: 'Visites', adm_todo_count: 'À traiter',
     tmp_title: 'Ajouter un Missing temporaire', tmp_text: 'Note sur place ce qu’un local t’a dit. La fiche est publique avec un code Tmp et la mention « information à valider », hors compteurs Qc/Rt, jusqu’à vérification puis conversion en vrai code Qc / Rt / V.',
@@ -351,7 +351,7 @@ function mapMissingRow(r) {
   const countries = countriesFor(regions);
   return {
     id: 'dbm-' + r.id, dbId: r.id, num: null, quest: m ? m[1] : '', gallery: 'missing', category: 'Freshwater', water: 'Freshwater',
-    name_en: r.english_name || '', name_fr: m ? String(r.french_name).slice(m[0].length) : (r.french_name || ''),
+    name_en: r.english_name || '', name_fr: m ? String(r.french_name).slice(m[0].length) : (r.french_name || ''), local: r.local_name || '',
     scientific: r.scientific_name || '', family: r.family || '', date: '', country: countries[0] || '', countries, place: '',
     notes: r.notes || '', photo: r.image_url || null, inaturalist: '', status: 'missing', priority: !!r.is_priority,
     suggested_place: '', when: '', regions
@@ -366,7 +366,7 @@ function mapMissingRtRow(r) {
   const countries = countriesFor(regions);
   return {
     id: 'dbr-' + r.id, dbId: r.id, num: null, quest: String(r.rt_code), gallery: 'missing_rt', category: 'Freshwater', water: 'Freshwater',
-    name_en: r.name_en || '', name_fr: r.name_fr || '',
+    name_en: r.name_en || '', name_fr: r.name_fr || '', local: r.local_name || '',
     scientific: r.scientific_name || '', family: r.family || '', date: '', country: countries[0] || '', countries, place: '',
     notes: r.notes || '', photo: r.photo || null, inaturalist: '', status: 'missing', priority: !!r.is_priority,
     suggested_place: '', when: '', endemic: !!r.is_endemic, regions
@@ -377,7 +377,7 @@ function mapMissingVRow(r) {
   const countries = countriesFor(regions);
   return {
     id: 'dbv-' + r.id, dbId: r.id, num: null, quest: String(r.v_code), gallery: 'missing_v', category: 'Freshwater', water: 'Freshwater',
-    name_en: r.name_en || '', name_fr: r.name_fr || '',
+    name_en: r.name_en || '', name_fr: r.name_fr || '', local: r.local_name || '',
     scientific: r.scientific_name || '', family: r.family || '', date: '', country: countries[0] || '', countries, place: '',
     notes: r.notes || '', photo: r.photo || null, inaturalist: '', status: 'missing', priority: !!r.is_priority,
     suggested_place: '', when: '', endemic: !!r.is_endemic, regions
@@ -392,7 +392,7 @@ function mapMissingTmpRow(r) {
   const water = r.water_type || 'Freshwater';
   return {
     id: 'dbt-' + r.id, dbId: r.id, num: null, quest: String(r.tmp_code), gallery: 'missing_tmp', category: water, water,
-    name_en: r.name_en || '', name_fr: r.name_fr || '',
+    name_en: r.name_en || '', name_fr: r.name_fr || '', local: r.local_name || '',
     scientific: r.scientific_name || '', family: r.family || '', date: '', country: countries[0] || '', countries, place: '',
     notes: r.notes || '', photo: r.photo || null, inaturalist: '', status: 'missing', priority: false,
     suggested_place: '', when: '', regions
@@ -765,6 +765,8 @@ async function executeOp(op) {
       if (row && row.id) { op.insertedDbId = row.id; saveState(); }
     }
     if (op.tmpDbId) await sbWrite('DELETE', '/rest/v1/missing_tmp?id=eq.' + op.tmpDbId, null);
+  } else if (op.kind === 'localName') {
+    await sbWrite('PATCH', '/rest/v1/' + op.table + '?id=eq.' + op.dbId, { local_name: op.value || null });
   } else if (op.kind === 'deleteTmp') {
     await sbWrite('DELETE', '/rest/v1/missing_tmp?id=eq.' + op.dbId, null);
   } else if (op.kind === 'guestbookApprove') {
@@ -868,7 +870,7 @@ function seedFromData(data) {
     const countries = countriesFor(regions);
     fish.push({
       id: 'missing-' + i + '-' + slug(x.scientific), dbId: null, num: null, quest: x.quest_num || '',
-      gallery: 'missing', category: 'Freshwater', water: 'Freshwater', name_en: x.name_en || '', name_fr: x.name_fr || '',
+      gallery: 'missing', category: 'Freshwater', water: 'Freshwater', name_en: x.name_en || '', name_fr: x.name_fr || '', local: x.local || '',
       scientific: x.scientific || '', family: x.family || '', date: '', country: countries[0] || '', countries, place: '',
       notes: x.notes || '', photo: x.photo || null, inaturalist: '', status: 'missing', priority: !!x.priority,
       suggested_place: x.suggested_place || '', when: x.when || '', regions
@@ -882,7 +884,7 @@ function seedFromData(data) {
     const countries = countriesFor(regions);
     fish.push({
       id: 'missing-rt-' + i + '-' + slug(x.scientific), dbId: null, num: null, quest: String(x.rt_code),
-      gallery: 'missing_rt', category: 'Freshwater', water: 'Freshwater', name_en: x.name_en || '', name_fr: x.name_fr || '',
+      gallery: 'missing_rt', category: 'Freshwater', water: 'Freshwater', name_en: x.name_en || '', name_fr: x.name_fr || '', local: x.local || '',
       scientific: x.scientific || '', family: x.family || '', date: '', country: countries[0] || '', countries, place: '',
       notes: x.notes || '', photo: x.photo || null, inaturalist: '', status: 'missing', priority: !!x.is_priority,
       suggested_place: '', when: '', endemic: !!x.endemic, regions
@@ -1889,11 +1891,13 @@ function openPopup(id) {
     '<button class="share-btn" id="shareBtn">↗ ' + esc(t('share')) + '</button>' +
     (isMissing ? '' : '<button class="share-btn" id="cardBtn" style="margin-left:8px">🃏 ' + esc(t('card_btn')) + '</button>') +
     (!isMissing && adminUnlocked ? '<button class="share-btn" id="editBtn" style="margin-left:8px">✎ ' + esc(t('edit_btn')) + '</button>' : '') +
-    (isMissing && (f.gallery === 'missing' || f.gallery === 'missing_rt' || f.gallery === 'missing_v') && adminUnlocked && f.dbId ? '<button class="share-btn" id="prioBtn" style="margin-left:8px">' + esc(f.priority ? t('prio_remove') : t('prio_add')) + '</button>' : '');
+    (isMissing && (f.gallery === 'missing' || f.gallery === 'missing_rt' || f.gallery === 'missing_v') && adminUnlocked && f.dbId ? '<button class="share-btn" id="prioBtn" style="margin-left:8px">' + esc(f.priority ? t('prio_remove') : t('prio_add')) + '</button>' : '') +
+    (isMissing && adminUnlocked && f.dbId ? '<div style="margin-top:14px"><label>' + esc(t('f_local')) + '</label><input id="localNameInput" value="' + esc(f.local || '') + '" style="max-width:260px"> <button class="share-btn" id="localNameBtn">' + esc(t('local_save')) + '</button></div>' : '');
   $('#popup').hidden = false;
   $('#shareBtn').addEventListener('click', () => shareFish(f));
   const cb = $('#cardBtn'); if (cb) cb.addEventListener('click', () => makeCard(f));
   const pb = $('#prioBtn'); if (pb) pb.addEventListener('click', () => togglePriority(f));
+  const lb = $('#localNameBtn'); if (lb) lb.addEventListener('click', () => { f.local = $('#localNameInput').value.trim(); const table = f.gallery === 'missing' ? 'missing_species' : f.gallery === 'missing_rt' ? 'missing_rt' : f.gallery === 'missing_v' ? 'missing_v' : 'missing_tmp'; queueOp({ kind: 'localName', table, dbId: f.dbId, value: f.local }); saveState(); openPopup(f); });
   const eb = $('#editBtn'); if (eb) eb.addEventListener('click', () => { closePopup(); pendingEditId = f.id; go({ name: 'admin' }); });
 }
 function closePopup() { $('#popup').hidden = true; }
@@ -2383,6 +2387,7 @@ function adminHTML() {
     '<div><label>' + esc(t('f_fr')) + '</label><input id="tmp_fr"></div>' +
     '<div><label>' + esc(t('f_sci')) + '</label><input id="tmp_sci"></div>' +
     '<div><label>' + esc(t('f_family')) + '</label><input id="tmp_family" list="familyList"></div>' +
+    '<div><label>' + esc(t('f_local')) + '</label><input id="tmp_local"></div>' +
     '<div><label>' + esc(t('tmp_region')) + '</label><input id="tmp_region" list="tmpRegions"><datalist id="tmpRegions">' + regionOptions + '</datalist></div>' +
     '<div><label>' + esc(t('f_water')) + '</label><select id="tmp_water"><option>Freshwater</option><option>Saltwater</option></select></div>' +
     '</div><label>' + esc(t('tmp_notes')) + '</label><textarea id="tmp_notes"></textarea>' +
@@ -2631,7 +2636,7 @@ function wireAdmin() {
     const code = missingTmpAll().reduce((m, f) => Math.max(m, parseInt(f.quest, 10) || 0), 0) + 1;
     const nf = {
       id: 'local-tmp-' + Date.now(), dbId: null, num: null, quest: String(code), gallery: 'missing_tmp',
-      category: water, water, name_en: nameEn, name_fr: nameFr, local: '', scientific: sci,
+      category: water, water, name_en: nameEn, name_fr: nameFr, local: $('#tmp_local').value.trim(), scientific: sci,
       family: $('#tmp_family').value.trim(), date: '', country: countries[0] || '', countries, place: '',
       notes: $('#tmp_notes').value.trim(), photo: tmpPhotoDataUrl, inaturalist: '', status: 'missing', priority: false,
       suggested_place: '', when: '', regions
@@ -2639,7 +2644,7 @@ function wireAdmin() {
     state.fish.push(nf);
     queueOp({ kind: 'insertTmp', localId: nf.id, insertedDbId: null, photoDataUrl: tmpPhotoDataUrl, payload: {
       tmp_code: code, scientific_name: sci || null, family: nf.family || null,
-      name_fr: nameFr || null, name_en: nameEn || null, regions: region || null,
+      name_fr: nameFr || null, name_en: nameEn || null, local_name: nf.local || null, regions: region || null,
       water_type: water, notes: nf.notes || null, photo: null
     } });
     saveState(); render();
@@ -2665,11 +2670,11 @@ function wireAdmin() {
     const regions = (f.regions || []).join(', ');
     let table, payload, gallery;
     if (tier === 'Qc') { table = 'missing_species'; gallery = 'missing';
-      payload = { english_name: f.name_en || '', french_name: '[' + num + '] ' + (f.name_fr || ''), scientific_name: f.scientific || '', family: f.family || '', regions, notes: f.notes || '', image_url: f.photo || null, is_priority: false };
+      payload = { english_name: f.name_en || '', french_name: '[' + num + '] ' + (f.name_fr || ''), scientific_name: f.scientific || '', family: f.family || '', regions, notes: f.notes || '', image_url: f.photo || null, local_name: f.local || null, is_priority: false };
     } else if (tier === 'Rt') { table = 'missing_rt'; gallery = 'missing_rt';
-      payload = { rt_code: num, name_en: f.name_en || '', name_fr: f.name_fr || '', scientific_name: f.scientific || '', family: f.family || '', regions, notes: f.notes || '', photo: f.photo || null, is_endemic: false, is_priority: false };
+      payload = { rt_code: num, name_en: f.name_en || '', name_fr: f.name_fr || '', scientific_name: f.scientific || '', family: f.family || '', regions, notes: f.notes || '', photo: f.photo || null, local_name: f.local || null, is_endemic: false, is_priority: false };
     } else { table = 'missing_v'; gallery = 'missing_v';
-      payload = { v_code: num, name_en: f.name_en || '', name_fr: f.name_fr || '', scientific_name: f.scientific || '', family: f.family || '', regions, notes: f.notes || '', photo: f.photo || null, is_endemic: false, is_priority: false };
+      payload = { v_code: num, name_en: f.name_en || '', name_fr: f.name_fr || '', scientific_name: f.scientific || '', family: f.family || '', regions, notes: f.notes || '', photo: f.photo || null, local_name: f.local || null, is_endemic: false, is_priority: false };
     }
     const tmpDbId = f.dbId || null;
     if (!tmpDbId) state.outbox = state.outbox.filter((o) => !(o.kind === 'insertTmp' && o.localId === f.id));
