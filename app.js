@@ -20,7 +20,7 @@ let state = null;
 let adminUnlocked = false; // true only when signed in AND verified as admin in Supabase (user_roles)
 let formPhoto = null;        // dataURL chosen/cropped in the admin form
 let tmpPhotoDataUrl = null;  // optional photo chosen in the Tmp form
-const APP_VERSION = 'r63';   // shown in Admin summary; bump with data.json on each deploy
+const APP_VERSION = 'r64';   // shown in Admin summary; bump with data.json on each deploy
 let transferFromId = null;   // missing_qc fish id being transferred
 let editId = null;           // fish id being edited
 let pendingEditId = null;    // fish to load when Admin opens (popup Edit button)
@@ -1889,13 +1889,13 @@ function openPopup(id) {
     (f.notes && (!isMissing || adminUnlocked || f.gallery === 'missing_tmp') ? '<h3 style="margin-top:16px">' + esc(t('notes')) + '</h3><p class="notes">' + esc(f.notes) + '</p>' : '') +
     (isPending ? '<p class="unconfirmed-note">' + esc(t('unconfirmed_note')) + '</p>' : '') +
     '<button class="share-btn" id="shareBtn">↗ ' + esc(t('share')) + '</button>' +
-    (isMissing ? '' : '<button class="share-btn" id="cardBtn" style="margin-left:8px">🃏 ' + esc(t('card_btn')) + '</button>') +
+    '<button class="share-btn" id="cardBtn" style="margin-left:8px">🃏 ' + esc(t('card_btn')) + '</button>' +
     (!isMissing && adminUnlocked ? '<button class="share-btn" id="editBtn" style="margin-left:8px">✎ ' + esc(t('edit_btn')) + '</button>' : '') +
     (isMissing && (f.gallery === 'missing' || f.gallery === 'missing_rt' || f.gallery === 'missing_v') && adminUnlocked && f.dbId ? '<button class="share-btn" id="prioBtn" style="margin-left:8px">' + esc(f.priority ? t('prio_remove') : t('prio_add')) + '</button>' : '') +
     (isMissing && adminUnlocked && f.dbId ? '<div style="margin-top:14px"><label>' + esc(t('f_local')) + '</label><input id="localNameInput" value="' + esc(f.local || '') + '" style="max-width:260px"> <button class="share-btn" id="localNameBtn">' + esc(t('local_save')) + '</button></div>' : '');
   $('#popup').hidden = false;
   $('#shareBtn').addEventListener('click', () => shareFish(f));
-  const cb = $('#cardBtn'); if (cb) cb.addEventListener('click', () => makeCard(f));
+  const cb = $('#cardBtn'); if (cb) cb.addEventListener('click', () => f.status === 'missing' ? makeMissingCard(f) : makeCard(f));
   const pb = $('#prioBtn'); if (pb) pb.addEventListener('click', () => togglePriority(f));
   const lb = $('#localNameBtn'); if (lb) lb.addEventListener('click', () => { f.local = $('#localNameInput').value.trim(); const table = f.gallery === 'missing' ? 'missing_species' : f.gallery === 'missing_rt' ? 'missing_rt' : f.gallery === 'missing_v' ? 'missing_v' : 'missing_tmp'; queueOp({ kind: 'localName', table, dbId: f.dbId, value: f.local }); saveState(); openPopup(f); });
   const eb = $('#editBtn'); if (eb) eb.addEventListener('click', () => { closePopup(); pendingEditId = f.id; go({ name: 'admin' }); });
@@ -2044,6 +2044,79 @@ async function makeCard(f) {
       if (navigator.share) { await navigator.share({ title: 'Ozbak Lifelist', text: '#' + (f.num || '') + ' ' + (f.name_en || '') + ' — Ozbak Lifelist' }); return; }
     } catch (e) {}
     const a = document.createElement('a'); a.href = url; a.download = 'ozbak-card-' + (f.num || 'x') + '.png'; a.click();
+  });
+}
+
+
+/* ----- TCG-style "looking for info" card for Missing fiches -----
+   Owner design validated 2026-12-09: drawing or mystery fish, basic
+   info + local name when present, NO country/region, English first
+   then French, request for info/help, Instagram + QR. */
+async function makeMissingCard(f) {
+  const W = 1080, H = 1350;
+  const cv = document.createElement('canvas'); cv.width = W; cv.height = H;
+  const ctx = cv.getContext('2d');
+  const NAVY = '#072036', GOLD = '#E8B84B', LIGHT = '#EAF1F8';
+  const tier = codeTier(f);
+  const badgeColor = tier === 'Qc' ? '#004393' : tier === 'Rt' ? '#2E7D32' : tier === 'V' ? '#6A1B9A' : '#E65100';
+  ctx.fillStyle = NAVY; ctx.fillRect(0, 0, W, H);
+  let photo = null, logo = null, qr = null;
+  try { logo = await loadImg('ozbak-logo.png'); } catch (e) {}
+  try { qr = await loadImg('qr-site.png'); } catch (e) {}
+  const src = f.photo || 'mystery-fish.png';
+  try { photo = await loadImg(src, true); } catch (e) { try { photo = await loadImg(src); } catch (e2) {} }
+  const center = (y, text, font, fill) => { ctx.font = font; ctx.fillStyle = fill; ctx.textAlign = 'center'; ctx.fillText(text, W / 2, y); ctx.textAlign = 'left'; };
+  const fit = (text, weight, size, maxW) => { let z = size; do { ctx.font = weight + ' ' + z + 'px Arial, sans-serif'; z -= 2; } while (ctx.measureText(text).width > maxW && z > 20); return ctx.font; };
+  rr(ctx, 24, 24, W - 48, H - 48, 36); ctx.lineWidth = 6; ctx.strokeStyle = GOLD; ctx.stroke();
+  center(102, 'LOOKING FOR INFO', '700 54px Arial, sans-serif', GOLD);
+  center(146, 'Recherche d’info', '34px Arial, sans-serif', '#fff');
+  const code = codeBadge(f);
+  ctx.font = '700 36px Arial, sans-serif';
+  const bw = ctx.measureText(code).width + 56;
+  rr(ctx, 64, 168, bw, 60, 30); ctx.fillStyle = badgeColor; ctx.fill();
+  ctx.fillStyle = '#fff'; ctx.fillText(code, 64 + 28, 210);
+  center(210, 'OZBAK LIFELIST', '700 30px Arial, sans-serif', LIGHT);
+  rr(ctx, 64, 248, W - 128, 500, 24); ctx.fillStyle = '#fff'; ctx.fill();
+  if (photo) {
+    ctx.save(); rr(ctx, 64, 248, W - 128, 500, 24); ctx.clip();
+    const sc = Math.min(920 / photo.width, 468 / photo.height);
+    ctx.drawImage(photo, (W - photo.width * sc) / 2, 248 + (500 - photo.height * sc) / 2, photo.width * sc, photo.height * sc);
+    ctx.restore();
+  }
+  rr(ctx, 64, 248, W - 128, 500, 24); ctx.lineWidth = 4; ctx.strokeStyle = GOLD; ctx.stroke();
+  const nameEn = f.name_en || f.name_fr || f.scientific || '';
+  const nameFr = f.name_fr && f.name_fr !== nameEn ? f.name_fr : '';
+  center(830, nameEn, fit(nameEn, '700', 58, 920), '#fff');
+  let y = 830;
+  if (nameFr) { y += 52; center(y, nameFr, fit(nameFr, '400', 38, 920), LIGHT); }
+  y += 54;
+  const sciLine = [f.scientific, f.family].filter(Boolean).join(' · ');
+  if (sciLine) center(y, sciLine, fit(sciLine, '400', 34, 920), GOLD);
+  if (f.local) {
+    rr(ctx, 164, 952, W - 328, 100, 20); ctx.fillStyle = '#103454'; ctx.fill(); ctx.lineWidth = 3; ctx.strokeStyle = GOLD; ctx.stroke();
+    center(990, 'LOCAL NAME / NOM LOCAL', '700 24px Arial, sans-serif', GOLD);
+    center(1034, f.local, fit(f.local, '700', 42, 640), '#fff');
+  }
+  center(1116, 'Any info or help is welcome!', '700 36px Arial, sans-serif', '#fff');
+  center(1158, 'Toute info ou aide est bienvenue !', '30px Arial, sans-serif', LIGHT);
+  center(1214, '@ozbak.fishing', '700 34px Arial, sans-serif', GOLD);
+  if (logo) ctx.drawImage(logo, 64, H - 190, 110, 110);
+  if (qr) { rr(ctx, W - 190, H - 190, 126, 126, 14); ctx.fillStyle = '#fff'; ctx.fill(); ctx.drawImage(qr, W - 182, H - 182, 110, 110); }
+  const fname = 'ozbak-recherche-' + code.replace(/\s+/g, '').toLowerCase() + '.png';
+  const url = cv.toDataURL('image/png');
+  $('#popupContent').innerHTML = '<h2>' + esc(t('card_title')) + '</h2>' +
+    '<img class="bigphoto" src="' + url + '" alt="Looking for info card">' +
+    '<button class="share-btn" id="cardShareBtn">↗ ' + esc(t('share')) + '</button>' +
+    '<a class="share-btn" style="margin-left:8px;text-decoration:none;display:inline-block" href="' + url + '" download="' + fname + '">⬇ ' + esc(t('download')) + '</a>';
+  $('#popup').hidden = false;
+  $('#cardShareBtn').addEventListener('click', async () => {
+    try {
+      const blob = await new Promise((r) => cv.toBlob(r, 'image/png'));
+      const file = new File([blob], fname, { type: 'image/png' });
+      if (navigator.canShare && navigator.canShare({ files: [file] })) { await navigator.share({ files: [file] }); return; }
+      if (navigator.share) { await navigator.share({ title: 'Ozbak Lifelist', text: code + ' ' + nameEn + ' — Looking for info / Recherche d’info' }); return; }
+    } catch (e) {}
+    const a = document.createElement('a'); a.href = url; a.download = fname; a.click();
   });
 }
 
