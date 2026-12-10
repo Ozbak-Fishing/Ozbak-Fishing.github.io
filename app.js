@@ -20,7 +20,7 @@ let state = null;
 let adminUnlocked = false; // true only when signed in AND verified as admin in Supabase (user_roles)
 let formPhoto = null;        // dataURL chosen/cropped in the admin form
 let tmpPhotoDataUrl = null;  // optional photo chosen in the Tmp form
-const APP_VERSION = 'r74';   // shown in Admin summary; bump with data.json on each deploy
+const APP_VERSION = 'r75';   // shown in Admin summary; bump with data.json on each deploy
 let transferFromId = null;   // missing_qc fish id being transferred
 let editId = null;           // fish id being edited
 let pendingEditId = null;    // fish to load when Admin opens (popup Edit button)
@@ -1042,12 +1042,14 @@ function render() {
 function go(r) { route = r; render(); $('#mainnav').classList.remove('open'); }
 
 /* ----- home ----- */
-function statBox(title, groups) {
+function statBox(title, groups, kind) {
   const total = groups.reduce((s, g) => s + g.n, 0) || 1;
   const rows = groups.map((g) => {
     const pct = Math.round((g.n / total) * 1000) / 10;
-    return '<div class="stat-row"><div class="lbl"><span>' + esc(g.label) + '</span><b>' + g.n + ' — ' + pct + '%</b></div>' +
-      '<div class="bar"><i style="width:' + pct + '%"></i></div></div>';
+    const inner = '<div class="lbl"><span>' + esc(g.label) + '</span><b>' + g.n + ' — ' + pct + '%</b></div>' +
+      '<div class="bar"><i style="width:' + pct + '%"></i></div>';
+    return kind ? '<button type="button" class="stat-row stat-link" data-stat-kind="' + kind + '" data-stat-value="' + esc(g.value || g.label) + '">' + inner + '</button>'
+      : '<div class="stat-row">' + inner + '</div>';
   }).join('');
   return '<div class="stat-box"><h3>' + esc(title) + '</h3>' + rows + '</div>';
 }
@@ -1089,16 +1091,16 @@ function recordsHTML() {
 }
 function statsHTML() {
   const all = state.fish.filter((f) => f.status === 'caught');
-  const group = (keyFn) => {
+  const group = (keyFn, valFn) => {
     const m = new Map();
-    all.forEach((f) => { const k = keyFn(f); if (k) m.set(k, (m.get(k) || 0) + 1); });
-    return [...m.entries()].map(([label, n]) => ({ label, n })).sort((a, b) => b.n - a.n || a.label.localeCompare(b.label));
+    all.forEach((f) => { const k = keyFn(f); if (k) { const e = m.get(k) || { label: k, n: 0, value: valFn ? valFn(f) : k }; e.n++; m.set(k, e); } });
+    return [...m.values()].sort((a, b) => b.n - a.n || a.label.localeCompare(b.label));
   };
   return '<div class="stats-grid">' +
-    statBox(t('stat_year'), group((f) => (f.date || '').slice(0, 4))) +
-    statBox(t('stat_place'), group((f) => placeLabel(f))) +
-    statBox(t('stat_water'), group((f) => (f.category === 'Freshwater' || f.category === 'Saltwater') ? f.category : '')) +
-    statBox(t('stat_family'), group((f) => f.family)) + '</div>';
+    statBox(t('stat_year'), group((f) => (f.date || '').slice(0, 4)), 'year') +
+    statBox(t('stat_place'), group((f) => placeLabel(f), (f) => (f.country || '') + '|' + (f.place || '')), 'place') +
+    statBox(t('stat_water'), group((f) => (f.category === 'Freshwater' || f.category === 'Saltwater') ? f.category : ''), 'type') +
+    statBox(t('stat_family'), group((f) => f.family), 'family') + '</div>';
 }
 /* Cumulative curve (total caught species, year by year) + the dedicated
    stats page. The curve is pure SVG, computed live from capture dates. */
@@ -3098,6 +3100,15 @@ const THEME_KEY = 'ozbakTheme';
 function syncThemeBtn() { const b = $('#themeToggle'); if (b) b.textContent = document.documentElement.dataset.theme === 'dark' ? '☀️' : '🌙'; }
 syncThemeBtn();
 $('#themeToggle').addEventListener('click', () => { const dark = document.documentElement.dataset.theme !== 'dark'; if (dark) document.documentElement.dataset.theme = 'dark'; else delete document.documentElement.dataset.theme; try { localStorage.setItem(THEME_KEY, dark ? 'dark' : 'light'); } catch (e) {} syncThemeBtn(); });
+document.addEventListener('click', (e) => {
+  const el = e.target.closest('[data-stat-kind]'); if (!el) return;
+  const kind = el.getAttribute('data-stat-kind'), val = el.getAttribute('data-stat-value') || '';
+  galFilters = { q: '', family: '', type: '', code: '', country: '', place: '', year: '', region: '', endemic: false, unique: false, sort: 'number', dir: 'desc' };
+  if (kind === 'place') { const parts = val.split('|'); galFilters.country = parts[0] || ''; galFilters.place = parts[1] || ''; }
+  else galFilters[kind] = val;
+  window._lastGal = 'main';
+  go({ name: 'gallery', gallery: 'main' });
+});
 $('#langToggle').addEventListener('click', () => { lang = lang === 'en' ? 'fr' : 'en'; localStorage.setItem(LANG_KEY, lang); render(); });
 $('#burger').addEventListener('click', () => $('#mainnav').classList.toggle('open'));
 $('#popupClose').addEventListener('click', closePopup);

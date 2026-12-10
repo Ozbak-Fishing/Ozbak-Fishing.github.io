@@ -320,3 +320,5 @@ html[data-theme="dark"] input,html[data-theme="dark"] select,html[data-theme="da
 html[data-theme="dark"] .card.missing .ph{background:#fff}
 html[data-theme="dark"] .card,html[data-theme="dark"] .card .primary{color:#fff}
 html[data-theme="dark"] .car-card,html[data-theme="dark"] .car-body .primary{color:#fff}
+.stat-link{display:block;width:100%;text-align:left;background:none;border:0;padding:0;font:inherit;color:inherit;cursor:pointer}
+.stat-link:hover .lbl span{text-decoration:underline}
