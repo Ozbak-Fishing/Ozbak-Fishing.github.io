@@ -2856,7 +2856,7 @@
    "notes": "Mentions historiques très rares (rivière Ohio) — présence actuelle douteuse.",
    "status": "missing",
    "endemic": false,
-   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/Rt68_Lepisosteus-platostomus-v2.jpg",
+   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/Rt68_Lepisosteus-platostomus-v3.jpg",
    "is_priority": false
   },
   {
@@ -3634,5 +3634,5 @@
   "missing_qc": 78,
   "missing_rt": 125
  },
- "version": "2026-12-10-r75"
+ "version": "2026-12-10-r76"
 }
