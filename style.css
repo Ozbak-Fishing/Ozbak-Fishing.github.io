@@ -322,3 +322,5 @@ html[data-theme="dark"] .card,html[data-theme="dark"] .card .primary{color:#fff}
 html[data-theme="dark"] .car-card,html[data-theme="dark"] .car-body .primary{color:#fff}
 .stat-link{display:block;width:100%;text-align:left;background:none;border:0;padding:0;font:inherit;color:inherit;cursor:pointer}
 .stat-link:hover .lbl span{text-decoration:underline}
+
+#topBtn{position:fixed;right:16px;bottom:16px;z-index:60;width:48px;height:48px;border-radius:50%;border:0;background:#004393;color:#fff;font-size:22px;cursor:pointer;box-shadow:0 2px 10px rgba(0,0,0,.35)}

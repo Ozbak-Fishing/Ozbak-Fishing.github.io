@@ -20,7 +20,7 @@ let state = null;
 let adminUnlocked = false; // true only when signed in AND verified as admin in Supabase (user_roles)
 let formPhoto = null;        // dataURL chosen/cropped in the admin form
 let tmpPhotoDataUrl = null;  // optional photo chosen in the Tmp form
-const APP_VERSION = 'r76';   // shown in Admin summary; bump with data.json on each deploy
+const APP_VERSION = 'r77';   // shown in Admin summary; bump with data.json on each deploy
 let transferFromId = null;   // missing_qc fish id being transferred
 let editId = null;           // fish id being edited
 let pendingEditId = null;    // fish to load when Admin opens (popup Edit button)
@@ -1819,8 +1819,10 @@ function rowHTML(f, gallery) {
   if (gallery === 'missing' && adminUnlocked) h += '<button class="transfer-btn" data-transfer="' + f.id + '">' + esc(t('transfer')) + '</button>';
   return h + '</div>';
 }
+let popupNavIds = [];
 function drawGalleryResults(gallery) {
   const items = filteredItems(gallery);
+  popupNavIds = items.map((f) => f.id);
   $('#gcount').textContent = items.length + ' / ' + galleryItems(gallery).length + ' ' + t('species');
   const box = $('#gresults');
   if (!items.length) { box.innerHTML = '<div class="empty">' + esc(t('no_results')) + '</div>'; return; }
@@ -1892,7 +1894,9 @@ function wireGallery(gallery) {
 }
 
 /* ----- detail popup ----- */
+let popupCurrentId = null;
 function openPopup(id) {
+  popupCurrentId = id;
   const f = state.fish.find((x) => x.id === id) || state.pending.find((x) => x.id === id);
   if (!f) return;
   const isMissing = f.status === 'missing';
@@ -3113,6 +3117,26 @@ $('#langToggle').addEventListener('click', () => { lang = lang === 'en' ? 'fr' :
 $('#burger').addEventListener('click', () => $('#mainnav').classList.toggle('open'));
 $('#popupClose').addEventListener('click', closePopup);
 $('#popup').addEventListener('click', (e) => { if (e.target.id === 'popup') closePopup(); });
+
+/* Swipe left/right in a fish popup: previous/next fiche of the gallery. */
+let _swipeX = null, _swipeY = null;
+$('#popupContent').addEventListener('touchstart', (e) => { const t0 = e.changedTouches[0]; _swipeX = t0.clientX; _swipeY = t0.clientY; }, { passive: true });
+$('#popupContent').addEventListener('touchend', (e) => {
+  if (_swipeX === null || !popupCurrentId) return;
+  const t0 = e.changedTouches[0], dx = t0.clientX - _swipeX, dy = t0.clientY - _swipeY;
+  _swipeX = null;
+  if (Math.abs(dx) < 60 || Math.abs(dy) > 60) return;
+  const i = popupNavIds.indexOf(popupCurrentId); if (i < 0) return;
+  const j = dx < 0 ? i + 1 : i - 1;
+  if (j >= 0 && j < popupNavIds.length) openPopup(popupNavIds[j]);
+}, { passive: true });
+/* Back-to-top floating button, appears after scrolling down. */
+const _topBtn = document.createElement('button');
+_topBtn.id = 'topBtn'; _topBtn.textContent = '↑'; _topBtn.hidden = true;
+_topBtn.setAttribute('aria-label', 'Back to top');
+document.body.appendChild(_topBtn);
+window.addEventListener('scroll', () => { _topBtn.hidden = window.scrollY < 600; }, { passive: true });
+_topBtn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
 
 if ('serviceWorker' in navigator) { window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {})); }
 
