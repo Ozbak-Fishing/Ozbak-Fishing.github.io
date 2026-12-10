@@ -319,3 +319,4 @@ html[data-theme="dark"] .popup{background:var(--card);color:var(--text)}
 html[data-theme="dark"] input,html[data-theme="dark"] select,html[data-theme="dark"] textarea{background:#0a2740;color:var(--text);border-color:var(--border)}
 html[data-theme="dark"] .card.missing .ph{background:#fff}
 html[data-theme="dark"] .card,html[data-theme="dark"] .card .primary{color:#fff}
+html[data-theme="dark"] .car-card,html[data-theme="dark"] .car-body .primary{color:#fff}
