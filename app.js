@@ -20,7 +20,7 @@ let state = null;
 let adminUnlocked = false; // true only when signed in AND verified as admin in Supabase (user_roles)
 let formPhoto = null;        // dataURL chosen/cropped in the admin form
 let tmpPhotoDataUrl = null;  // optional photo chosen in the Tmp form
-const APP_VERSION = 'r77';   // shown in Admin summary; bump with data.json on each deploy
+const APP_VERSION = 'r78';   // shown in Admin summary; bump with data.json on each deploy
 let transferFromId = null;   // missing_qc fish id being transferred
 let editId = null;           // fish id being edited
 let pendingEditId = null;    // fish to load when Admin opens (popup Edit button)
@@ -68,7 +68,7 @@ const T = {
     bk_never: 'No backup yet on this device', bk_today: 'Last backup: today', bk_days: 'Last backup: {d} day(s) ago', bk_due: 'Backup recommended',
     sort_number: 'Sort: number', sort_name: 'Sort: name', sort_family: 'Sort: family',
     dir_desc: '↓ Descending', dir_asc: '↑ Ascending', priority: '★ Priority',
-    species: 'species', no_results: 'No species matches your search.',
+    species: 'species', no_results: 'No species matches your search.', reset_filters: 'Reset filters',
     grid: 'Grid', list: 'List',
     identification: 'Identification', scientific: 'Scientific name', english: 'English name',
     french: 'French name', family: 'Family', water_type: 'Water type', capture: 'Capture',
@@ -184,7 +184,7 @@ const T = {
     bk_never: 'Aucune sauvegarde sur cet appareil', bk_today: "Dernière sauvegarde : aujourd'hui", bk_days: 'Dernière sauvegarde : il y a {d} jour(s)', bk_due: 'Sauvegarde recommandée',
     sort_number: 'Tri : numéro', sort_name: 'Tri : nom', sort_family: 'Tri : famille',
     dir_desc: '↓ Décroissant', dir_asc: '↑ Croissant', priority: '★ Prioritaire',
-    species: 'espèces', no_results: 'Aucune espèce ne correspond à votre recherche.',
+    species: 'espèces', no_results: 'Aucune espèce ne correspond à votre recherche.', reset_filters: 'Réinitialiser les filtres',
     grid: 'Grille', list: 'Liste',
     identification: 'Identification', scientific: 'Nom scientifique', english: 'Nom anglais',
     french: 'Nom français', family: 'Famille', water_type: "Type d'eau", capture: 'Capture',
@@ -1679,7 +1679,7 @@ function galleryHTML(gallery) {
     (gallery === 'missing' ? '' : '<select id="gyear">' + opt(years, t('all_years')) + '</select>') +
     '<select id="gsort"><option value="number">' + esc(t('sort_number')) + '</option><option value="name">' + esc(t('sort_name')) + '</option><option value="family">' + esc(t('sort_family')) + '</option></select>' +
     '<button id="gdir" type="button"></button></div>' +
-    '<div class="meta"><span class="count" id="gcount"></span>' +
+    '<div class="meta"><span class="count" id="gcount"></span><button id="greset" type="button" class="reset-btn">' + esc(t('reset_filters')) + '</button>' +
     '<span class="viewtoggle"><button id="vgrid" class="' + (viewMode === 'grid' ? 'on' : '') + '">▦ ' + esc(t('grid')) + '</button>' +
     '<button id="vlist" class="' + (viewMode === 'list' ? 'on' : '') + '">☰ ' + esc(t('list')) + '</button></span></div></div>' +
     '<div id="gresults"></div>';
@@ -1890,6 +1890,8 @@ function wireGallery(gallery) {
   dirBtn.addEventListener('click', () => { galFilters.dir = galFilters.dir === 'desc' ? 'asc' : 'desc'; setDirLabel(); on(); });
   $('#vgrid').addEventListener('click', () => { viewMode = 'grid'; localStorage.setItem(VIEW_KEY, 'grid'); render(); });
   $('#vlist').addEventListener('click', () => { viewMode = 'list'; localStorage.setItem(VIEW_KEY, 'list'); render(); });
+  const resetBtn = $('#greset');
+  if (resetBtn) resetBtn.addEventListener('click', () => { galFilters = { q: '', family: '', type: '', code: '', country: '', place: '', year: '', region: '', endemic: false, unique: false, sort: 'number', dir: gallery === 'missing' ? 'asc' : 'desc' }; render(); });
   drawGalleryResults(gallery);
 }
 
@@ -1919,7 +1921,9 @@ function openPopup(id) {
       '<div><dt>' + esc(t('country')) + ':</dt><dd>' + esc(f.country || '—') + '</dd></div>' +
       '<div><dt>' + esc(t('place')) + ':</dt><dd>' + esc(f.place || '—') + '</dd></div>';
   }
-  $('#popupContent').innerHTML = '<h2>' + title + (isPending ? ' <span class="pill-unc">' + esc(t('unconfirmed')) + '</span>' : '') + (f.gallery === 'missing_tmp' ? ' <span class="pill-tmp">' + esc(t('tmp_to_validate')) + '</span>' : '') + (isEndemicFish(f) ? ' <span class="pill-end">★ ' + esc(t('endemic')) + '</span>' : '') + (adminUnlocked && isUniqueRegion(f) ? ' <span class="pill-uniq">◆ ' + esc(t('unique_region')) + '</span>' : '') + '</h2>' + big +
+  const _ni = popupNavIds.indexOf(f.id);
+  const _nav = _ni >= 0 ? '<div class="popup-nav"><button id="popPrev" type="button"' + (_ni === 0 ? ' disabled' : '') + '>‹</button><span>' + (_ni + 1) + ' / ' + popupNavIds.length + '</span><button id="popNext" type="button"' + (_ni === popupNavIds.length - 1 ? ' disabled' : '') + '>›</button></div>' : '';
+  $('#popupContent').innerHTML = _nav + '<h2>' + title + (isPending ? ' <span class="pill-unc">' + esc(t('unconfirmed')) + '</span>' : '') + (f.gallery === 'missing_tmp' ? ' <span class="pill-tmp">' + esc(t('tmp_to_validate')) + '</span>' : '') + (isEndemicFish(f) ? ' <span class="pill-end">★ ' + esc(t('endemic')) + '</span>' : '') + (adminUnlocked && isUniqueRegion(f) ? ' <span class="pill-uniq">◆ ' + esc(t('unique_region')) + '</span>' : '') + '</h2>' + big +
     '<div class="cols"><div><h3>' + esc(t('identification')) + '</h3><dl>' +
     '<div><dt>' + esc(t('scientific')) + ':</dt><dd><i>' + esc(f.scientific) + '</i></dd></div>' +
     '<div><dt>' + esc(t('english')) + ':</dt><dd>' + esc(f.name_en) + '</dd></div>' +
@@ -1938,6 +1942,8 @@ function openPopup(id) {
     (isMissing && (f.gallery === 'missing' || f.gallery === 'missing_rt' || f.gallery === 'missing_v') && adminUnlocked && f.dbId ? '<button class="share-btn" id="prioBtn" style="margin-left:8px">' + esc(f.priority ? t('prio_remove') : t('prio_add')) + '</button>' : '') +
     (isMissing && adminUnlocked && f.dbId ? '<div style="margin-top:14px"><label>' + esc(t('f_local')) + '</label><input id="localNameInput" value="' + esc(f.local || '') + '" style="max-width:260px"> <button class="share-btn" id="localNameBtn">' + esc(t('local_save')) + '</button></div>' : '');
   $('#popup').hidden = false;
+  const _pv = $('#popPrev'); if (_pv) _pv.addEventListener('click', () => { const i = popupNavIds.indexOf(f.id); if (i > 0) openPopup(popupNavIds[i - 1]); });
+  const _nx = $('#popNext'); if (_nx) _nx.addEventListener('click', () => { const i = popupNavIds.indexOf(f.id); if (i >= 0 && i < popupNavIds.length - 1) openPopup(popupNavIds[i + 1]); });
   $('#shareBtn').addEventListener('click', () => shareFish(f));
   const cb = $('#cardBtn'); if (cb) cb.addEventListener('click', () => f.status === 'missing' ? makeMissingCard(f) : makeCard(f));
   const pb = $('#prioBtn'); if (pb) pb.addEventListener('click', () => togglePriority(f));
@@ -3130,6 +3136,13 @@ $('#popupContent').addEventListener('touchend', (e) => {
   const j = dx < 0 ? i + 1 : i - 1;
   if (j >= 0 && j < popupNavIds.length) openPopup(popupNavIds[j]);
 }, { passive: true });
+document.addEventListener('keydown', (e) => {
+  if ($('#popup').hidden || !popupCurrentId) return;
+  if (/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)) return;
+  const i = popupNavIds.indexOf(popupCurrentId); if (i < 0) return;
+  if (e.key === 'ArrowLeft' && i > 0) openPopup(popupNavIds[i - 1]);
+  if (e.key === 'ArrowRight' && i < popupNavIds.length - 1) openPopup(popupNavIds[i + 1]);
+});
 /* Back-to-top floating button, appears after scrolling down. */
 const _topBtn = document.createElement('button');
 _topBtn.id = 'topBtn'; _topBtn.textContent = '↑'; _topBtn.hidden = true;
