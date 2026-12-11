@@ -3025,7 +3025,7 @@
    "notes": null,
    "status": "missing",
    "endemic": false,
-   "photo": null,
+   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/Rt81_Micropterus-punctulatus-v1.jpg",
    "is_priority": false
   },
   {
@@ -3634,5 +3634,5 @@
   "missing_qc": 78,
   "missing_rt": 125
  },
- "version": "2026-12-10-r78"
+ "version": "2026-12-11-r79"
 }
