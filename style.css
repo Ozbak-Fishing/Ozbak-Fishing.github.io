@@ -329,3 +329,7 @@ html[data-theme="dark"] .car-card,html[data-theme="dark"] .car-body .primary{col
 .popup-nav button{width:40px;height:40px;border-radius:50%;border:1px solid var(--border);background:var(--card);color:var(--text);font-size:22px;cursor:pointer}
 .popup-nav button:disabled{opacity:.3;cursor:default}
 .reset-btn{margin-left:10px;border:1px solid var(--border);background:var(--card);color:var(--text);border-radius:999px;padding:4px 12px;cursor:pointer;font:inherit;font-size:.85rem}
+
+.linklike{background:none;border:0;padding:0;font:inherit;color:var(--blue);text-decoration:underline;cursor:pointer;text-align:left}
+.bigphoto{cursor:zoom-in}
+.bigphoto.fullscreen{position:fixed;inset:0;width:100vw;height:100vh;max-height:none;object-fit:contain;background:rgba(0,0,0,.92);z-index:200;cursor:zoom-out;padding:16px}

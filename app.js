@@ -20,7 +20,8 @@ let state = null;
 let adminUnlocked = false; // true only when signed in AND verified as admin in Supabase (user_roles)
 let formPhoto = null;        // dataURL chosen/cropped in the admin form
 let tmpPhotoDataUrl = null;  // optional photo chosen in the Tmp form
-const APP_VERSION = 'r79';   // shown in Admin summary; bump with data.json on each deploy
+const APP_VERSION = 'r80'
+const DATA_DATE = '2026-12-11';   // shown in Admin summary; bump with data.json on each deploy
 let transferFromId = null;   // missing_qc fish id being transferred
 let editId = null;           // fish id being edited
 let pendingEditId = null;    // fish to load when Admin opens (popup Edit button)
@@ -1911,15 +1912,15 @@ function openPopup(id) {
   let captureRows = '';
   if (isMissing) {
     captureRows =
-      '<div><dt>' + esc(t('country')) + ':</dt><dd>' + esc(countryLabel(f) || '—') + '</dd></div>' +
-      ((f.regions || []).length ? '<div><dt>' + esc(t('regions')) + ':</dt><dd>' + esc(f.regions.join(', ')) + '</dd></div>' : '') +
+      '<div><dt>' + esc(t('country')) + ':</dt><dd>' + (countryLabel(f) ? countryLabel(f).split(', ').map((c) => '<button class="linklike" data-link="country" data-val="' + esc(c) + '">' + esc(c) + '</button>').join(', ') : '—') + '</dd></div>' +
+      ((f.regions || []).length ? '<div><dt>' + esc(t('regions')) + ':</dt><dd>' + f.regions.map((r) => '<button class="linklike" data-link="region" data-val="' + esc(r) + '">' + esc(r) + '</button>').join(', ') + '</dd></div>' : '') +
       (f.suggested_place ? '<div><dt>' + esc(t('suggested_place')) + ':</dt><dd>' + esc(f.suggested_place) + '</dd></div>' : '') +
       (f.when ? '<div><dt>' + esc(t('when')) + ':</dt><dd>' + esc(f.when) + '</dd></div>' : '');
   } else {
     captureRows =
       '<div><dt>' + esc(t('date')) + ':</dt><dd>' + esc(f.date || '—') + '</dd></div>' +
-      '<div><dt>' + esc(t('country')) + ':</dt><dd>' + esc(f.country || '—') + '</dd></div>' +
-      '<div><dt>' + esc(t('place')) + ':</dt><dd>' + esc(f.place || '—') + '</dd></div>';
+      '<div><dt>' + esc(t('country')) + ':</dt><dd>' + (f.country ? '<button class="linklike" data-link="country" data-val="' + esc(f.country) + '">' + esc(f.country) + '</button>' : '—') + '</dd></div>' +
+      '<div><dt>' + esc(t('place')) + ':</dt><dd>' + (f.place ? '<button class="linklike" data-link="place" data-val="' + esc(f.place) + '">' + esc(f.place) + '</button>' : '—') + '</dd></div>';
   }
   const _ni = popupNavIds.indexOf(f.id);
   const _nav = _ni >= 0 ? '<div class="popup-nav"><button id="popPrev" type="button"' + (_ni === 0 ? ' disabled' : '') + '>‹</button><span>' + (_ni + 1) + ' / ' + popupNavIds.length + '</span><button id="popNext" type="button"' + (_ni === popupNavIds.length - 1 ? ' disabled' : '') + '>›</button></div>' : '';
@@ -1944,6 +1945,18 @@ function openPopup(id) {
   $('#popup').hidden = false;
   const _pv = $('#popPrev'); if (_pv) _pv.addEventListener('click', () => { const i = popupNavIds.indexOf(f.id); if (i > 0) openPopup(popupNavIds[i - 1]); });
   const _nx = $('#popNext'); if (_nx) _nx.addEventListener('click', () => { const i = popupNavIds.indexOf(f.id); if (i >= 0 && i < popupNavIds.length - 1) openPopup(popupNavIds[i + 1]); });
+  const bp = document.querySelector('#popupContent .bigphoto');
+  if (bp) bp.addEventListener('click', () => bp.classList.toggle('fullscreen'));
+  document.querySelectorAll('#popupContent [data-link]').forEach((el) => el.addEventListener('click', () => {
+    const kind = el.getAttribute('data-link'), val = el.getAttribute('data-val');
+    const gal = isMissing ? 'missing' : (['main', 'subspecies', 'hybrids'].includes(f.gallery) ? f.gallery : 'main');
+    galFilters = { q: '', family: '', type: '', code: '', country: '', place: '', year: '', region: '', endemic: false, unique: false, sort: 'number', dir: gal === 'missing' ? 'asc' : 'desc' };
+    if (kind === 'family') galFilters.family = val;
+    if (kind === 'country') galFilters.country = val;
+    if (kind === 'place') galFilters.place = val;
+    if (kind === 'region') galFilters.region = val;
+    window._lastGal = gal; closePopup(); go({ name: 'gallery', gallery: gal });
+  }));
   $('#shareBtn').addEventListener('click', () => shareFish(f));
   const cb = $('#cardBtn'); if (cb) cb.addEventListener('click', () => f.status === 'missing' ? makeMissingCard(f) : makeCard(f));
   const pb = $('#prioBtn'); if (pb) pb.addEventListener('click', () => togglePriority(f));
@@ -2448,7 +2461,7 @@ function adminHTML() {
     '<span class="neutral">' + esc(t('adm_backup')) + ' : ' + esc(backupShort) + (backupDue() ? ' ●' : '') + '</span>' +
     '<span class="neutral">' + esc(t('adm_todo_count')) + ' : ' + todoCount + '</span>' +
     '<span class="neutral">' + esc(t('adm_visits')) + ' : ' + (typeof state.visits === 'number' ? state.visits : '—') + '</span>' +
-    '<span class="neutral">' + esc(APP_VERSION) + '</span></div>';
+    '<span class="neutral">' + esc(APP_VERSION) + '</span>' + '<span class="neutral">' + esc(t('adm_data')) + ' : ' + esc(DATA_DATE) + '</span></div>';
   const navBtn = (id, label) => '<button type="button" data-admin-nav="adm-' + id + '">' + esc(label) + '</button>';
   const adminNav = '<div class="admin-nav">' + navBtn('todo', t('adm_todo')) + navBtn('fish', t('adm_fish')) + navBtn('tmp', t('adm_tmp')) +
     navBtn('offline', t('offline_title')) + navBtn('trash', t('adm_trash')) + navBtn('data', t('adm_data')) + navBtn('health', t('adm_health')) + navBtn('settings', t('adm_settings')) + navBtn('security', t('adm_security')) + '</div>';
