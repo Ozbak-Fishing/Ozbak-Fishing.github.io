@@ -20,7 +20,7 @@ let state = null;
 let adminUnlocked = false; // true only when signed in AND verified as admin in Supabase (user_roles)
 let formPhoto = null;        // dataURL chosen/cropped in the admin form
 let tmpPhotoDataUrl = null;  // optional photo chosen in the Tmp form
-const APP_VERSION = 'r80'
+const APP_VERSION = 'r81'
 const DATA_DATE = '2026-12-11';   // shown in Admin summary; bump with data.json on each deploy
 let transferFromId = null;   // missing_qc fish id being transferred
 let editId = null;           // fish id being edited
@@ -1930,7 +1930,7 @@ function openPopup(id) {
     '<div><dt>' + esc(t('english')) + ':</dt><dd>' + esc(f.name_en) + '</dd></div>' +
     '<div><dt>' + esc(t('french')) + ':</dt><dd>' + esc(f.name_fr) + '</dd></div>' +
     (f.local ? '<div><dt>' + esc(t('local_name')) + ':</dt><dd>' + esc(f.local) + '</dd></div>' : '') +
-    '<div><dt>' + esc(t('family')) + ':</dt><dd>' + esc(f.family) + '</dd></div></dl>' +
+    '<div><dt>' + esc(t('family')) + ':</dt><dd><button class="linklike" data-link="family" data-val="' + esc(f.family) + '">' + esc(f.family) + '</button></dd></div></dl>' +
     '<h3 style="margin-top:14px">' + esc(t('water_type')) + '</h3><span class="water' + (waterLabel === 'Saltwater' ? ' salt' : '') + '">' + esc(waterLabel) + '</span></div>' +
     '<div><h3>' + esc(t('capture')) + '</h3><dl>' + captureRows + '</dl>' +
     (f.inaturalist ? '<p><a href="' + esc(f.inaturalist) + '" target="_blank" rel="noopener">' + esc(t('inat')) + '</a></p>' : '') +
