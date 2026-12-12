@@ -20,7 +20,7 @@ let state = null;
 let adminUnlocked = false; // true only when signed in AND verified as admin in Supabase (user_roles)
 let formPhoto = null;        // dataURL chosen/cropped in the admin form
 let tmpPhotoDataUrl = null;  // optional photo chosen in the Tmp form
-const APP_VERSION = 'r85'
+const APP_VERSION = 'r86'
 const DATA_DATE = '2026-12-12';   // shown in Admin summary; bump with data.json on each deploy
 let transferFromId = null;   // missing_qc fish id being transferred
 let editId = null;           // fish id being edited
@@ -1852,7 +1852,7 @@ function wireGallery(gallery) {
     if (!placeSel) return; /* pas de filtre lieu sur la page Manquants (régions à la place) */
     const vals = placeOptionsFor(gallery, galFilters.country);
     if (galFilters.place && !vals.includes(galFilters.place)) galFilters.place = '';
-    placeSel.innerHTML = '<option value="">' + esc(t('all_places')) + '</option>' + vals.map((v) => '<option value="' + esc(v) + '">' + esc(v) + '</option>').join('');
+    placeSel.innerHTML = '<option value="">' + esc(t('all_places')) + '</option>' + vals.map((v) => '<option value="' + esc(v) + '">' + esc(v) + ' (' + galleryItems(gallery).filter((f) => f.place === v).length + ')</option>').join('');
     placeSel.value = galFilters.place || '';
   };
   const regionSel = $('#gregion');
@@ -1864,7 +1864,7 @@ function wireGallery(gallery) {
     if (!regionSel) return; /* pas de filtre région hors de la page Manquants */
     const vals = REGIONS.filter((r) => !galFilters.country || REGION_COUNTRY[r] === galFilters.country);
     if (galFilters.region && !vals.includes(galFilters.region)) galFilters.region = '';
-    regionSel.innerHTML = '<option value="">' + esc(t('all_regions')) + '</option>' + vals.map((v) => '<option value="' + esc(v) + '">' + esc(v) + '</option>').join('');
+    regionSel.innerHTML = '<option value="">' + esc(t('all_regions')) + '</option>' + vals.map((v) => '<option value="' + esc(v) + '">' + esc(v) + ' (' + galleryItems(gallery).filter((f) => (f.regions || []).includes(v)).length + ')</option>').join('');
     regionSel.value = galFilters.region || '';
   };
   const countrySel = $('#gcountry');
