@@ -20,7 +20,7 @@ let state = null;
 let adminUnlocked = false; // true only when signed in AND verified as admin in Supabase (user_roles)
 let formPhoto = null;        // dataURL chosen/cropped in the admin form
 let tmpPhotoDataUrl = null;  // optional photo chosen in the Tmp form
-const APP_VERSION = 'r84'
+const APP_VERSION = 'r85'
 const DATA_DATE = '2026-12-12';   // shown in Admin summary; bump with data.json on each deploy
 let transferFromId = null;   // missing_qc fish id being transferred
 let editId = null;           // fish id being edited
@@ -1670,18 +1670,19 @@ function galleryHTML(gallery) {
   const regions = REGIONS.filter((r) => !galFilters.country || REGION_COUNTRY[r] === galFilters.country);
   const years = [...new Set(items.map((f) => (f.date || '').slice(0, 4)).filter(Boolean))].sort().reverse();
   const opt = (vals, allLabel) => '<option value="">' + esc(allLabel) + '</option>' + vals.map((v) => '<option value="' + esc(v) + '">' + esc(v) + '</option>').join('');
+  const optC = (vals, allLabel, countFn) => '<option value="">' + esc(allLabel) + '</option>' + vals.map((v) => '<option value="' + esc(v) + '">' + esc(v) + ' (' + countFn(v) + ')</option>').join('');
   return '<div class="gal-head"><h1>' + esc(t(GAL_TITLE[gallery])) + '</h1><p>' + esc(t(GAL_DESC[gallery])) + '</p>' +
     (gallery === 'missing' ? '<p><span class="count">' + missingAll().length + ' ' + esc(t('miss_qc')) + '</span> <span class="count rt">' + missingRtAll().length + ' ' + esc(t('miss_rt')) + '</span>' + (missingVAll().length ? ' <span class="count v">' + missingVAll().length + ' ' + esc(t('miss_v')) + '</span>' : '') + (missingTmpAll().length ? ' <span class="count tmp">' + missingTmpAll().length + ' ' + esc(t('miss_tmp')) + '</span>' : '') + '</p><p class="small">' + esc(t('code_legend')) + '</p>' : '') + '</div>' +
     (gallery === 'missing' && adminUnlocked ? '<div class="ok">' + esc(t('missing_admin_note')) + '</div>' : '') +
     '<div class="toolbar"><input type="search" id="gq" placeholder="' + esc(t('search_ph')) + '" value="' + esc(galFilters.q) + '">' +
     "<div class=\"row\"><select id=\"gfam\">" + '<option value="">' + esc(t('all_families')) + '</option>' + fams.map((v) => '<option value="' + esc(v) + '">' + esc(v) + ' (' + items.filter((f) => f.family === v).length + ')</option>').join('') + '</select>' +
     (gallery === 'missing' ? '<select id="gcode">' + '<option value="">' + esc(t('all_codes')) + '</option>' + [['Qc', missingAll().length], ['Rt', missingRtAll().length], ['V', missingVAll().length], ['Tmp', missingTmpAll().length]].map(([c, n]) => '<option value="' + c + '">' + c + ' (' + n + ')</option>').join('') + '</select>' : "<select id=\"gtype\">" + '<option value="">' + esc(t('all_types')) + '</option>' + types.map((v) => '<option value="' + esc(v) + '">' + esc(v) + ' (' + items.filter((f) => f.category === v).length + ')</option>').join('') + '</select>') +
-    '<select id="gcountry">' + opt(countries, t('all_countries')) + '</select>' +
-    (gallery === 'missing' ? '' : '<select id="gplace">' + opt(places, t('all_places')) + '</select>') +
-    (gallery === 'missing' ? '<select id="gregion">' + opt(regions, t('all_regions')) + '</select>' : '') +
+    '<select id="gcountry">' + optC(countries, t('all_countries'), (v) => items.filter((f) => (f.countries || [f.country]).includes(v)).length) + '</select>' +
+    (gallery === 'missing' ? '' : '<select id="gplace">' + optC(places, t('all_places'), (v) => items.filter((f) => f.place === v).length) + '</select>') +
+    (gallery === 'missing' ? '<select id="gregion">' + optC(regions, t('all_regions'), (v) => items.filter((f) => (f.regions || []).includes(v)).length) + '</select>' : '') +
     (gallery === 'missing' ? '<label class="chk"><input type="checkbox" id="gendemic"' + (galFilters.endemic ? ' checked' : '') + '> ' + esc(t('endemic_only')) + '</label>' : '') +
     (gallery === 'missing' && adminUnlocked ? '<label class="chk"><input type="checkbox" id="gunique"' + (galFilters.unique ? ' checked' : '') + '> ' + esc(t('unique_only')) + '</label>' : '') +
-    (gallery === 'missing' ? '' : '<select id="gyear">' + opt(years, t('all_years')) + '</select>') +
+    (gallery === 'missing' ? '' : '<select id="gyear">' + optC(years, t('all_years'), (v) => items.filter((f) => (f.date || '').slice(0, 4) === v).length) + '</select>') +
     '<select id="gsort"><option value="number">' + esc(t('sort_number')) + '</option><option value="name">' + esc(t('sort_name')) + '</option><option value="family">' + esc(t('sort_family')) + '</option></select>' +
     '<button id="gdir" type="button"></button></div>' +
     '<div class="meta"><span class="count" id="gcount"></span><button id="greset" type="button" class="reset-btn">' + esc(t('reset_filters')) + '</button>' +
