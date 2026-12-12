@@ -20,8 +20,8 @@ let state = null;
 let adminUnlocked = false; // true only when signed in AND verified as admin in Supabase (user_roles)
 let formPhoto = null;        // dataURL chosen/cropped in the admin form
 let tmpPhotoDataUrl = null;  // optional photo chosen in the Tmp form
-const APP_VERSION = 'r81'
-const DATA_DATE = '2026-12-11';   // shown in Admin summary; bump with data.json on each deploy
+const APP_VERSION = 'r82'
+const DATA_DATE = '2026-12-12';   // shown in Admin summary; bump with data.json on each deploy
 let transferFromId = null;   // missing_qc fish id being transferred
 let editId = null;           // fish id being edited
 let pendingEditId = null;    // fish to load when Admin opens (popup Edit button)
@@ -1670,7 +1670,7 @@ function galleryHTML(gallery) {
     (gallery === 'missing' ? '<p><span class="count">' + missingAll().length + ' ' + esc(t('miss_qc')) + '</span> <span class="count rt">' + missingRtAll().length + ' ' + esc(t('miss_rt')) + '</span>' + (missingVAll().length ? ' <span class="count v">' + missingVAll().length + ' ' + esc(t('miss_v')) + '</span>' : '') + (missingTmpAll().length ? ' <span class="count tmp">' + missingTmpAll().length + ' ' + esc(t('miss_tmp')) + '</span>' : '') + '</p><p class="small">' + esc(t('code_legend')) + '</p>' : '') + '</div>' +
     (gallery === 'missing' && adminUnlocked ? '<div class="ok">' + esc(t('missing_admin_note')) + '</div>' : '') +
     '<div class="toolbar"><input type="search" id="gq" placeholder="' + esc(t('search_ph')) + '" value="' + esc(galFilters.q) + '">' +
-    '<div class="row"><select id="gfam">' + opt(fams, t('all_families')) + '</select>' +
+    "<div class=\"row\"><select id=\"gfam\">" + '<option value="">' + esc(t('all_families')) + '</option>' + fams.map((v) => '<option value="' + esc(v) + '">' + esc(v) + ' (' + items.filter((f) => f.family === v).length + ')</option>').join('') + '</select>' +
     (gallery === 'missing' ? '<select id="gcode">' + '<option value="">' + esc(t('all_codes')) + '</option>' + [['Qc', missingAll().length], ['Rt', missingRtAll().length], ['V', missingVAll().length], ['Tmp', missingTmpAll().length]].map(([c, n]) => '<option value="' + c + '">' + c + ' (' + n + ')</option>').join('') + '</select>' : '<select id="gtype">' + opt(types, t('all_types')) + '</select>') +
     '<select id="gcountry">' + opt(countries, t('all_countries')) + '</select>' +
     (gallery === 'missing' ? '' : '<select id="gplace">' + opt(places, t('all_places')) + '</select>') +
