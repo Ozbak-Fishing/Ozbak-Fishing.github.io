@@ -2440,7 +2440,7 @@
    "notes": "Espèce MENACÉE au Connecticut (State Threatened) : ne pas cibler ; remise à l'eau immédiate si prise accidentelle.; PROTÉGÉ au NJ — prise et possession interdites en tout temps (N.J.A.C. 7:25-6.13). Ne pas cibler ; prise accidentelle = remise à l'eau immédiate.",
    "status": "missing",
    "endemic": false,
-   "photo": null,
+   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/Rt36_Enneacanthus-obesus-v1.jpg",
    "is_priority": false
   },
   {
@@ -3634,5 +3634,5 @@
   "missing_qc": 78,
   "missing_rt": 125
  },
- "version": "2026-12-12-r86"
+ "version": "2026-12-12-r87"
 }
