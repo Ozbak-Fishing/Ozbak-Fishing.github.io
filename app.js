@@ -20,7 +20,7 @@ let state = null;
 let adminUnlocked = false; // true only when signed in AND verified as admin in Supabase (user_roles)
 let formPhoto = null;        // dataURL chosen/cropped in the admin form
 let tmpPhotoDataUrl = null;  // optional photo chosen in the Tmp form
-const APP_VERSION = 'r83'
+const APP_VERSION = 'r84'
 const DATA_DATE = '2026-12-12';   // shown in Admin summary; bump with data.json on each deploy
 let transferFromId = null;   // missing_qc fish id being transferred
 let editId = null;           // fish id being edited
@@ -3040,6 +3040,8 @@ function wireAdmin() {
        (NOT NULL), and a missing family used to fail only later, as a
        cryptic sync 400 on confirm. Fail here, in the form, instead. */
     if (!base.family) { adminMsg(esc(t('family_required')), false); return; }
+    const editTarget = editId ? state.fish.find((x) => x.id === editId) : null;
+    const targetGallery = editTarget ? editTarget.gallery : $('#af_gallery').value;
     if (targetGallery === 'subspecies') {
       // A subspecies keeps the 'Variant' display label; the chosen value is its REAL water type.
       base.category = base.designation === 'subspecies' ? 'Subspecies' : 'Variant';
