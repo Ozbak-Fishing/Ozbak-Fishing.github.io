@@ -333,3 +333,6 @@ html[data-theme="dark"] .car-card,html[data-theme="dark"] .car-body .primary{col
 .linklike{background:none;border:0;padding:0;font:inherit;color:var(--blue);text-decoration:underline;cursor:pointer;text-align:left}
 .bigphoto{cursor:zoom-in}
 .bigphoto.fullscreen{position:fixed;inset:0;width:100vw;height:100vh;max-height:none;object-fit:contain;background:rgba(0,0,0,.92);z-index:200;cursor:zoom-out;padding:16px}
+
+.pill-desig{background:#096E80;color:#fff;border-radius:999px;padding:2px 10px;font-size:.55em;vertical-align:middle}
+.water.desig{background:#096E80;color:#fff}

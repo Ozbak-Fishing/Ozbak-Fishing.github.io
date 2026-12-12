@@ -20,7 +20,7 @@ let state = null;
 let adminUnlocked = false; // true only when signed in AND verified as admin in Supabase (user_roles)
 let formPhoto = null;        // dataURL chosen/cropped in the admin form
 let tmpPhotoDataUrl = null;  // optional photo chosen in the Tmp form
-const APP_VERSION = 'r82'
+const APP_VERSION = 'r83'
 const DATA_DATE = '2026-12-12';   // shown in Admin summary; bump with data.json on each deploy
 let transferFromId = null;   // missing_qc fish id being transferred
 let editId = null;           // fish id being edited
@@ -332,14 +332,17 @@ async function sbGet(path, token) {
    listed. */
 const ENDEMIC_SCI = new Set(['moxostoma hubbsi', 'percina bimaculata', 'catostomus utawana', 'coregonus nipigon']);
 function isKnownEndemic(sci) { return ENDEMIC_SCI.has(norm(String(sci || ''))); }
+function designationOf(f) { if (!f || f.gallery !== 'subspecies') return ''; if (f.designation) return f.designation; if (f.category === 'Variant' || f.category === 'Subspecies') return f.category.toLowerCase(); return 'variant'; }
+function designationLabel(f) { const d = designationOf(f); return d === 'subspecies' ? 'Subspecies' : (d === 'variant' ? 'Variant' : ''); }
 function mapSpeciesRow(r) {
-  const gallery = (r.category === 'hybrid' || r.category === 'hybrids') ? 'hybrids' : (r.category || 'main');
+  const gallery = (r.category === 'hybrid' || r.category === 'hybrids') ? 'hybrids' : ((r.category === 'variant' || r.category === 'subspecies') ? 'subspecies' : (r.category || 'main'));
+  const designation = gallery === 'subspecies' ? (r.category === 'variant' || ['carassius auratus', 'cyprinus carpio ssp. carpio'].includes(norm(r.scientific_name || '')) ? 'variant' : 'subspecies') : '';
   const water = r.water_type ? (r.water_type.charAt(0).toUpperCase() + r.water_type.slice(1)) : '';
   let country = r.country || '', place = r.place || '';
   if (!country && !place && r.location) { const p = parseLocation(r.location); country = p.country; place = p.place; }
   return {
     id: 'db-' + r.id, dbId: r.id, num: r.capture_number != null ? r.capture_number : null, quest: null,
-    gallery, category: gallery === 'subspecies' ? 'Variant' : water, water: water || 'Freshwater',
+    gallery, designation, category: gallery === 'subspecies' ? (designation === 'subspecies' ? 'Subspecies' : 'Variant') : water, water: water || 'Freshwater',
     name_en: r.english_name || '', name_fr: r.french_name || '', local: r.local_name || '', scientific: r.scientific_name || '',
     family: r.family || '', date: r.capture_date || '', country, place,
     notes: r.notes || '', photo: r.image_url || null, inaturalist: r.inaturalist_url || '',
@@ -404,13 +407,14 @@ function mapMissingTmpRow(r) {
 /* Pending catches published on the site as "Unconfirmed": same columns as
    species, minus the capture number (assigned only on confirmation). */
 function mapPendingRow(r) {
-  const gallery = (r.category === 'hybrid' || r.category === 'hybrids') ? 'hybrids' : (r.category || 'main');
+  const gallery = (r.category === 'hybrid' || r.category === 'hybrids') ? 'hybrids' : ((r.category === 'variant' || r.category === 'subspecies') ? 'subspecies' : (r.category || 'main'));
+  const designation = gallery === 'subspecies' ? (r.category === 'variant' || ['carassius auratus', 'cyprinus carpio ssp. carpio'].includes(norm(r.scientific_name || '')) ? 'variant' : 'subspecies') : '';
   const water = r.water_type ? (r.water_type.charAt(0).toUpperCase() + r.water_type.slice(1)) : '';
   let country = r.country || '', place = r.place || '';
   if (!country && !place && r.location) { const p = parseLocation(r.location); country = p.country; place = p.place; }
   return {
     id: 'dbp-' + r.id, dbId: r.id, num: null, quest: null,
-    gallery, category: gallery === 'subspecies' ? 'Variant' : water, water: water || 'Freshwater',
+    gallery, designation, category: gallery === 'subspecies' ? (designation === 'subspecies' ? 'Subspecies' : 'Variant') : water, water: water || 'Freshwater',
     name_en: r.english_name || '', name_fr: r.french_name || '', local: r.local_name || '', scientific: r.scientific_name || '',
     family: r.family || '', date: r.capture_date || '', country, place,
     notes: r.notes || '', photo: r.image_url || null, inaturalist: r.inaturalist_url || '',
@@ -568,12 +572,12 @@ function todayLocalISO() {
   return d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate());
 }
 function speciesPayload(f) {
-  const water = String(f.water || (f.category === 'Variant' ? 'Freshwater' : f.category) || 'Freshwater').toLowerCase();
+  const water = String(f.water || ((f.category === 'Variant' || f.category === 'Subspecies') ? 'Freshwater' : f.category) || 'Freshwater').toLowerCase();
   return {
     scientific_name: f.scientific, english_name: f.name_en, french_name: f.name_fr,
     local_name: f.local || null,
     family: f.family || null, water_type: water,
-    category: f.gallery === 'hybrids' ? 'hybrid' : (f.gallery || 'main'),
+    category: f.gallery === 'hybrids' ? 'hybrid' : (f.gallery === 'subspecies' ? (designationOf(f) || 'variant') : (f.gallery || 'main')),
     capture_number: f.num != null ? f.num : null,
     /* capture_date is NOT NULL in Supabase (Lovable schema): sending null
        is rejected (400 / SQLSTATE 23502) and the outbox op would retry
@@ -889,7 +893,7 @@ function seedFromData(data) {
   const fish = [];
   const push = (arr, gallery) => (arr || []).forEach((x, i) => fish.push({
     id: gallery + '-' + i + '-' + slug(x.scientific), dbId: null, num: x.num ? parseInt(x.num, 10) : null,
-    quest: null, gallery, category: x.category || '', water: x.category && x.category !== 'Variant' ? x.category : 'Freshwater',
+    quest: null, gallery, designation: gallery === 'subspecies' ? String(x.category || 'Variant').toLowerCase() : '', category: x.category || '', water: x.category && x.category !== 'Variant' && x.category !== 'Subspecies' ? x.category : 'Freshwater',
     name_en: x.name_en || '', name_fr: x.name_fr || '', local: x.local || '',
     scientific: x.scientific || '', family: x.family || '', date: x.date || '', country: x.country || '',
     place: x.place || '', notes: x.notes || '', photo: x.photo || null, inaturalist: x.inaturalist || '',
@@ -1290,7 +1294,7 @@ const QC_FAM_ICON = { Anguillidae: 'eel-gold.png', Clupeidae: 'herring-gold.png'
 const FAM_ICON = { Cyprinidae: 'carp-gold.png', Centrarchidae: 'sunfish-gold.png' };
 const CONTOUR_BY_PLACE = { 'Québec': 'contour-quebec.png', 'Vermont': 'contour-vermont.png', 'Maine': 'contour-maine.png' };
 const trL = (en, fr) => lang === 'fr' ? fr : en;
-const isTrueSubspecies = (f) => f.gallery === 'subspecies' && !KNOWN_VARIANTS.has(norm(f.scientific)) && String(f.scientific || '').trim().split(/\s+/).length >= 3;
+const isTrueSubspecies = (f) => designationOf(f) === 'subspecies';
 /* Le test par nom découpe en mots : « Bar rayé » n'est pas une raie
    (le mot « rayé » n'est pas « raie »), et « stingray » compte. */
 const nameTokens = (f) => ((f.name_en || '') + ' ' + (f.name_fr || '')).toLowerCase().split(/[^a-zà-ÿ]+/);
@@ -1657,7 +1661,7 @@ function galleryItems(gallery) {
 function galleryHTML(gallery) {
   const items = galleryItems(gallery);
   const fams = [...new Set(items.map((f) => f.family).filter(Boolean))].sort();
-  const types = [...new Set(items.map((f) => f.category).filter(Boolean))].sort();
+  const types = gallery === 'subspecies' ? ['Variant', 'Subspecies'] : [...new Set(items.map((f) => f.category).filter(Boolean))].sort();
   const countries = [...new Set(items.flatMap((f) => f.countries || [f.country]).filter(Boolean))].sort();
   const places = [...new Set(items.filter((f) => !galFilters.country || f.country === galFilters.country).map((f) => f.place).filter(Boolean))].sort();
   /* Regions follow the selected Country on the Missing page, like Places
@@ -1671,7 +1675,7 @@ function galleryHTML(gallery) {
     (gallery === 'missing' && adminUnlocked ? '<div class="ok">' + esc(t('missing_admin_note')) + '</div>' : '') +
     '<div class="toolbar"><input type="search" id="gq" placeholder="' + esc(t('search_ph')) + '" value="' + esc(galFilters.q) + '">' +
     "<div class=\"row\"><select id=\"gfam\">" + '<option value="">' + esc(t('all_families')) + '</option>' + fams.map((v) => '<option value="' + esc(v) + '">' + esc(v) + ' (' + items.filter((f) => f.family === v).length + ')</option>').join('') + '</select>' +
-    (gallery === 'missing' ? '<select id="gcode">' + '<option value="">' + esc(t('all_codes')) + '</option>' + [['Qc', missingAll().length], ['Rt', missingRtAll().length], ['V', missingVAll().length], ['Tmp', missingTmpAll().length]].map(([c, n]) => '<option value="' + c + '">' + c + ' (' + n + ')</option>').join('') + '</select>' : '<select id="gtype">' + opt(types, t('all_types')) + '</select>') +
+    (gallery === 'missing' ? '<select id="gcode">' + '<option value="">' + esc(t('all_codes')) + '</option>' + [['Qc', missingAll().length], ['Rt', missingRtAll().length], ['V', missingVAll().length], ['Tmp', missingTmpAll().length]].map(([c, n]) => '<option value="' + c + '">' + c + ' (' + n + ')</option>').join('') + '</select>' : "<select id=\"gtype\">" + '<option value="">' + esc(t('all_types')) + '</option>' + types.map((v) => '<option value="' + esc(v) + '">' + esc(v) + ' (' + items.filter((f) => f.category === v).length + ')</option>').join('') + '</select>') +
     '<select id="gcountry">' + opt(countries, t('all_countries')) + '</select>' +
     (gallery === 'missing' ? '' : '<select id="gplace">' + opt(places, t('all_places')) + '</select>') +
     (gallery === 'missing' ? '<select id="gregion">' + opt(regions, t('all_regions')) + '</select>' : '') +
@@ -1804,7 +1808,7 @@ function cardHTML(f, gallery) {
     (gallery === 'missing' && f.priority ? '<span class="prio">' + esc(t('priority')) + '</span>' : '') + '</span>' +
     '<span class="body" style="display:flex;flex-direction:column;flex:1"><span class="primary" style="display:block">' + esc(primaryName(f)) + '</span>' +
     '<span class="secondary" style="display:block">' + esc(secondaryName(f)) + '</span>' +
-    '<span class="foot"><span class="water' + (wlab === 'Saltwater' ? ' salt' : '') + '">' + esc(wlab) + '</span>' +
+    "<span class=\"foot\"><span class=\"water" + (wlab === 'Saltwater' ? ' salt' : '') + '\">' + esc(wlab) + '</span>' + (designationLabel(f) ? '<span class="water desig">' + esc(designationLabel(f)) + '</span>' : '') +
     '<span class="place">' + esc(placeLabel(f)) + '</span></span></span></button>';
   if (gallery === 'missing' && adminUnlocked) h += '<button class="transfer-btn" data-transfer="' + f.id + '">' + esc(t('transfer')) + '</button>';
   return h + '</div>';
@@ -1924,7 +1928,7 @@ function openPopup(id) {
   }
   const _ni = popupNavIds.indexOf(f.id);
   const _nav = _ni >= 0 ? '<div class="popup-nav"><button id="popPrev" type="button"' + (_ni === 0 ? ' disabled' : '') + '>‹</button><span>' + (_ni + 1) + ' / ' + popupNavIds.length + '</span><button id="popNext" type="button"' + (_ni === popupNavIds.length - 1 ? ' disabled' : '') + '>›</button></div>' : '';
-  $('#popupContent').innerHTML = _nav + '<h2>' + title + (isPending ? ' <span class="pill-unc">' + esc(t('unconfirmed')) + '</span>' : '') + (f.gallery === 'missing_tmp' ? ' <span class="pill-tmp">' + esc(t('tmp_to_validate')) + '</span>' : '') + (isEndemicFish(f) ? ' <span class="pill-end">★ ' + esc(t('endemic')) + '</span>' : '') + (adminUnlocked && isUniqueRegion(f) ? ' <span class="pill-uniq">◆ ' + esc(t('unique_region')) + '</span>' : '') + '</h2>' + big +
+  $('#popupContent').innerHTML = _nav + '<h2>' + title + (isPending ? ' <span class="pill-unc">' + esc(t('unconfirmed')) + '</span>' : '') + (f.gallery === 'missing_tmp' ? ' <span class="pill-tmp">' + esc(t('tmp_to_validate')) + '</span>' : '') + (designationLabel(f) ? ' <span class="pill-desig">' + esc(designationLabel(f)) + '</span>' : '') + (isEndemicFish(f) ? ' <span class="pill-end">★ ' + esc(t('endemic')) + '</span>' : '') + (adminUnlocked && isUniqueRegion(f) ? ' <span class="pill-uniq">◆ ' + esc(t('unique_region')) + '</span>' : '') + '</h2>' + big +
     '<div class="cols"><div><h3>' + esc(t('identification')) + '</h3><dl>' +
     '<div><dt>' + esc(t('scientific')) + ':</dt><dd><i>' + esc(f.scientific) + '</i></dd></div>' +
     '<div><dt>' + esc(t('english')) + ':</dt><dd>' + esc(f.name_en) + '</dd></div>' +
@@ -2486,7 +2490,7 @@ function adminHTML() {
     '<div><label><input type="checkbox" id="af_endemic" style="width:auto;vertical-align:middle"> ' + esc(t('f_endemic')) + '</label><div class="small">' + esc(t('endemic_hint')) + '</div></div>' +
     '</div><h3 class="form-subhead">' + esc(t('capture')) + '</h3><div class="form-grid">' +
     '<div><label>' + esc(t('f_gallery')) + '</label><select id="af_gallery"><option value="main">Main species</option><option value="subspecies">Subspecies and variants</option><option value="hybrids">Hybrids</option></select></div>' +
-    '<div><label>' + esc(t('f_water')) + '</label><select id="af_water"><option>Freshwater</option><option>Saltwater</option><option>Variant</option></select></div>' +
+    "<div><label>" + esc(lang === 'fr' ? 'Désignation (sous-espèces/variants)' : 'Designation (subspecies/variants)') + '</label><select id="af_designation"><option value="variant">Variant</option><option value="subspecies">Subspecies</option></select></div>' + '<div><label>' + esc(t('f_water')) + '</label><select id="af_water"><option>Freshwater</option><option>Saltwater</option><option>Variant</option></select></div>' +
     '<div><label>' + esc(t('f_date')) + '</label><input type="date" id="af_date" value="' + todayLocalISO() + '"></div>' +
     '<div><label>' + esc(t('f_status')) + '</label><select id="af_status"><option value="pending">' + esc(t('st_pending')) + '</option><option value="caught">' + esc(t('st_caught')) + '</option></select></div>' +
     '<div><label>' + esc(t('f_country')) + '</label><input id="af_country" list="countryList" placeholder="Canada"></div>' +
@@ -2680,6 +2684,7 @@ function fillForm(f) {
   $('#af_date').value = f.date || ''; $('#af_country').value = f.country || '';
   $('#af_place').value = f.place || ''; $('#af_inat').value = f.inaturalist || ''; $('#af_notes').value = f.notes || '';
   const g = $('#af_gallery'); if (g && ['main', 'subspecies', 'hybrids'].includes(f.gallery)) g.value = f.gallery;
+  const ad = $('#af_designation'); if (ad) ad.value = designationOf(f) || 'variant';
   const w = $('#af_water'); const wv = f.gallery === 'subspecies' ? (f.water || 'Freshwater') : f.category;
   if (w && wv) [...w.options].forEach((o) => { if (o.value === wv) w.value = wv; });
   formPhoto = f.photo || null; showPhotoPreview();
@@ -3029,7 +3034,7 @@ function wireAdmin() {
       date: $('#af_date').value,
       country: $('#af_country').value.trim(), place: $('#af_place').value.trim(),
       inaturalist: $('#af_inat').value.trim(), notes: $('#af_notes').value.trim(), photo: formPhoto,
-      endemic: !!($('#af_endemic') && $('#af_endemic').checked)
+      endemic: !!($('#af_endemic') && $('#af_endemic').checked), designation: $('#af_designation') ? $('#af_designation').value : 'variant'
     };
     /* Family is mandatory: the species table refuses a fish without one
        (NOT NULL), and a missing family used to fail only later, as a
@@ -3037,8 +3042,8 @@ function wireAdmin() {
     if (!base.family) { adminMsg(esc(t('family_required')), false); return; }
     if (targetGallery === 'subspecies') {
       // A subspecies keeps the 'Variant' display label; the chosen value is its REAL water type.
-      base.category = 'Variant';
-      base.water = waterVal === 'Variant' ? ((editTarget && editTarget.water) || 'Freshwater') : waterVal;
+      base.category = base.designation === 'subspecies' ? 'Subspecies' : 'Variant';
+      base.water = (waterVal === 'Variant' || waterVal === 'Subspecies') ? ((editTarget && editTarget.water) || 'Freshwater') : waterVal;
     }
     if (editId) {
       const f = state.fish.find((x) => x.id === editId); if (!f) return;
