@@ -20,7 +20,7 @@ let state = null;
 let adminUnlocked = false; // true only when signed in AND verified as admin in Supabase (user_roles)
 let formPhoto = null;        // dataURL chosen/cropped in the admin form
 let tmpPhotoDataUrl = null;  // optional photo chosen in the Tmp form
-const APP_VERSION = 'r100'
+const APP_VERSION = 'r101'
 const DATA_DATE = '2026-12-13';   // shown in Admin summary; bump with data.json on each deploy
 let transferFromId = null;   // missing_qc fish id being transferred
 let editId = null;           // fish id being edited
@@ -1486,7 +1486,7 @@ function trCardHTML(c) {
   const tag = c.unlocked
     ? '<span class="tr-tag ok">' + esc(t('tr_unlocked')) + '</span>'
     : '<span class="tr-tag no">' + esc(t('tr_locked')) + '</span>';
-  const vis = '<div class="tr-sil"><img src="trophies/' + c.img + '" alt=""></div>';
+  const vis = '<div class="tr-sil"><img src="trophies/' + c.img + '?v=' + APP_VERSION + '" alt=""></div>';
   const star = '<div class="tr-star">' + (c.unlocked ? '★' : '☆') + '</div>';
   return '<div class="tr-card' + (c.unlocked ? '' : ' locked') + '">' + star +
     '<div class="tr-txt"><h3>' + esc(c.title) + '</h3><p>' + c.desc + '</p>' + tag + (c.extra ? ' <span class="tr-extra">' + esc(c.extra) + '</span>' : '') + '</div>' + vis + '</div>';
