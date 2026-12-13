@@ -125,7 +125,7 @@
    "gallery": "main",
    "category": "Freshwater",
    "name_fr": "Esturgeon jaune",
-   "scientific": "Huso fulvescens",
+   "scientific": "Acipenser fulvescens",
    "name_en": "Lake Sturgeon",
    "family": "Acipenseridae",
    "date": "2022-08-09",
@@ -3634,5 +3634,5 @@
   "missing_qc": 78,
   "missing_rt": 125
  },
- "version": "2026-12-13-r89"
+ "version": "2026-12-13-r90"
 }
