@@ -336,3 +336,5 @@ html[data-theme="dark"] .car-card,html[data-theme="dark"] .car-body .primary{col
 
 .pill-desig{background:#096E80;color:#fff;border-radius:999px;padding:2px 10px;font-size:.55em;vertical-align:middle}
 .water.desig{background:#096E80;color:#fff}
+
+.global-search{max-width:520px;margin:14px auto}.global-search input{width:100%;padding:10px 14px;border-radius:999px;border:1px solid var(--border,#ccc);font-size:1rem}.gs-hit{display:block;width:100%;text-align:left;padding:8px 14px;background:var(--card,#fff);color:inherit;border:1px solid var(--border,#ddd);cursor:pointer}.gs-none{padding:8px;color:var(--muted,#666)}
