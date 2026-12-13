@@ -20,7 +20,7 @@ let state = null;
 let adminUnlocked = false; // true only when signed in AND verified as admin in Supabase (user_roles)
 let formPhoto = null;        // dataURL chosen/cropped in the admin form
 let tmpPhotoDataUrl = null;  // optional photo chosen in the Tmp form
-const APP_VERSION = 'r90'
+const APP_VERSION = 'r91'
 const DATA_DATE = '2026-12-13';   // shown in Admin summary; bump with data.json on each deploy
 let transferFromId = null;   // missing_qc fish id being transferred
 let editId = null;           // fish id being edited
@@ -1579,7 +1579,8 @@ function wireGlobalSearch(root){
   const q=norm(inp.value.trim()); if(q.length<2){box.innerHTML='';return;}
   const qc=q.replace(/[\s#]/g,'');
   const hits=state.fish.filter(f=> norm(f.name_en).includes(q)||norm(f.name_fr).includes(q)||norm(f.scientific).includes(q)||norm(f.local||'').includes(q)||qc===norm(codeOf(f)).replace(/[\s#]/g,'')||(f.num!=null&&qc===String(f.num))).slice(0,12);
-  box.innerHTML=hits.length?hits.map(f=>'<button type="button" class="gs-hit" data-gs="'+esc(f.id)+'"><b>'+esc(f.status==='missing'?codeOf(f):'#'+f.num)+'</b> '+esc(primaryName(f))+' <i>'+esc(f.scientific)+'</i></button>').join(''):'<div class="gs-none">'+esc(t('no_results'))+'</div>';
+  const galBadge=(f)=>{const m={main:['Main','#004393'],subspecies:['Subspecies','#096E80'],hybrids:['Hybrids','#5E35B1']};const b=f.status==='missing'?['Missing','#666']:(m[f.gallery]||m.main);return '<span class="gs-badge" style="background:'+b[1]+'">'+b[0]+'</span>';};
+  box.innerHTML=hits.length?hits.map(f=>'<button type="button" class="gs-hit" data-gs="'+esc(f.id)+'">'+galBadge(f)+' <b>'+esc(f.status==='missing'?codeOf(f):'#'+f.num)+'</b> '+esc(primaryName(f))+' <i>'+esc(f.scientific)+'</i></button>').join(''):'<div class="gs-none">'+esc(t('no_results'))+'</div>';
   box.querySelectorAll('[data-gs]').forEach(el=>el.addEventListener('click',()=>{popupNavIds=[el.getAttribute('data-gs')];openPopup(el.getAttribute('data-gs'));}));
  });
 }
