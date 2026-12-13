@@ -2323,7 +2323,7 @@
    "notes": null,
    "status": "missing",
    "endemic": false,
-   "photo": null,
+   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/Rt27_Cottus-caeruleomentum.jpg",
    "is_priority": false
   },
   {
@@ -2336,7 +2336,7 @@
    "notes": null,
    "status": "missing",
    "endemic": false,
-   "photo": null,
+   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/Rt28_Cottus-girardi.jpg",
    "is_priority": false
   },
   {
@@ -2362,7 +2362,7 @@
    "notes": "Espèce non encore décrite officiellement (Cottus sp.).",
    "status": "missing",
    "endemic": true,
-   "photo": null,
+   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/Rt30_Cottus-sp.jpg",
    "is_priority": false
   },
   {
@@ -2947,7 +2947,7 @@
    "notes": "Micro fishing au petit ver, fosses rocheuses près des radiers (Thames, Stoney Creek, London). Nom français officiel non trouvé (absent de la liste QC, du registre COSEPAC et de NatureServe FR).",
    "status": "missing",
    "endemic": false,
-   "photo": null,
+   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/Rt75_Luxilus-chrysocephalus.jpg",
    "is_priority": false
   },
   {
@@ -3350,7 +3350,7 @@
    "notes": "PROTÉGÉ — menacé en Pennsylvanie (58 Pa. Code ch. 75). Ne pas cibler. Espèce distincte (séparée en 2008) : ce n'est PAS ta quête #114 (P. caprodes).",
    "status": "missing",
    "endemic": true,
-   "photo": null,
+   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/Rt108_Percina-bimaculata.jpg",
    "is_priority": false
   },
   {
@@ -3634,5 +3634,5 @@
   "missing_qc": 78,
   "missing_rt": 125
  },
- "version": "2026-12-13-r93"
+ "version": "2026-12-13-r94"
 }
