@@ -343,4 +343,4 @@ html[data-theme="dark"] .car-card,html[data-theme="dark"] .car-body .primary{col
 
 .gs-count{padding:6px 14px;font-size:.85rem;color:var(--muted,#666);text-align:left}
 
-.inat-btn{display:inline-flex;align-items:center;gap:9px;background:#74ac00;color:#fff!important;text-decoration:none;font-weight:700;border-radius:10px;padding:9px 14px;margin-top:10px}.inat-btn:hover{background:#5f8c00}.inat-logo{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;background:#fff;color:#74ac00;font-weight:800;font-size:.8rem}
+.inat-btn{display:inline-flex;align-items:center;gap:9px;background:#74ac00;color:#fff!important;text-decoration:none;font-weight:700;border-radius:10px;padding:9px 14px;margin-top:10px}.inat-btn:hover{background:#5f8c00}.inat-logo{flex:none;display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;background:#fff;color:#74ac00;font-weight:800;font-size:.8rem}
