@@ -20,8 +20,8 @@ let state = null;
 let adminUnlocked = false; // true only when signed in AND verified as admin in Supabase (user_roles)
 let formPhoto = null;        // dataURL chosen/cropped in the admin form
 let tmpPhotoDataUrl = null;  // optional photo chosen in the Tmp form
-const APP_VERSION = 'r87'
-const DATA_DATE = '2026-12-12';   // shown in Admin summary; bump with data.json on each deploy
+const APP_VERSION = 'r88'
+const DATA_DATE = '2026-12-13';   // shown in Admin summary; bump with data.json on each deploy
 let transferFromId = null;   // missing_qc fish id being transferred
 let editId = null;           // fish id being edited
 let pendingEditId = null;    // fish to load when Admin opens (popup Edit button)
@@ -1923,7 +1923,7 @@ function openPopup(id) {
       (f.when ? '<div><dt>' + esc(t('when')) + ':</dt><dd>' + esc(f.when) + '</dd></div>' : '');
   } else {
     captureRows =
-      '<div><dt>' + esc(t('date')) + ':</dt><dd>' + esc(f.date || '—') + '</dd></div>' +
+       '<div><dt>' + esc(t('date')) + ':</dt><dd>' + (f.date ? '<button class="linklike" data-link="year" data-val="' + esc(String(f.date).slice(0,4)) + '">' + esc(f.date) + '</button>' : '—') + '</dd></div>' +
       '<div><dt>' + esc(t('country')) + ':</dt><dd>' + (f.country ? '<button class="linklike" data-link="country" data-val="' + esc(f.country) + '">' + esc(f.country) + '</button>' : '—') + '</dd></div>' +
       '<div><dt>' + esc(t('place')) + ':</dt><dd>' + (f.place ? '<button class="linklike" data-link="place" data-val="' + esc(f.place) + '">' + esc(f.place) + '</button>' : '—') + '</dd></div>';
   }
@@ -1960,6 +1960,7 @@ function openPopup(id) {
     if (kind === 'country') galFilters.country = val;
     if (kind === 'place') galFilters.place = val;
     if (kind === 'region') galFilters.region = val;
+    if (kind === 'year') galFilters.year = val;
     window._lastGal = gal; closePopup(); go({ name: 'gallery', gallery: gal });
   }));
   $('#shareBtn').addEventListener('click', () => shareFish(f));
