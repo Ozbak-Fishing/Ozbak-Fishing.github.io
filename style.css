@@ -340,3 +340,5 @@ html[data-theme="dark"] .car-card,html[data-theme="dark"] .car-body .primary{col
 .global-search{max-width:520px;margin:14px auto}.global-search input{width:100%;padding:10px 14px;border-radius:999px;border:1px solid var(--border,#ccc);font-size:1rem}.gs-hit{display:block;width:100%;text-align:left;padding:8px 14px;background:var(--card,#fff);color:inherit;border:1px solid var(--border,#ddd);cursor:pointer}.gs-none{padding:8px;color:var(--muted,#666)}
 
 .gs-badge{display:inline-block;color:#fff;border-radius:999px;padding:1px 8px;font-size:.72rem;font-weight:700;vertical-align:middle}
+
+.gs-count{padding:6px 14px;font-size:.85rem;color:var(--muted,#666);text-align:left}
