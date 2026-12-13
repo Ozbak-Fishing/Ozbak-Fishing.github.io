@@ -132,7 +132,7 @@
    "country": "Canada",
    "place": "Québec",
    "local_name": null,
-   "notes": "Anciennement: Acipenser fulvescens",
+   "notes": "Anciennement: Huso fulvescens",
    "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/1758154609814-47kz5z76iv9.jpg",
    "inaturalist": "https://www.inaturalist.org/observations/166319132",
    "status": "caught"
@@ -3634,5 +3634,5 @@
   "missing_qc": 78,
   "missing_rt": 125
  },
- "version": "2026-12-13-r92"
+ "version": "2026-12-13-r93"
 }

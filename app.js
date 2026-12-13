@@ -20,7 +20,7 @@ let state = null;
 let adminUnlocked = false; // true only when signed in AND verified as admin in Supabase (user_roles)
 let formPhoto = null;        // dataURL chosen/cropped in the admin form
 let tmpPhotoDataUrl = null;  // optional photo chosen in the Tmp form
-const APP_VERSION = 'r92'
+const APP_VERSION = 'r93'
 const DATA_DATE = '2026-12-13';   // shown in Admin summary; bump with data.json on each deploy
 let transferFromId = null;   // missing_qc fish id being transferred
 let editId = null;           // fish id being edited
@@ -1166,6 +1166,7 @@ function statsPageHTML() {
    Les noms scientifiques des 117 viennent de la checklist Québec
    (Checklist roadtrip.xlsx, onglet « Checklist Québec »). */
 const QC117 = new Set([
+  'acipenser fulvescens',
   'acipenser oxyrinchus',
   'alosa aestivalis',
   'alosa pseudoharengus',
@@ -1213,7 +1214,6 @@ const QC117 = new Set([
   'hiodon alosoides',
   'hiodon tergisus',
   'hudsonius hudsonius',
-  'huso fulvescens',
   'hybognathus hankinsoni',
   'hybognathus regius',
   'ictalurus punctatus',
