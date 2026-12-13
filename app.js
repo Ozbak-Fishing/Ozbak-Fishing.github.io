@@ -20,7 +20,7 @@ let state = null;
 let adminUnlocked = false; // true only when signed in AND verified as admin in Supabase (user_roles)
 let formPhoto = null;        // dataURL chosen/cropped in the admin form
 let tmpPhotoDataUrl = null;  // optional photo chosen in the Tmp form
-const APP_VERSION = 'r94'
+const APP_VERSION = 'r95'
 const DATA_DATE = '2026-12-13';   // shown in Admin summary; bump with data.json on each deploy
 let transferFromId = null;   // missing_qc fish id being transferred
 let editId = null;           // fish id being edited
@@ -1578,14 +1578,20 @@ function wireGlobalSearch(root){
  inp.addEventListener('input',()=>{
   const q=norm(inp.value.trim()); if(q.length<2){box.innerHTML='';return;}
   const qc=q.replace(/[\s#]/g,'');
-  const all=state.fish.filter(f=> norm(f.name_en).includes(q)||norm(f.name_fr).includes(q)||norm(f.scientific).includes(q)||norm(f.local||'').includes(q)||qc===norm(codeOf(f)).replace(/[\s#]/g,'')||(f.num!=null&&qc===String(f.num)));
+  let approx=false;
+  let all=state.fish.filter(f=> norm(f.name_en).includes(q)||norm(f.name_fr).includes(q)||norm(f.scientific).includes(q)||norm(f.local||'').includes(q)||qc===norm(codeOf(f)).replace(/[\s#]/g,'')||(f.num!=null&&qc===String(f.num)));
+  if(!all.length && q.length>=5){
+   const ed1=(a,b)=>{if(Math.abs(a.length-b.length)>1)return false;let i=0,j=0,d=0;while(i<a.length&&j<b.length){if(a[i]===b[j]){i++;j++;}else{if(++d>1)return false;if(a.length>b.length)i++;else if(b.length>a.length)j++;else{if(a[i+1]===b[j]&&a[i]===b[j+1]){i+=2;j+=2;}else{i++;j++;}}}}return d+(a.length-i)+(b.length-j)<=1;};
+   all=state.fish.filter(f=>[f.name_en,f.name_fr,f.scientific,f.local||''].some(n=>norm(n).split(/[^a-z0-9]+/).some(w=>w.length>=5&&ed1(q,w))));
+   approx=all.length>0;
+  }
   const rank=(f)=>f.status==='missing'?3:({main:0,subspecies:1,hybrids:2}[f.gallery]??0);
   const starts=(f)=>[f.name_en,f.name_fr,f.scientific,f.local||''].some(n=>norm(n).startsWith(q))?0:1;
   all.sort((a,b)=>rank(a)-rank(b)||starts(a)-starts(b));
   const hits=all.slice(0,12);
   const galBadge=(f)=>{const m={main:['Main','#004393'],subspecies:['Subspecies','#096E80'],hybrids:['Hybrids','#5E35B1']};const b=f.status==='missing'?['Missing','#666']:(m[f.gallery]||m.main);return '<span class="gs-badge" style="background:'+b[1]+'">'+b[0]+'</span>';};
-  box.innerHTML=hits.length?('<div class="gs-count">'+(all.length>12?('12 / '+all.length+' — '+(state.lang==='fr'?'précise ta recherche':'refine your search')):(all.length+' '+(state.lang==='fr'?(all.length>1?'résultats':'résultat'):(all.length>1?'results':'result'))))+'</div>')+hits.map(f=>'<button type="button" class="gs-hit" data-gs="'+esc(f.id)+'">'+galBadge(f)+' <b>'+esc(f.status==='missing'?codeOf(f):'#'+f.num)+'</b> '+esc(primaryName(f))+' <i>'+esc(f.scientific)+'</i></button>').join(''):'<div class="gs-none">'+esc(t('no_results'))+'</div>';
-  box.querySelectorAll('[data-gs]').forEach(el=>el.addEventListener('click',()=>{popupNavIds=[el.getAttribute('data-gs')];openPopup(el.getAttribute('data-gs'));}));
+  box.innerHTML=hits.length?('<div class="gs-count">'+(all.length>12?('12 / '+all.length+' — '+(state.lang==='fr'?'précise ta recherche':'refine your search')):((approx?(state.lang==='fr'?'Résultats approximatifs · ':'Approximate results · '):'')+all.length+' '+(state.lang==='fr'?(all.length>1?'résultats':'résultat'):(all.length>1?'results':'result'))))+'</div>')+hits.map(f=>'<button type="button" class="gs-hit" data-gs="'+esc(f.id)+'">'+galBadge(f)+' <b>'+esc(f.status==='missing'?codeOf(f):'#'+f.num)+'</b> '+esc(primaryName(f))+' <i>'+esc(f.scientific)+'</i></button>').join(''):'<div class="gs-none">'+esc(t('no_results'))+'</div>';
+  box.querySelectorAll('[data-gs]').forEach(el=>el.addEventListener('click',()=>{popupNavIds=hits.map(f=>f.id);openPopup(el.getAttribute('data-gs'));}));
  });
 }
 
