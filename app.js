@@ -20,7 +20,7 @@ let state = null;
 let adminUnlocked = false; // true only when signed in AND verified as admin in Supabase (user_roles)
 let formPhoto = null;        // dataURL chosen/cropped in the admin form
 let tmpPhotoDataUrl = null;  // optional photo chosen in the Tmp form
-const APP_VERSION = 'r101'
+const APP_VERSION = 'r102'
 const DATA_DATE = '2026-12-13';   // shown in Admin summary; bump with data.json on each deploy
 let transferFromId = null;   // missing_qc fish id being transferred
 let editId = null;           // fish id being edited
@@ -1962,7 +1962,7 @@ function openPopup(id) {
     '<div><dt>' + esc(t('family')) + ':</dt><dd><button class="linklike" data-link="family" data-val="' + esc(f.family) + '">' + esc(f.family) + '</button></dd></div></dl>' +
     '<h3 style="margin-top:14px">' + esc(t('water_type')) + '</h3><span class="water' + (waterLabel === 'Saltwater' ? ' salt' : '') + '">' + esc(waterLabel) + '</span></div>' +
     '<div><h3>' + esc(t('capture')) + '</h3><dl>' + captureRows + '</dl>' +
-    (f.inaturalist ? '<p><a class="inat-btn" href="' + esc(f.inaturalist) + '" target="_blank" rel="noopener"><img class="inat-logo" src="inat-logo.png" alt="">' + 'iNaturalist</a></p>' : '') +
+    (f.inaturalist ? '<p><a class="inat-btn" href="' + esc(f.inaturalist) + '" target="_blank" rel="noopener"><img class="inat-logo" src="inat-logo.png" alt="">' + 'iNaturalist</a></p>' : (isMissing && f.scientific ? '<p><a class="inat-btn" href="https://www.inaturalist.org/taxa/search?q=' + encodeURIComponent(f.scientific) + '" target="_blank" rel="noopener"><img class="inat-logo" src="inat-logo.png" alt="">iNaturalist</a></p>' : '')) +
     '</div></div>' +
     (f.notes && (!isMissing || adminUnlocked || f.gallery === 'missing_tmp') ? '<h3 style="margin-top:16px">' + esc(t('notes')) + '</h3><p class="notes">' + esc(f.notes) + '</p>' : '') +
     (isPending ? '<p class="unconfirmed-note">' + esc(t('unconfirmed_note')) + '</p>' : '') +
