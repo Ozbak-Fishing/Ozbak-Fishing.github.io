@@ -20,7 +20,7 @@ let state = null;
 let adminUnlocked = false; // true only when signed in AND verified as admin in Supabase (user_roles)
 let formPhoto = null;        // dataURL chosen/cropped in the admin form
 let tmpPhotoDataUrl = null;  // optional photo chosen in the Tmp form
-const APP_VERSION = 'r109'
+const APP_VERSION = 'r110'
 const DATA_DATE = '2026-12-13';   // shown in Admin summary; bump with data.json on each deploy
 let transferFromId = null;   // missing_qc fish id being transferred
 let editId = null;           // fish id being edited
@@ -1589,10 +1589,18 @@ function wireGlobalSearch(root){
   const rank=(f)=>f.status==='missing'?3:({main:0,subspecies:1,hybrids:2}[f.gallery]??0);
   const starts=(f)=>[f.name_en,f.name_fr,f.scientific,f.local||''].some(n=>norm(n).startsWith(q))?0:1;
   all.sort((a,b)=>rank(a)-rank(b)||starts(a)-starts(b));
-  const hits=all.slice(0,12);
   const galBadge=(f)=>{const m={main:['Main','#004393'],subspecies:['Subspecies','#096E80'],hybrids:['Hybrids','#5E35B1']};const b=f.status==='missing'?['Missing','#666']:(m[f.gallery]||m.main);return '<span class="gs-badge" style="background:'+b[1]+'">'+b[0]+'</span>';};
-  box.innerHTML=hits.length?('<div class="gs-count">'+(all.length>12?('12 / '+all.length+' — '+(state.lang==='fr'?'précise ta recherche':'refine your search')):((approx?(state.lang==='fr'?'Résultats approximatifs · ':'Approximate results · '):'')+all.length+' '+(state.lang==='fr'?(all.length>1?'résultats':'résultat'):(all.length>1?'results':'result'))))+'</div>')+hits.map(f=>'<button type="button" class="gs-hit" data-gs="'+esc(f.id)+'">'+galBadge(f)+' <b>'+esc(f.status==='missing'?codeOf(f):'#'+f.num)+'</b> '+esc(primaryName(f))+' <i>'+esc(f.scientific)+'</i></button>').join(''):'<div class="gs-none">'+esc(t('no_results'))+'</div>';
-  box.querySelectorAll('[data-gs]').forEach(el=>el.addEventListener('click',()=>{popupNavIds=hits.map(f=>f.id);openPopup(el.getAttribute('data-gs'));}));
+  const galOf=(f)=>f.status==='missing'?'missing':f.gallery;
+  let gsFilter='all';
+  const draw=()=>{
+   const filtered=gsFilter==='all'?all:all.filter(f=>galOf(f)===gsFilter);
+   const hits=filtered.slice(0,12);
+   const chips=all.length?'<div class="gs-chips">'+[['all',state.lang==='fr'?'Tout':'All'],['main','Main'],['subspecies','Subspecies'],['hybrids','Hybrids'],['missing','Missing']].filter(c=>c[0]==='all'||all.some(f=>galOf(f)===c[0])).map(c=>'<button type="button" class="gs-chip'+(gsFilter===c[0]?' on':'')+'" data-gsf="'+c[0]+'">'+c[1]+'</button>').join('')+'</div>':'';
+   box.innerHTML=chips+(hits.length?('<div class="gs-count">'+(filtered.length>12?('12 / '+filtered.length+' — '+(state.lang==='fr'?'précise ta recherche':'refine your search')):((approx?(state.lang==='fr'?'Résultats approximatifs · ':'Approximate results · '):'')+filtered.length+' '+(state.lang==='fr'?(filtered.length>1?'résultats':'résultat'):(filtered.length>1?'results':'result'))))+'</div>')+hits.map(f=>'<button type="button" class="gs-hit" data-gs="'+esc(f.id)+'">'+galBadge(f)+' <b>'+esc(f.status==='missing'?codeOf(f):'#'+f.num)+'</b> '+esc(primaryName(f))+' <i>'+esc(f.scientific)+'</i></button>').join(''):'<div class="gs-none">'+esc(t('no_results'))+'</div>');
+   box.querySelectorAll('[data-gsf]').forEach(el=>el.addEventListener('click',()=>{gsFilter=el.getAttribute('data-gsf');draw();}));
+   box.querySelectorAll('[data-gs]').forEach(el=>el.addEventListener('click',()=>{popupNavIds=hits.map(f=>f.id);openPopup(el.getAttribute('data-gs'));}));
+  };
+  draw();
  });
 }
 
