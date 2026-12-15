@@ -2346,7 +2346,7 @@
    "name_en": "Knobfin Sculpin",
    "family": "Cottidae",
    "regions": "Connecticut",
-   "notes": "Ajouté au guide du DEEP après l'édition 2009 : chabot identifié récemment dans l'est de l'État.",
+   "notes": "Introduit au Connecticut : bassin de la Pomperaug (ouest de l'État, Woodbury/Southbury), premier spécimen en 2002, abondant (CT DEEP). Natif des Ozarks (Missouri/Arkansas), décrit en 2010, avant confondu avec C. hypselurus. Syn. Uranidea immaculata.",
    "status": "missing",
    "endemic": false,
    "photo": null,
@@ -3398,8 +3398,8 @@
    "scientific": "Percina oxyrhyncha",
    "name_en": "Sharpnose Darter",
    "family": "Percidae",
-   "regions": "Pennsylvanie",
-   "notes": null,
+   "regions": "Virginie-Occidentale, Virginie, Kentucky, Caroline du Nord",
+   "notes": "Présumé extirpé de Pennsylvanie (Monongahela) ; tributaires sud de la haute rivière Ohio. Code Rt conservé (décision d'Ozbak, 14 déc. 2026).",
    "status": "missing",
    "endemic": false,
    "photo": null,
@@ -3634,5 +3634,5 @@
   "missing_qc": 78,
   "missing_rt": 125
  },
- "version": "2026-12-14-r107"
+ "version": "2026-12-14-r108"
 }

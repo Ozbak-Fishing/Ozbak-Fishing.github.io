@@ -20,7 +20,7 @@ let state = null;
 let adminUnlocked = false; // true only when signed in AND verified as admin in Supabase (user_roles)
 let formPhoto = null;        // dataURL chosen/cropped in the admin form
 let tmpPhotoDataUrl = null;  // optional photo chosen in the Tmp form
-const APP_VERSION = 'r107'
+const APP_VERSION = 'r108'
 const DATA_DATE = '2026-12-13';   // shown in Admin summary; bump with data.json on each deploy
 let transferFromId = null;   // missing_qc fish id being transferred
 let editId = null;           // fish id being edited
@@ -1668,11 +1668,11 @@ const GAL_TITLE = { main: 'nav_main', subspecies: 'nav_sub', hybrids: 'nav_hyb',
 const GAL_DESC = { main: 'gal_main_d', subspecies: 'gal_sub_d', hybrids: 'gal_hyb_d', missing: 'gal_missing_d' };
 /* The 11 regions of the road-trip checklist (French labels, used by the
    region filter on the unified Missing page and by the regions data). */
-const REGIONS = ['Québec', 'Ontario', 'New Jersey', 'Maine', 'Vermont', 'New York', 'Pennsylvanie', 'Connecticut', 'Massachusetts', 'New Hampshire', 'Rhode Island'];
+const REGIONS = ['Québec', 'Ontario', 'New Jersey', 'Maine', 'Vermont', 'New York', 'Pennsylvanie', 'Connecticut', 'Massachusetts', 'New Hampshire', 'Rhode Island', 'Virginie-Occidentale', 'Virginie', 'Kentucky', 'Caroline du Nord'];
 /* Pays de chaque région : une fiche peut avoir plusieurs pays, comme elle a
    plusieurs régions (Québec/Ontario -> Canada, les 9 États -> Usa). Une future
    région de voyage (Travel) devra ajouter son pays ici. */
-const REGION_COUNTRY = { 'Québec': 'Canada', 'Ontario': 'Canada', 'New Jersey': 'Usa', 'New York': 'Usa', 'Pennsylvanie': 'Usa', 'Connecticut': 'Usa', 'Massachusetts': 'Usa', 'Rhode Island': 'Usa', 'Maine': 'Usa', 'Vermont': 'Usa', 'New Hampshire': 'Usa' };
+const REGION_COUNTRY = { 'Québec': 'Canada', 'Ontario': 'Canada', 'New Jersey': 'Usa', 'New York': 'Usa', 'Pennsylvanie': 'Usa', 'Connecticut': 'Usa', 'Massachusetts': 'Usa', 'Rhode Island': 'Usa', 'Maine': 'Usa', 'Vermont': 'Usa', 'New Hampshire': 'Usa', 'Virginie-Occidentale': 'Usa', 'Virginie': 'Usa', 'Kentucky': 'Usa', 'Caroline du Nord': 'Usa' };
 const countriesFor = (regions) => [...new Set((regions || []).map((r) => REGION_COUNTRY[r]).filter(Boolean))];
 const countryLabel = (f) => (f.countries && f.countries.length ? f.countries : [f.country]).filter(Boolean).join(', ');
 let galFilters = { q: '', family: '', type: '', code: '', country: '', place: '', year: '', region: '', endemic: false, unique: false, sort: 'number', dir: 'desc' };
