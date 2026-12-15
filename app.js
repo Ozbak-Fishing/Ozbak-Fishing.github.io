@@ -20,7 +20,7 @@ let state = null;
 let adminUnlocked = false; // true only when signed in AND verified as admin in Supabase (user_roles)
 let formPhoto = null;        // dataURL chosen/cropped in the admin form
 let tmpPhotoDataUrl = null;  // optional photo chosen in the Tmp form
-const APP_VERSION = 'r110'
+const APP_VERSION = 'r111'
 const DATA_DATE = '2026-12-13';   // shown in Admin summary; bump with data.json on each deploy
 let transferFromId = null;   // missing_qc fish id being transferred
 let editId = null;           // fish id being edited
@@ -1596,7 +1596,7 @@ function wireGlobalSearch(root){
    const filtered=gsFilter==='all'?all:all.filter(f=>galOf(f)===gsFilter);
    const hits=filtered.slice(0,12);
    const chips=all.length?'<div class="gs-chips">'+[['all',state.lang==='fr'?'Tout':'All'],['main','Main'],['subspecies','Subspecies'],['hybrids','Hybrids'],['missing','Missing']].filter(c=>c[0]==='all'||all.some(f=>galOf(f)===c[0])).map(c=>'<button type="button" class="gs-chip'+(gsFilter===c[0]?' on':'')+'" data-gsf="'+c[0]+'">'+c[1]+'</button>').join('')+'</div>':'';
-   box.innerHTML=chips+(hits.length?('<div class="gs-count">'+(filtered.length>12?('12 / '+filtered.length+' — '+(state.lang==='fr'?'précise ta recherche':'refine your search')):((approx?(state.lang==='fr'?'Résultats approximatifs · ':'Approximate results · '):'')+filtered.length+' '+(state.lang==='fr'?(filtered.length>1?'résultats':'résultat'):(filtered.length>1?'results':'result'))))+'</div>')+hits.map(f=>'<button type="button" class="gs-hit" data-gs="'+esc(f.id)+'">'+galBadge(f)+' <b>'+esc(f.status==='missing'?codeOf(f):'#'+f.num)+'</b> '+esc(primaryName(f))+' <i>'+esc(f.scientific)+'</i></button>').join(''):'<div class="gs-none">'+esc(t('no_results'))+'</div>');
+   box.innerHTML=chips+(hits.length?('<div class="gs-count">'+(filtered.length>12?('12 / '+filtered.length+' — '+(state.lang==='fr'?'précise ta recherche':'refine your search')):((approx?(state.lang==='fr'?'Résultats approximatifs · ':'Approximate results · '):'')+filtered.length+' '+(state.lang==='fr'?(filtered.length>1?'résultats':'résultat'):(filtered.length>1?'results':'result'))))+'</div>')+hits.map(f=>{const hl=(txt)=>{const raw=inp.value.trim();const i=norm(txt).indexOf(q);if(i<0||!raw)return esc(txt);return esc(txt.slice(0,i))+'<mark>'+esc(txt.slice(i,i+raw.length))+'</mark>'+esc(txt.slice(i+raw.length));};return '<button type="button" class="gs-hit" data-gs="'+esc(f.id)+'">'+galBadge(f)+' <b>'+esc(f.status==='missing'?codeOf(f):'#'+f.num)+'</b> '+hl(primaryName(f))+' <i>'+hl(f.scientific)+'</i></button>';}).join(''):'<div class="gs-none">'+esc(t('no_results'))+'</div>');
    box.querySelectorAll('[data-gsf]').forEach(el=>el.addEventListener('click',()=>{gsFilter=el.getAttribute('data-gsf');draw();}));
    box.querySelectorAll('[data-gs]').forEach(el=>el.addEventListener('click',()=>{popupNavIds=hits.map(f=>f.id);openPopup(el.getAttribute('data-gs'));}));
   };
@@ -2750,7 +2750,13 @@ function wireAdmin() {
         const tn = norm((o.taxon && o.taxon.name) || ''), sn = norm(x.f.scientific || '');
         if (tn && sn && tn !== sn && !sn.startsWith(tn) && !tn.startsWith(sn)) bad.push('#' + x.f.num + ' ' + x.f.scientific + ' → ' + o.taxon.name);
       });
-      out.innerHTML = bad.length ? '⚠️ ' + esc(t('health_inat_bad')) + ' (' + bad.length + ')<br>' + bad.map(esc).join('<br>') : '✅ ' + esc(t('health_inat_ok')) + ' (' + caught.length + ')';
+      let taxaLine='';
+      try { const tids=[...new Set(Object.values(INAT_TAXA))]; const tfound={};
+        for(let i=0;i<tids.length;i+=30){const r=await fetch('https://api.inaturalist.org/v1/taxa/'+tids.slice(i,i+30).join(','));const j=await r.json();(j.results||[]).forEach(x=>{tfound[x.id]=x;});}
+        const tbad=tids.filter(id=>!tfound[id]||tfound[id].is_active===false);
+        taxaLine='<br>'+(tbad.length?'⚠️ Taxons Manquants à vérifier ('+tbad.length+'): '+tbad.join(', '):'✅ Taxons Manquants : tout est beau ('+tids.length+')');
+      } catch(e2){ taxaLine='<br>⚠️ Taxons : '+esc(e2.message); }
+      out.innerHTML = (bad.length ? '⚠️ ' + esc(t('health_inat_bad')) + ' (' + bad.length + ')<br>' + bad.map(esc).join('<br>') : '✅ ' + esc(t('health_inat_ok')) + ' (' + caught.length + ')') + taxaLine;
     } catch (e) { out.textContent = '⚠️ ' + e.message; }
   });
 

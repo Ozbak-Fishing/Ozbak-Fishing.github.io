@@ -348,3 +348,5 @@ html[data-theme="dark"] .car-card,html[data-theme="dark"] .car-body .primary{col
 .tr-sort{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:14px 0 4px}.tr-sort-btn{border:1px solid #E8B84B;background:transparent;color:#E8B84B;border-radius:999px;padding:6px 14px;font-weight:700;cursor:pointer}.tr-sort-btn.on{background:#E8B84B;color:#072036}
 
 .gs-chips{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 2px}.gs-chip{border:2px solid #004393;background:#eef2f7;color:#004393;border-radius:999px;padding:5px 16px;font-weight:700;cursor:pointer}.gs-chip.on{background:#004393;color:#fff}
+
+.gs-hit mark{background:#ffe58a;color:inherit;border-radius:3px;padding:0 1px}
