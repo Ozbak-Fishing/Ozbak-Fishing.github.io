@@ -2258,7 +2258,7 @@
    "notes": "Préoccupante (LEP : Préoccupante (annexe 1, 2007) ; Ontario : Préoccupante). Photo rapide + remise à l'eau immédiate. Ne subsiste que dans le lac Supérieur (disparue des lacs Huron et Michigan). La sous-espèce du lac Ontario (C. kiyi orientalis) est éteinte (1964).",
    "status": "missing",
    "endemic": false,
-   "photo": null,
+   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/Rt22_Coregonus-kiyi.jpg",
    "is_priority": false
   },
   {
@@ -2297,7 +2297,7 @@
    "notes": "PROTÉGÉ — en voie de disparition (LEP : En voie de disparition (annexe 1, 2007) ; Ontario : En voie de disparition). Ne pas cibler ; remise à l'eau immédiate si capture accidentelle. Présence actuelle incertaine (niveau probable) : possiblement éteinte (dernière mention baie Georgienne 1985). Redécouverte annoncée dans le lac Supérieur (eaux américaines) en 2024.",
    "status": "missing",
    "endemic": false,
-   "photo": null,
+   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/Rt25_Coregonus-reighardi.jpg",
    "is_priority": false
   },
   {
@@ -2479,7 +2479,7 @@
    "notes": "DISPARUE — ligne conservée pour mémoire. Dernière mention : rivière Thames, 1958. Sous-espèce canadienne E. x. trautmani. Confirmé (niveau confirmé).; Menacé dans l'État de NY.",
    "status": "missing",
    "endemic": false,
-   "photo": null,
+   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/Rt39_Erimystax-x-punctatus.jpg",
    "is_priority": false
   },
   {
@@ -2648,7 +2648,7 @@
    "notes": null,
    "status": "missing",
    "endemic": false,
-   "photo": null,
+   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/Rt52_Exoglossum-laurae.jpg",
    "is_priority": false
   },
   {
@@ -3194,7 +3194,7 @@
    "notes": null,
    "status": "missing",
    "endemic": false,
-   "photo": null,
+   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/Rt95_Notropis-ariommus.jpg",
    "is_priority": false
   },
   {
@@ -3220,7 +3220,7 @@
    "notes": "Micro fishing au ver, eaux calmes végétalisées, baies et bras morts (Thames, Sydenham). DOUTE probable : origine débattue — USGS NAS la tient pour non indigène au Canada (1re mention 1972, ruisseau Mollys), mais Kott et Fitzgerald 2000 (morphologie) concluent à une population indigène relique glaciaire. Révision taxonomique 2025 : ex-Notropis buchanani.; PROTÉGÉ — en voie de disparition en Pennsylvanie (58 Pa. Code ch. 75). Ne pas cibler.",
    "status": "missing",
    "endemic": false,
-   "photo": null,
+   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/Rt97_Paranotropis-buchanani.jpg",
    "is_priority": false
   },
   {
@@ -3246,7 +3246,7 @@
    "notes": "PROTÉGÉ — menacé en Pennsylvanie (58 Pa. Code ch. 75). Ne pas cibler.",
    "status": "missing",
    "endemic": false,
-   "photo": null,
+   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/Rt99_Notropis-dorsalis.jpg",
    "is_priority": false
   },
   {
@@ -3285,7 +3285,7 @@
    "notes": "PROTÉGÉ — en voie de disparition en Pennsylvanie (58 Pa. Code ch. 75). Ne pas cibler.",
    "status": "missing",
    "endemic": false,
-   "photo": null,
+   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/Rt102_Noturus-eleutherus.jpg",
    "is_priority": false
   },
   {
@@ -3311,7 +3311,7 @@
    "notes": "PROTÉGÉ — en voie de disparition (LEP : En voie de disparition ; Ontario : En voie de disparition). Ne pas cibler ; remise à l'eau immédiate si capture accidentelle. COSEPAC 2002/2012, LEP annexe 1 depuis 2003. Pêche ciblée à proscrire, remise à l'eau immédiate si capture accidentelle.; PROTÉGÉ — en voie de disparition en Pennsylvanie (58 Pa. Code ch. 75). Ne pas cibler.",
    "status": "missing",
    "endemic": false,
-   "photo": null,
+   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/Rt104_Noturus-stigmosus.jpg",
    "is_priority": false
   },
   {
@@ -3428,7 +3428,7 @@
    "notes": null,
    "status": "missing",
    "endemic": false,
-   "photo": null,
+   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/Rt114_Percina-sciera.jpg",
    "is_priority": false
   },
   {
@@ -3558,7 +3558,7 @@
    "notes": "Hybride d'élevage (splake).",
    "status": "missing",
    "endemic": false,
-   "photo": null,
+   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/Rt124_Splake.jpg",
    "is_priority": false
   },
   {
@@ -3634,5 +3634,5 @@
   "missing_qc": 78,
   "missing_rt": 125
  },
- "version": "2026-12-14-r105"
+ "version": "2026-12-14-r106"
 }
