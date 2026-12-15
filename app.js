@@ -20,7 +20,7 @@ let state = null;
 let adminUnlocked = false; // true only when signed in AND verified as admin in Supabase (user_roles)
 let formPhoto = null;        // dataURL chosen/cropped in the admin form
 let tmpPhotoDataUrl = null;  // optional photo chosen in the Tmp form
-const APP_VERSION = 'r108'
+const APP_VERSION = 'r109'
 const DATA_DATE = '2026-12-13';   // shown in Admin summary; bump with data.json on each deploy
 let transferFromId = null;   // missing_qc fish id being transferred
 let editId = null;           // fish id being edited
@@ -49,7 +49,7 @@ const T = {
     rec_best_day: 'Biggest day', rec_best_month: 'Best month', rec_streak: 'Years in a row', rec_outings: 'Fishing outings',
     stats_short: 'Statistics',
     tr_title: 'Trophies',
-    tr_trophies_word: 'trophies', tr_unlocked_word: 'unlocked',
+    tr_trophies_word: 'trophies', tr_unlocked_word: 'unlocked', tr_sort_default: 'Default order', tr_sort_unlocked: 'Unlocked first', tr_sort_locked: 'Locked first',
     tr_unlocked: 'Unlocked', tr_locked: 'Locked',
     tr_jalons: 'Milestones', tr_firsts: 'Firsts', tr_collections: 'Collections', tr_quebec: 'Québec', tr_dest: 'Destinations', tr_external: 'Trophées externes', tr_minimum: 'Minimum', tr_external: 'External trophies', tr_minimum: 'Minimum',
     goals_title: 'Goals', goal_life_target: 'Lifelist goal',
@@ -164,7 +164,7 @@ const T = {
     rec_best_day: 'Plus grosse sortie', rec_best_month: 'Meilleur mois', rec_streak: 'Années de suite', rec_outings: 'Sorties de pêche',
     stats_short: 'Statistiques',
     tr_title: 'Trophées',
-    tr_trophies_word: 'trophées', tr_unlocked_word: 'débloqués',
+    tr_trophies_word: 'trophées', tr_unlocked_word: 'débloqués', tr_sort_default: 'Ordre actuel', tr_sort_unlocked: 'Débloqués d’abord', tr_sort_locked: 'Verrouillés d’abord',
     tr_unlocked: 'Débloqué', tr_locked: 'Verrouillé',
     tr_jalons: 'Jalons', tr_firsts: 'Premières fois', tr_collections: 'Collections', tr_quebec: 'Québec', tr_dest: 'Destinations',
     goals_title: 'Objectifs', goal_life_target: 'Objectif lifelist',
@@ -1491,15 +1491,16 @@ function trCardHTML(c) {
   return '<div class="tr-card' + (c.unlocked ? '' : ' locked') + '">' + star +
     '<div class="tr-txt"><h3>' + esc(c.title) + '</h3><p>' + c.desc + '</p>' + tag + (c.extra ? ' <span class="tr-extra">' + esc(c.extra) + '</span>' : '') + '</div>' + vis + '</div>';
 }
+let trSort = 'default';
 function trophiesHTML() {
   const tr = computeTrophies();
   const pct = tr.total ? Math.round((tr.unlocked / tr.total) * 100) : 0;
-  const sec = (s) => '<h2>' + esc(s.title) + ' <span>' + s.cards.length + ' ' + esc(t('tr_trophies_word')) + '</span></h2>' + s.cards.map(trCardHTML).join('');
+  const sec = (s) => { const cards = trSort === 'default' ? s.cards : [...s.cards].sort((a, b) => (trSort === 'unlocked' ? (b.unlocked - a.unlocked) : (a.unlocked - b.unlocked))); return '<h2>' + esc(s.title) + ' <span>' + s.cards.length + ' ' + esc(t('tr_trophies_word')) + '</span></h2>' + cards.map(trCardHTML).join(''); };
   return '<section class="section"><div class="tr-page">' +
     '<h1>★ ' + esc(t('tr_title')) + ' ★</h1>' +
     '<p class="tr-sub">OZBAK · Lifelist</p>' +
     '<div class="tr-progress"><b>' + tr.unlocked + ' / ' + tr.total + '</b> ' + esc(t('tr_unlocked_word')) + '</div>' +
-    '<div class="tr-bar"><i style="width:' + pct + '%"></i></div>' +
+    '<div class="tr-bar"><i style="width:' + pct + '%"></i></div>' + '<div class="tr-sort">' + ['default','unlocked','locked'].map((k) => '<button class="tr-sort-btn' + (trSort === k ? ' on' : '') + '" data-trsort="' + k + '">' + esc(t('tr_sort_' + k)) + '</button>').join('') + '</div>' +
     tr.sections.map(sec).join('') +
     '</div></section>';
 }
@@ -3168,7 +3169,7 @@ function wireAdmin() {
 }
 
 /* ---------------- global wiring ---------------- */
-document.addEventListener('click', (e) => {
+document.addEventListener('click', (e) => { const ts = e.target.closest('[data-trsort]'); if (ts) { trSort = ts.dataset.trsort; render(); return; }
   const nav = e.target.closest('a[data-nav]');
   if (nav) { e.preventDefault(); const n = nav.getAttribute('data-nav'); go(n === 'home' ? { name: 'home' } : n === 'admin' ? { name: 'admin' } : { name: 'gallery', gallery: n }); return; }
   const g = e.target.closest('[data-go]');
