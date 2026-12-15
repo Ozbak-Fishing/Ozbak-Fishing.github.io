@@ -2180,7 +2180,7 @@
    "notes": null,
    "status": "missing",
    "endemic": true,
-   "photo": null,
+   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/Rt14_Catostomus-utawana.jpg",
    "is_priority": false
   },
   {
@@ -2284,7 +2284,7 @@
    "notes": "DOUTE (taxonomie, niveau incertain) : non reconnue par Page et al. 2013 ni Eshenroder et al. 2017, ressuscitée comme espèce par Dunn et al. 2025. Endémique du lac Nipigon, du lac Supérieur et de quelques lacs du nord-ouest ontarien. Aucun nom français officiel trouvé.",
    "status": "missing",
    "endemic": true,
-   "photo": null,
+   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/Rt24_Coregonus-nipigon.jpg",
    "is_priority": false
   },
   {
@@ -2739,7 +2739,7 @@
    "notes": null,
    "status": "missing",
    "endemic": false,
-   "photo": null,
+   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/Rt59_Hybopsis-amblops.jpg",
    "is_priority": false
   },
   {
@@ -3532,7 +3532,7 @@
    "notes": "Clade distinct du naseux des rapides de l'Est (R. atratulus, ta #23) — nouveau potentiel (vérifié le 21 oct. 2026).; Espèce sœur de ton naseux noir de l'Est (#23) : le clade ouest. Nouvelle pour ta lifelist ! Révision taxonomique : clade ouest de l'ex-R. atratulus. Espèce d'appât légale en Ontario (Règlement de pêche de l'Ontario 2007).",
    "status": "missing",
    "endemic": false,
-   "photo": null,
+   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/Rt122_Rhinichthys-obtusus.jpg",
    "is_priority": false
   },
   {
@@ -3634,5 +3634,5 @@
   "missing_qc": 78,
   "missing_rt": 125
  },
- "version": "2026-12-14-r106"
+ "version": "2026-12-14-r107"
 }
