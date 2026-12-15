@@ -20,7 +20,7 @@ let state = null;
 let adminUnlocked = false; // true only when signed in AND verified as admin in Supabase (user_roles)
 let formPhoto = null;        // dataURL chosen/cropped in the admin form
 let tmpPhotoDataUrl = null;  // optional photo chosen in the Tmp form
-const APP_VERSION = 'r104'
+const APP_VERSION = 'r105'
 const DATA_DATE = '2026-12-13';   // shown in Admin summary; bump with data.json on each deploy
 let transferFromId = null;   // missing_qc fish id being transferred
 let editId = null;           // fish id being edited
@@ -138,7 +138,7 @@ const T = {
     gb_name: 'Your name (optional)', gb_message: 'Your message', gb_contact: 'Your Instagram / Facebook (optional)',
     gb_send: 'Send', gb_sent: 'Thank you! Your message will be published once approved.',
     gb_empty: 'No message yet — be the first to sign!', gb_anon: 'Anonymous',
-    adm_health: 'Data health', health_ok: 'All good — nothing to fix.', health_no_photo: 'Caught fish without photo', health_no_inat: 'Caught fish without iNaturalist link', health_no_date: 'Caught fish without date', health_no_family: 'Fish without family', health_no_drawing: 'Missing fiches without drawing', health_dup_sci: 'Duplicate scientific names', health_dup_num: 'Duplicate capture numbers',
+    adm_health: 'Data health', health_ok: 'All good — nothing to fix.', health_no_photo: 'Caught fish without photo', health_no_inat: 'Caught fish without iNaturalist link', health_no_date: 'Caught fish without date', health_no_family: 'Fish without family', health_no_drawing: 'Missing fiches without drawing', health_dup_sci: 'Duplicate scientific names', health_dup_num: 'Duplicate capture numbers', health_inat_check: 'Check iNaturalist links', health_inat_checking: 'Checking…', health_inat_ok: 'iNaturalist links: all good', health_inat_bad: 'iNaturalist links to check',
     gb_msg_required: 'Write a message first.', gb_error: 'Could not send the message — try again later.',
     gb_admin_title: 'Guestbook', gb_visits: 'Visits', gb_pending_title: 'Messages awaiting approval',
     gb_approve: 'Approve', gb_pending_empty: 'No message awaiting approval.', gb_approved_count: 'Published messages'
@@ -176,7 +176,7 @@ const T = {
     f_endemic: '★ Espèce endémique', endemic: 'Endémique', endemic_only: '★ Endémiques seulement', unique_only: '◆ Uniques seulement', unique_region: 'Unique à la région',
     code_legend: 'Qc = espèce du Québec (peut être prise ailleurs) · Rt = road trip · V = voyage · Tmp = temporaire, information à valider · ★ = endémique',
     tmp_to_validate: 'Information à valider', miss_tmp: 'Temporaire', miss_v: 'Voyage', edit_btn: 'Modifier', local_save: 'Enregistrer le nom local', tmp_convert: 'Convertir',
-    adm_health: 'Santé des données', health_ok: 'Tout est beau — rien à corriger.', health_no_photo: 'Prises sans photo', health_no_inat: 'Prises sans lien iNaturalist', health_no_date: 'Prises sans date', health_no_family: 'Poissons sans famille', health_no_drawing: 'Fiches Manquants sans dessin', health_dup_sci: 'Noms scientifiques en double', health_dup_num: 'Numéros de capture en double',
+    adm_health: 'Santé des données', health_ok: 'Tout est beau — rien à corriger.', health_no_photo: 'Prises sans photo', health_no_inat: 'Prises sans lien iNaturalist', health_no_date: 'Prises sans date', health_no_family: 'Poissons sans famille', health_no_drawing: 'Fiches Manquants sans dessin', health_dup_sci: 'Noms scientifiques en double', health_dup_num: 'Numéros de capture en double', health_inat_check: 'Vérifier les liens iNaturalist', health_inat_checking: 'Vérification…', health_inat_ok: 'Liens iNaturalist : tout est beau', health_inat_bad: 'Liens iNaturalist à vérifier',
     adm_todo: 'À traiter', adm_fish: 'Poisson', adm_tmp: 'Missing temporaire', adm_data: 'Données', adm_settings: 'Réglages', adm_security: 'Sécurité', adm_trash: 'Corbeille', trash_text: 'Supprimés depuis moins de 30 jours. Restaurables en un tap ; après 30 jours, effacés pour de vrai automatiquement.', trash_empty: 'La corbeille est vide.', trash_restore: 'Restaurer', trash_erase: 'Effacer', trash_left: 'jours restants', adm_show: 'Show', adm_hide: 'Hide',
     adm_backup: 'Sauvegarde', adm_visits: 'Visites', adm_todo_count: 'À traiter',
     tmp_title: 'Ajouter un Missing temporaire', tmp_text: 'Note sur place ce qu’un local t’a dit. La fiche est publique avec un code Tmp et la mention « information à valider », hors compteurs Qc/Rt, jusqu’à vérification puis conversion en vrai code Qc / Rt / V.',
@@ -2583,7 +2583,7 @@ function adminHTML() {
     ];
     const issues = rows.filter((r) => r[1] > 0 && r[0] !== 'health_no_drawing');
     return (issues.length ? '' : '<p>✅ ' + esc(t('health_ok')) + '</p>') +
-      rows.map((r) => '<div class="pending-item"><span>' + esc(t(r[0])) + '</span><b>' + r[1] + '</b></div>').join('');
+      rows.map((r) => '<div class="pending-item"><span>' + esc(t(r[0])) + '</span><b>' + r[1] + '</b></div>').join('') + '<p style="margin-top:12px"><button class="btn ghost" id="inatCheckBtn">' + esc(t('health_inat_check')) + '</button></p><div id="inatCheckResult" class="small"></div>';
   })();
   const dataBody =
     '<h3 style="margin-top:14px">' + esc(t('sync_status')) + '</h3>' +
@@ -2722,6 +2722,29 @@ function startTransfer(id) {
   if (f && $('#fishForm')) { fillForm(f); if (!$('#af_date').value) $('#af_date').value = todayLocalISO(); $('#af_gallery').value = 'main'; $('#af_status').value = 'caught'; $('#formTitle').textContent = t('transfer') + ' — ' + primaryName(f); }
 }
 function wireAdmin() {
+  const icb = document.getElementById('inatCheckBtn');
+  if (icb) icb.addEventListener('click', async () => {
+    const out = document.getElementById('inatCheckResult'); out.textContent = t('health_inat_checking');
+    const caught = state.fish.filter((f) => ['main','subspecies','hybrids'].includes(f.gallery) && f.inaturalist);
+    const items = caught.map((f) => { const m = String(f.inaturalist).match(/observations\/(\d+)/); return { f, id: m ? m[1] : null }; });
+    const bad = items.filter((x) => !x.id).map((x) => '#' + x.f.num + ' ' + x.f.scientific);
+    try {
+      const ids = items.filter((x) => x.id).map((x) => x.id);
+      const found = {};
+      for (let i = 0; i < ids.length; i += 30) {
+        const r = await fetch('https://api.inaturalist.org/v1/observations/' + ids.slice(i, i + 30).join(','));
+        const j = await r.json(); (j.results || []).forEach((o) => { found[o.id] = o; });
+      }
+      items.filter((x) => x.id).forEach((x) => {
+        const o = found[x.id];
+        if (!o) { bad.push('#' + x.f.num + ' ' + x.f.scientific); return; }
+        const tn = norm((o.taxon && o.taxon.name) || ''), sn = norm(x.f.scientific || '');
+        if (tn && sn && tn !== sn && !sn.startsWith(tn) && !tn.startsWith(sn)) bad.push('#' + x.f.num + ' ' + x.f.scientific + ' → ' + o.taxon.name);
+      });
+      out.innerHTML = bad.length ? '⚠️ ' + esc(t('health_inat_bad')) + ' (' + bad.length + ')<br>' + bad.map(esc).join('<br>') : '✅ ' + esc(t('health_inat_ok')) + ' (' + caught.length + ')';
+    } catch (e) { out.textContent = '⚠️ ' + e.message; }
+  });
+
   const loginForm = $('#loginForm');
   if (loginForm) {
     loginForm.addEventListener('submit', async (e) => {
