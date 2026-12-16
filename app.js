@@ -20,7 +20,7 @@ let state = null;
 let adminUnlocked = false; // true only when signed in AND verified as admin in Supabase (user_roles)
 let formPhoto = null;        // dataURL chosen/cropped in the admin form
 let tmpPhotoDataUrl = null;  // optional photo chosen in the Tmp form
-const APP_VERSION = 'r117'
+const APP_VERSION = 'r118'
 const DATA_DATE = '2026-12-16';   // shown in Admin summary; bump with data.json on each deploy
 let transferFromId = null;   // missing_qc fish id being transferred
 let editId = null;           // fish id being edited
@@ -136,7 +136,7 @@ const T = {
     source_bundled: 'Bundled copy in the app (the live data could not be reached)', refresh_btn: 'Reload data from Supabase',
     missing_admin_note: 'Admin is unlocked: you can transfer a missing species you caught from the Missing gallery.',
     home_admin_note: 'Admin: add a fish to my lifelist',
-    required: 'English, French and scientific names are required.',
+    required: 'English and scientific names are required (French name optional).',
     gb_title: 'Guestbook', gb_intro: 'Leave a message for Ozbak — it will be published once he approves it.',
     gb_name: 'Your name (optional)', gb_message: 'Your message', gb_contact: 'Your Instagram / Facebook (optional)',
     gb_send: 'Send', gb_sent: 'Thank you! Your message will be published once approved.',
@@ -255,7 +255,7 @@ const T = {
     source_bundled: "Copie intégrée à l'app (données en direct injoignables)", refresh_btn: 'Recharger les données depuis Supabase',
     missing_admin_note: 'Admin déverrouillé : tu peux transférer une espèce manquante que tu as prise depuis la galerie Manquants.',
     home_admin_note: 'Admin : ajouter un poisson à ma lifelist',
-    required: 'Les noms anglais, français et scientifique sont obligatoires.',
+    required: 'Les noms anglais et scientifique sont obligatoires (nom français optionnel).',
     gb_title: "Livre d'or", gb_intro: "Laisse un message pour Ozbak — il sera publié après son approbation.",
     gb_name: 'Ton nom (facultatif)', gb_message: 'Ton message', gb_contact: 'Ton Instagram / Facebook (facultatif)',
     gb_send: 'Envoyer', gb_sent: 'Merci ! Ton message sera publié après validation.',
@@ -2710,7 +2710,7 @@ function adminHTML() {
     '<label>' + esc(t('edit_existing')) + '</label><input type="search" id="editSearch" placeholder="' + esc(t('edit_search_ph')) + '"><div id="editResults"></div><select id="editSelect" style="margin-top:6px"><option value="">' + esc(t('choose_fish')) + '</option>' + editOptions + '</select>' +
     '<form id="fishForm"><h3 class="form-subhead">' + esc(lang === 'fr' ? 'Identité' : 'Identity') + '</h3><div class="form-grid">' +
     '<div><label>' + esc(t('f_en')) + ' *</label><input id="af_en" required></div>' +
-    '<div><label>' + esc(t('f_fr')) + ' *</label><input id="af_fr" required></div>' +
+    '<div><label>' + esc(t('f_fr')) + '</label><input id="af_fr"></div>' +
     '<div><label>' + esc(t('f_sci')) + ' *</label><input id="af_sci" required></div>' +
     '<div><label>' + esc(t('f_family')) + '</label><input id="af_family" list="familyList" required></div>' +
     '<div><label>' + esc(t('f_local')) + '</label><input id="af_local"></div>' +
@@ -3280,7 +3280,7 @@ function wireAdmin() {
   $('#fishForm').addEventListener('submit', (e) => {
     e.preventDefault();
     const sci = $('#af_sci').value.trim();
-    if (!$('#af_en').value.trim() || !$('#af_fr').value.trim() || !sci) return adminMsg(esc(t('required')));
+    if (!$('#af_en').value.trim() || !sci) return adminMsg(esc(t('required')));
     /* Duplicate warning — across EVERY gallery, Missing Qc/Rt included:
        the same scientific name may legitimately exist twice (e.g. a
        variant), so this only warns and asks. The fish being edited and

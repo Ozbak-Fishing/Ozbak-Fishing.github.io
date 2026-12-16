@@ -356,10 +356,11 @@ html[data-theme="dark"] .car-card,html[data-theme="dark"] .car-body .primary{col
 .count.sw{background:#dff5f4;color:#0b6b6a}
 .rowcard .right .num.sw{color:#0e9594}
 .drop{position:relative;display:inline-block}
-.drop-menu{display:none;position:absolute;top:calc(100% + 6px);left:0;z-index:70;min-width:240px;
+.drop-menu{display:none;position:absolute;top:100%;margin-top:6px;left:0;z-index:70;min-width:240px;
   background:var(--card);border:1px solid var(--border);border-radius:12px;padding:6px;
   box-shadow:0 8px 24px rgba(0,0,0,.18);text-align:left}
 .drop.open .drop-menu{display:block}
+.drop-menu::before{content:'';position:absolute;left:0;right:0;top:-8px;height:8px}
 @media(hover:hover) and (min-width:761px){.drop:hover .drop-menu{display:block}}
 .drop-menu a{display:block;text-decoration:none;color:var(--text);font-weight:600;
   padding:10px 12px;border-radius:8px;white-space:nowrap}
