@@ -4222,11 +4222,17 @@
    "name_fr": "",
    "name_en": "Seaboard Goby",
    "family": "Gobiidae",
-   "regions": "New York, New Jersey",
+   "regions": [
+    "New York",
+    "New Jersey",
+    "Virginie",
+    "Caroline du Nord",
+    "Floride"
+   ],
    "notes": "Régulier au NJ/NY (Massachusetts → Floride).",
    "status": "missing",
    "endemic": false,
-   "photo": null,
+   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/SWc43_Gobiosoma-ginsburgi.jpg",
    "is_priority": false
   },
   {
@@ -4768,11 +4774,16 @@
    "name_fr": "Bourrugue du Golfe",
    "name_en": "Gulf Kingfish",
    "family": "Sciaenidae",
-   "regions": "New Jersey, Virginie",
-   "notes": "Visiteur saisonnier régulier ; abondant en Virginie, commun en saison chaude au NJ (ADNe Barnegat Inlet 2017-2019).",
+   "regions": [
+    "New Jersey",
+    "Virginie",
+    "Caroline du Nord",
+    "Floride"
+   ],
+   "notes": "Visiteur saisonnier régulier ; abondant en Virginie, commun en saison chaude au NJ (ADNe Barnegat Inlet 2017-2019). New Jersey : appui surtout ADNe (Barnegat Inlet 2017-2019); limite nord classique Virginie/Caroline du Nord.",
    "status": "missing",
    "endemic": false,
-   "photo": null,
+   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/SWc44_Menticirrhus-littoralis.jpg",
    "is_priority": false
   },
   {
@@ -5258,11 +5269,17 @@
    "name_fr": "Rondeau à tête de mouton",
    "name_en": "Sheepshead",
    "family": "Sparidae",
-   "regions": "New Jersey, New York",
-   "notes": "Aire tropicale (Floride/Caraïbes) ; visiteur régulier d'été au NJ/NY",
+   "regions": [
+    "New York",
+    "New Jersey",
+    "Virginie",
+    "Caroline du Nord",
+    "Floride"
+   ],
+   "notes": "Aire tropicale (Floride/Caraïbes) ; visiteur régulier d'été au NJ/NY. Égaré au Maine / baie de Fundy (note seulement).",
    "status": "missing",
    "endemic": false,
-   "photo": null,
+   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/SWc04_Archosargus-probatocephalus.jpg",
    "is_priority": false
   },
   {
@@ -5272,11 +5289,16 @@
    "name_fr": "Uranoscope tacheté",
    "name_en": "Northern Stargazer",
    "family": "Uranoscopidae",
-   "regions": "New Jersey, New York",
+   "regions": [
+    "New York",
+    "New Jersey",
+    "Virginie",
+    "Caroline du Nord"
+   ],
    "notes": "",
    "status": "missing",
    "endemic": false,
-   "photo": null,
+   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/SWc05_Astroscopus-guttatus.jpg",
    "is_priority": false
   },
   {
@@ -5286,11 +5308,17 @@
    "name_fr": "Acoupa argenté",
    "name_en": "Silver Perch",
    "family": "Sciaenidae",
-   "regions": "New Jersey, New York",
-   "notes": "",
+   "regions": [
+    "New York",
+    "New Jersey",
+    "Virginie",
+    "Caroline du Nord",
+    "Floride"
+   ],
+   "notes": "Pennsylvanie (tidal) : doute, présence régulière non prouvée.",
    "status": "missing",
    "endemic": false,
-   "photo": null,
+   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/SWc06_Bairdiella-chrysoura.jpg",
    "is_priority": false
   },
   {
@@ -5300,11 +5328,17 @@
    "name_fr": "Baliste cabri",
    "name_en": "Gray Triggerfish",
    "family": "Balistidae",
-   "regions": "New Jersey, New York",
-   "notes": "Aire tropicale (Floride/Caraïbes) ; visiteur régulier d'été au NJ/NY",
+   "regions": [
+    "New York",
+    "New Jersey",
+    "Virginie",
+    "Caroline du Nord",
+    "Floride"
+   ],
+   "notes": "Aire tropicale (Floride/Caraïbes) ; visiteur régulier d'été au NJ/NY. Égaré documenté au Maine (Cape Elizabeth, 2008).",
    "status": "missing",
    "endemic": false,
-   "photo": null,
+   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/SWc07_Balistes-capriscus.jpg",
    "is_priority": false
   },
   {
@@ -5314,11 +5348,17 @@
    "name_fr": "Requin sombre",
    "name_en": "Dusky Shark",
    "family": "Carcharhinidae",
-   "regions": "New Jersey",
+   "regions": [
+    "New York",
+    "New Jersey",
+    "Virginie",
+    "Caroline du Nord",
+    "Floride"
+   ],
    "notes": "",
    "status": "missing",
    "endemic": false,
-   "photo": null,
+   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/SWc09_Carcharhinus-obscurus.jpg",
    "is_priority": false
   },
   {
@@ -5328,11 +5368,17 @@
    "name_fr": "Requin gris",
    "name_en": "Sandbar Shark",
    "family": "Carcharhinidae",
-   "regions": "New Jersey, New York",
+   "regions": [
+    "New York",
+    "New Jersey",
+    "Virginie",
+    "Caroline du Nord",
+    "Floride"
+   ],
    "notes": "",
    "status": "missing",
    "endemic": false,
-   "photo": null,
+   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/SWc10_Carcharhinus-plumbeus.jpg",
    "is_priority": false
   },
   {
@@ -5342,11 +5388,18 @@
    "name_fr": "Requin tigre des sables",
    "name_en": "Sand Tiger Shark",
    "family": "Carcharhinidae",
-   "regions": "New Jersey, New York",
-   "notes": "",
+   "regions": [
+    "Maine",
+    "New York",
+    "New Jersey",
+    "Virginie",
+    "Caroline du Nord",
+    "Floride"
+   ],
+   "notes": "Maine : saisonnier rare, été. Canada : égaré (3 signalements).",
    "status": "missing",
    "endemic": false,
-   "photo": null,
+   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/SWc11_Carcharias-taurus.jpg",
    "is_priority": false
   },
   {
@@ -5356,11 +5409,18 @@
    "name_fr": "Bar noir",
    "name_en": "Black Sea Bass",
    "family": "Serranidae",
-   "regions": "Maine, New Jersey, New York",
-   "notes": "",
+   "regions": [
+    "Maine",
+    "New York",
+    "New Jersey",
+    "Virginie",
+    "Caroline du Nord",
+    "Floride"
+   ],
+   "notes": "Floride : surtout nord-est.",
    "status": "missing",
    "endemic": false,
-   "photo": null,
+   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/SWc12_Centropristis-striata.jpg",
    "is_priority": false
   },
   {
@@ -5370,11 +5430,17 @@
    "name_fr": "Spadefish de l'Atlantique",
    "name_en": "Spadefish",
    "family": "Ephippidae",
-   "regions": "New Jersey, New York",
-   "notes": "Aire tropicale (Floride/Caraïbes) ; visiteur régulier d'été au NJ/NY",
+   "regions": [
+    "New York",
+    "New Jersey",
+    "Virginie",
+    "Caroline du Nord",
+    "Floride"
+   ],
+   "notes": "Aire tropicale (Floride/Caraïbes) ; visiteur régulier d'été au NJ/NY. Maine : pas de régularité prouvée (limite Massachusetts).",
    "status": "missing",
    "endemic": false,
-   "photo": null,
+   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/SWc13_Chaetodipterus-faber.jpg",
    "is_priority": false
   },
   {
@@ -5384,11 +5450,17 @@
    "name_fr": "Porc-épic rayé",
    "name_en": "Striped Burrfish",
    "family": "Diodontidae",
-   "regions": "New Jersey, New York",
-   "notes": "Aire tropicale (Floride/Caraïbes) ; visiteur régulier d'été au NJ/NY",
+   "regions": [
+    "New York",
+    "New Jersey",
+    "Virginie",
+    "Caroline du Nord",
+    "Floride"
+   ],
+   "notes": "Aire tropicale (Floride/Caraïbes) ; visiteur régulier d'été au NJ/NY. Maine : rare/égaré, note seulement.",
    "status": "missing",
    "endemic": false,
-   "photo": null,
+   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/SWc14_Chilomycterus-schoepfii.jpg",
    "is_priority": false
   },
   {
@@ -5398,11 +5470,18 @@
    "name_fr": "Acoupa royal",
    "name_en": "Weakfish",
    "family": "Sciaenidae",
-   "regions": "New Jersey, New York, Pennsylvanie (tidal)",
-   "notes": "",
+   "regions": [
+    "New York",
+    "New Jersey",
+    "Pennsylvanie (tidal)",
+    "Virginie",
+    "Caroline du Nord",
+    "Floride"
+   ],
+   "notes": "Maine : égaré. Floride : nord seulement.",
    "status": "missing",
    "endemic": false,
-   "photo": null,
+   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/SWc15_Cynoscion-regalis.jpg",
    "is_priority": false
   },
   {
@@ -5412,7 +5491,13 @@
    "name_fr": "Poisson-ventouse écuelle",
    "name_en": "Skilletfish",
    "family": "Gobiesocidae",
-   "regions": "New Jersey, New York",
+   "regions": [
+    "New York",
+    "New Jersey",
+    "Virginie",
+    "Caroline du Nord",
+    "Floride"
+   ],
    "notes": "",
    "status": "missing",
    "endemic": false,
@@ -5426,8 +5511,14 @@
    "name_fr": "Pastenague à nez obtus",
    "name_en": "Bluntnose Stingray",
    "family": "Dasyatidae",
-   "regions": "New Jersey, New York",
-   "notes": "",
+   "regions": [
+    "New York",
+    "New Jersey",
+    "Virginie",
+    "Caroline du Nord",
+    "Floride"
+   ],
+   "notes": "Massachusetts : rare.",
    "status": "missing",
    "endemic": false,
    "photo": null,
@@ -5440,11 +5531,17 @@
    "name_fr": "Blennie plumeuse",
    "name_en": "Feather Blenny",
    "family": "Blenniidae",
-   "regions": "New Jersey, New York",
-   "notes": "",
+   "regions": [
+    "New York",
+    "New Jersey",
+    "Virginie",
+    "Caroline du Nord",
+    "Floride"
+   ],
+   "notes": "Nouvelle-Écosse : 2 spécimens seulement.",
    "status": "missing",
    "endemic": false,
-   "photo": null,
+   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/SWc20_Hypsoblennius-hentz.jpg",
    "is_priority": false
   },
   {
@@ -5454,11 +5551,18 @@
    "name_fr": "Spot",
    "name_en": "Spot",
    "family": "Sciaenidae",
-   "regions": "New Jersey, New York, Pennsylvanie (tidal)",
-   "notes": "",
+   "regions": [
+    "New York",
+    "New Jersey",
+    "Pennsylvanie (tidal)",
+    "Virginie",
+    "Caroline du Nord",
+    "Floride"
+   ],
+   "notes": "Golfe du Maine : 1 spécimen historique (1936), égaré.",
    "status": "missing",
    "endemic": false,
-   "photo": null,
+   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/SWc21_Leiostomus-xanthurus.jpg",
    "is_priority": false
   },
   {
@@ -5468,7 +5572,13 @@
    "name_fr": "Petite raie",
    "name_en": "Little Skate",
    "family": "Rajidae",
-   "regions": "Maine, New Jersey, New York",
+   "regions": [
+    "Maine",
+    "New York",
+    "New Jersey",
+    "Virginie",
+    "Caroline du Nord"
+   ],
    "notes": "",
    "status": "missing",
    "endemic": false,
@@ -5482,7 +5592,13 @@
    "name_fr": "Kingfish du Sud",
    "name_en": "Southern Kingfish",
    "family": "Sciaenidae",
-   "regions": "New Jersey",
+   "regions": [
+    "New York",
+    "New Jersey",
+    "Virginie",
+    "Caroline du Nord",
+    "Floride"
+   ],
    "notes": "Aire tropicale (Floride/Caraïbes) ; visiteur régulier d'été au NJ/NY",
    "status": "missing",
    "endemic": false,
@@ -5496,11 +5612,17 @@
    "name_fr": "Kingfish du Nord",
    "name_en": "Northern Kingfish",
    "family": "Sciaenidae",
-   "regions": "New Jersey, New York",
-   "notes": "",
+   "regions": [
+    "New York",
+    "New Jersey",
+    "Virginie",
+    "Caroline du Nord",
+    "Floride"
+   ],
+   "notes": "Maine : égaré seulement.",
    "status": "missing",
    "endemic": false,
-   "photo": null,
+   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/SWc25_Menticirrhus-saxatilis.jpg",
    "is_priority": false
   },
   {
@@ -5510,11 +5632,18 @@
    "name_fr": "Croca de l'Atlantique",
    "name_en": "Atlantic Croaker",
    "family": "Sciaenidae",
-   "regions": "New Jersey, New York, Pennsylvanie (tidal)",
-   "notes": "",
+   "regions": [
+    "New York",
+    "New Jersey",
+    "Pennsylvanie (tidal)",
+    "Virginie",
+    "Caroline du Nord",
+    "Floride"
+   ],
+   "notes": "Floride : nord seulement, sources contradictoires.",
    "status": "missing",
    "endemic": false,
-   "photo": null,
+   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/SWc26_Micropogonias-undulatus.jpg",
    "is_priority": false
   },
   {
@@ -5524,11 +5653,17 @@
    "name_fr": "Émissole lisse",
    "name_en": "Dusky Smooth-hound",
    "family": "Triakidae",
-   "regions": "New Jersey, New York",
-   "notes": "",
+   "regions": [
+    "New York",
+    "New Jersey",
+    "Virginie",
+    "Caroline du Nord",
+    "Floride"
+   ],
+   "notes": "Maine/Canada : égaré occasionnel.",
    "status": "missing",
    "endemic": false,
-   "photo": null,
+   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/SWc27_Mustelus-canis.jpg",
    "is_priority": false
   },
   {
@@ -5538,8 +5673,14 @@
    "name_fr": "Raie aigle bullnose",
    "name_en": "Bullnose Eagle Ray",
    "family": "Myliobatidae",
-   "regions": "New Jersey",
-   "notes": "Aire tropicale (Floride/Caraïbes) ; visiteur régulier d'été au NJ/NY",
+   "regions": [
+    "New York",
+    "New Jersey",
+    "Virginie",
+    "Caroline du Nord",
+    "Floride"
+   ],
+   "notes": "Aire tropicale (Floride/Caraïbes) ; visiteur régulier d'été au NJ/NY. Floride : doute (confusion possible avec Myliobatis goodei).",
    "status": "missing",
    "endemic": false,
    "photo": null,
@@ -5552,8 +5693,14 @@
    "name_fr": "Poisson-crapaud huître",
    "name_en": "Oyster Toadfish",
    "family": "Batrachoididae",
-   "regions": "New Jersey, New York",
-   "notes": "",
+   "regions": [
+    "New York",
+    "New Jersey",
+    "Virginie",
+    "Caroline du Nord",
+    "Floride"
+   ],
+   "notes": "Maine : égaré seulement.",
    "status": "missing",
    "endemic": false,
    "photo": null,
@@ -5566,11 +5713,19 @@
    "name_fr": "Cardeau d'été (fluke)",
    "name_en": "Summer Flounder",
    "family": "Paralichthyidae",
-   "regions": "New Jersey, New York, Pennsylvanie (tidal)",
-   "notes": "",
+   "regions": [
+    "Maine",
+    "New York",
+    "New Jersey",
+    "Pennsylvanie (tidal)",
+    "Virginie",
+    "Caroline du Nord",
+    "Floride"
+   ],
+   "notes": "Nouvelle-Écosse : rare.",
    "status": "missing",
    "endemic": false,
-   "photo": null,
+   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/SWc30_Paralichthys-dentatus.jpg",
    "is_priority": false
   },
   {
@@ -5580,11 +5735,17 @@
    "name_fr": "Tambour noir",
    "name_en": "Black Drum",
    "family": "Sciaenidae",
-   "regions": "New Jersey, New York",
-   "notes": "Aire tropicale (Floride/Caraïbes) ; visiteur régulier d'été au NJ/NY",
+   "regions": [
+    "New York",
+    "New Jersey",
+    "Virginie",
+    "Caroline du Nord",
+    "Floride"
+   ],
+   "notes": "Aire tropicale (Floride/Caraïbes) ; visiteur régulier d'été au NJ/NY. Maine/Nouvelle-Écosse : égarés documentés seulement.",
    "status": "missing",
    "endemic": false,
-   "photo": null,
+   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/SWc31_Pogonias-cromis.jpg",
    "is_priority": false
   },
   {
@@ -5594,11 +5755,19 @@
    "name_fr": "Tassergal",
    "name_en": "Bluefish",
    "family": "Pomatomidae",
-   "regions": "Maine, New Jersey, New York, Pennsylvanie (tidal)",
-   "notes": "",
+   "regions": [
+    "Maine",
+    "New York",
+    "New Jersey",
+    "Pennsylvanie (tidal)",
+    "Virginie",
+    "Caroline du Nord",
+    "Floride"
+   ],
+   "notes": "Nouvelle-Écosse : années d’abondance seulement.",
    "status": "missing",
    "endemic": false,
-   "photo": null,
+   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/SWc32_Pomatomus-saltatrix.jpg",
    "is_priority": false
   },
   {
@@ -5608,11 +5777,18 @@
    "name_fr": "Grondin de Caroline",
    "name_en": "Northern Searobin",
    "family": "Triglidae",
-   "regions": "New Jersey, New York",
+   "regions": [
+    "Maine",
+    "New York",
+    "New Jersey",
+    "Virginie",
+    "Caroline du Nord",
+    "Floride"
+   ],
    "notes": "",
    "status": "missing",
    "endemic": false,
-   "photo": null,
+   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/SWc33_Prionotus-carolinus.jpg",
    "is_priority": false
   },
   {
@@ -5622,11 +5798,17 @@
    "name_fr": "Grondin rayé",
    "name_en": "Striped Searobin",
    "family": "Triglidae",
-   "regions": "New Jersey, New York",
-   "notes": "",
+   "regions": [
+    "New York",
+    "New Jersey",
+    "Virginie",
+    "Caroline du Nord",
+    "Floride"
+   ],
+   "notes": "Maine : rare au nord de Cape Cod, note seulement.",
    "status": "missing",
    "endemic": false,
-   "photo": null,
+   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/SWc34_Prionotus-evolans.jpg",
    "is_priority": false
   },
   {
@@ -5650,7 +5832,13 @@
    "name_fr": "Raie museau de vache",
    "name_en": "Cownose Ray",
    "family": "Rhinopteridae",
-   "regions": "New Jersey, New York",
+   "regions": [
+    "New York",
+    "New Jersey",
+    "Virginie",
+    "Caroline du Nord",
+    "Floride"
+   ],
    "notes": "Aire tropicale (Floride/Caraïbes) ; visiteur régulier d'été au NJ/NY",
    "status": "missing",
    "endemic": false,
@@ -5664,7 +5852,13 @@
    "name_fr": "Raie à nez clair",
    "name_en": "Clearnose Skate",
    "family": "Rajidae",
-   "regions": "New Jersey, New York",
+   "regions": [
+    "New York",
+    "New Jersey",
+    "Virginie",
+    "Caroline du Nord",
+    "Floride"
+   ],
    "notes": "",
    "status": "missing",
    "endemic": false,
@@ -5678,11 +5872,18 @@
    "name_fr": "Pilote rayé",
    "name_en": "Banded Rudderfish",
    "family": "Carangidae",
-   "regions": "New York",
-   "notes": "Aire tropicale (Floride/Caraïbes) ; visiteur régulier d'été au NJ/NY",
+   "regions": [
+    "Maine",
+    "New York",
+    "New Jersey",
+    "Virginie",
+    "Caroline du Nord",
+    "Floride"
+   ],
+   "notes": "Aire tropicale (Floride/Caraïbes) ; visiteur régulier d'été au NJ/NY. Maine : doute, limite nord incertaine.",
    "status": "missing",
    "endemic": false,
-   "photo": null,
+   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/SWc37_Seriola-zonata.jpg",
    "is_priority": false
   },
   {
@@ -5692,11 +5893,18 @@
    "name_fr": "Tétraodon du nord",
    "name_en": "Northern Puffer",
    "family": "Tetraodontidae",
-   "regions": "New Jersey, New York",
-   "notes": "",
+   "regions": [
+    "Maine",
+    "New York",
+    "New Jersey",
+    "Virginie",
+    "Caroline du Nord",
+    "Floride"
+   ],
+   "notes": "Québec : non confirmé, source fiable manquante.",
    "status": "missing",
    "endemic": false,
-   "photo": null,
+   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/SWc38_Sphoeroides-maculatus.jpg",
    "is_priority": false
   },
   {
@@ -5706,11 +5914,16 @@
    "name_fr": "Porgy (scup)",
    "name_en": "Scup",
    "family": "Sparidae",
-   "regions": "Maine, New Jersey, New York",
-   "notes": "",
+   "regions": [
+    "New York",
+    "New Jersey",
+    "Virginie",
+    "Caroline du Nord"
+   ],
+   "notes": "Maine : occasionnel au nord de Cape Cod, note seulement. Floride : rare, note seulement.",
    "status": "missing",
    "endemic": false,
-   "photo": null,
+   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/SWc39_Stenotomus-chrysops.jpg",
    "is_priority": false
   },
   {
@@ -5720,11 +5933,17 @@
    "name_fr": "Tautog (blackfish)",
    "name_en": "Tautog",
    "family": "Labridae",
-   "regions": "New Jersey, New York",
+   "regions": [
+    "Maine",
+    "New York",
+    "New Jersey",
+    "Virginie",
+    "Caroline du Nord"
+   ],
    "notes": "",
    "status": "missing",
    "endemic": false,
-   "photo": null,
+   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/SWc41_Tautoga-onitis.jpg",
    "is_priority": false
   },
   {
@@ -5738,7 +5957,7 @@
    "notes": "",
    "status": "missing",
    "endemic": false,
-   "photo": null,
+   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/SWb01_Brosme-brosme.jpg",
    "is_priority": false
   },
   {
@@ -5752,7 +5971,7 @@
    "notes": "Orphelin du Gulf Stream — pris égaré au NJ ; vraie zone Floride (SWd) ; Égaré au New Jersey (Gulf Stream) ; régulier en Floride.",
    "status": "missing",
    "endemic": false,
-   "photo": null,
+   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/SWd01_Abudefduf-saxatilis.jpg",
    "is_priority": false
   },
   {
@@ -5780,7 +5999,7 @@
    "notes": "Orphelin du Gulf Stream — pris égaré au NJ ; vraie zone Floride (SWd) ; Égaré au New Jersey (Gulf Stream) ; régulier en Floride.",
    "status": "missing",
    "endemic": false,
-   "photo": null,
+   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/SWd03_Chaetodon-ocellatus.jpg",
    "is_priority": false
   },
   {
@@ -5794,7 +6013,7 @@
    "notes": "Orphelin du Gulf Stream — pris égaré au NJ ; vraie zone Floride (SWd) ; Égaré au New Jersey (Gulf Stream) ; régulier en Floride.",
    "status": "missing",
    "endemic": false,
-   "photo": null,
+   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/SWd04_Chaetodon-striatus.jpg",
    "is_priority": false
   },
   {
@@ -5822,7 +6041,7 @@
    "notes": "Orphelin du Gulf Stream — pris égaré au NJ ; vraie zone Floride (SWd) ; Égaré au New Jersey (Gulf Stream) ; régulier en Floride.",
    "status": "missing",
    "endemic": false,
-   "photo": null,
+   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/SWd06_Haemulon-aurolineatum.jpg",
    "is_priority": false
   },
   {
@@ -5850,7 +6069,7 @@
    "notes": "Orphelin du Gulf Stream — pris égaré au NJ ; vraie zone Floride (SWd) ; Égaré au New Jersey (Gulf Stream) ; régulier en Floride.",
    "status": "missing",
    "endemic": false,
-   "photo": null,
+   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/SWd08_Kyphosus-sectatrix.jpg",
    "is_priority": false
   },
   {
@@ -5892,7 +6111,7 @@
    "notes": "Orphelin du Gulf Stream — pris égaré au NJ ; vraie zone Floride (SWd) ; Égaré au New Jersey (Gulf Stream) ; régulier en Floride.",
    "status": "missing",
    "endemic": false,
-   "photo": null,
+   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/SWd11_Pomacanthus-arcuatus.jpg",
    "is_priority": false
   },
   {
@@ -5934,7 +6153,7 @@
    "notes": "Orphelin du Gulf Stream — pris égaré au NJ ; vraie zone Floride (SWd) ; Égaré au New Jersey (Gulf Stream) ; régulier en Floride.",
    "status": "missing",
    "endemic": false,
-   "photo": null,
+   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/SWd14_Selene-vomer.jpg",
    "is_priority": false
   },
   {
@@ -5974,5 +6193,5 @@
   "missing_rt": 125,
   "missing_sw": 165
  },
- "version": "2026-12-16-r120"
+ "version": "2026-12-16-r122"
 }
