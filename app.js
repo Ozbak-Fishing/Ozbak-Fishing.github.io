@@ -20,7 +20,7 @@ let state = null;
 let adminUnlocked = false; // true only when signed in AND verified as admin in Supabase (user_roles)
 let formPhoto = null;        // dataURL chosen/cropped in the admin form
 let tmpPhotoDataUrl = null;  // optional photo chosen in the Tmp form
-const APP_VERSION = 'r114'
+const APP_VERSION = 'r115'
 const DATA_DATE = '2026-12-15';   // shown in Admin summary; bump with data.json on each deploy
 let transferFromId = null;   // missing_qc fish id being transferred
 let editId = null;           // fish id being edited
@@ -2120,7 +2120,7 @@ async function makeCard(f) {
   const placeStr = [f.place, f.country].filter(Boolean).join(', ') || '—';
   const wtr = f.water ? (f.water.charAt(0).toUpperCase() + f.water.slice(1)) : '';
   const isWater = (wtr === 'Freshwater' || wtr === 'Saltwater');
-  const cells = [['DATE', dateStr], ['PLACE', placeStr], isWater ? ['WATER', wtr] : ['TYPE', f.category || '—'], ['FAMILY', f.family || '—']];
+  const cells = [['DATE', dateStr], ['REGION', placeStr], isWater ? ['WATER', wtr] : ['TYPE', f.category || '—'], ['FAMILY', f.family || '—']];
   cells.forEach((c, i) => {
     const cx = 48 + (i % 2) * ((W - 96) / 2), cy = 952 + Math.floor(i / 2) * 100;
     ctx.fillStyle = '#5A697D'; ctx.font = '700 27px Arial, sans-serif'; ctx.fillText(c[0], cx + 36, cy + 50);
