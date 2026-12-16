@@ -4216,8 +4216,8 @@
    "is_priority": false
   },
   {
-   "sw_code": "SWb 43",
-   "zone": "SWb",
+   "sw_code": "SWc 43",
+   "zone": "SWc",
    "scientific": "Gobiosoma ginsburgi",
    "name_fr": "",
    "name_en": "Seaboard Goby",
@@ -4762,8 +4762,8 @@
    "is_priority": false
   },
   {
-   "sw_code": "SWb 44",
-   "zone": "SWb",
+   "sw_code": "SWc 44",
+   "zone": "SWc",
    "scientific": "Menticirrhus littoralis",
    "name_fr": "Bourrugue du Golfe",
    "name_en": "Gulf Kingfish",
@@ -5252,8 +5252,8 @@
    "is_priority": false
   },
   {
-   "sw_code": "SWb 4",
-   "zone": "SWb",
+   "sw_code": "SWc 4",
+   "zone": "SWc",
    "scientific": "Archosargus probatocephalus",
    "name_fr": "Rondeau à tête de mouton",
    "name_en": "Sheepshead",
@@ -5266,8 +5266,8 @@
    "is_priority": false
   },
   {
-   "sw_code": "SWb 5",
-   "zone": "SWb",
+   "sw_code": "SWc 5",
+   "zone": "SWc",
    "scientific": "Astroscopus guttatus",
    "name_fr": "Uranoscope tacheté",
    "name_en": "Northern Stargazer",
@@ -5280,8 +5280,8 @@
    "is_priority": false
   },
   {
-   "sw_code": "SWb 6",
-   "zone": "SWb",
+   "sw_code": "SWc 6",
+   "zone": "SWc",
    "scientific": "Bairdiella chrysoura",
    "name_fr": "Acoupa argenté",
    "name_en": "Silver Perch",
@@ -5294,8 +5294,8 @@
    "is_priority": false
   },
   {
-   "sw_code": "SWb 7",
-   "zone": "SWb",
+   "sw_code": "SWc 7",
+   "zone": "SWc",
    "scientific": "Balistes capriscus",
    "name_fr": "Baliste cabri",
    "name_en": "Gray Triggerfish",
@@ -5308,8 +5308,8 @@
    "is_priority": false
   },
   {
-   "sw_code": "SWb 9",
-   "zone": "SWb",
+   "sw_code": "SWc 9",
+   "zone": "SWc",
    "scientific": "Carcharhinus obscurus",
    "name_fr": "Requin sombre",
    "name_en": "Dusky Shark",
@@ -5322,8 +5322,8 @@
    "is_priority": false
   },
   {
-   "sw_code": "SWb 10",
-   "zone": "SWb",
+   "sw_code": "SWc 10",
+   "zone": "SWc",
    "scientific": "Carcharhinus plumbeus",
    "name_fr": "Requin gris",
    "name_en": "Sandbar Shark",
@@ -5336,8 +5336,8 @@
    "is_priority": false
   },
   {
-   "sw_code": "SWb 11",
-   "zone": "SWb",
+   "sw_code": "SWc 11",
+   "zone": "SWc",
    "scientific": "Carcharias taurus",
    "name_fr": "Requin tigre des sables",
    "name_en": "Sand Tiger Shark",
@@ -5350,8 +5350,8 @@
    "is_priority": false
   },
   {
-   "sw_code": "SWb 12",
-   "zone": "SWb",
+   "sw_code": "SWc 12",
+   "zone": "SWc",
    "scientific": "Centropristis striata",
    "name_fr": "Bar noir",
    "name_en": "Black Sea Bass",
@@ -5364,8 +5364,8 @@
    "is_priority": false
   },
   {
-   "sw_code": "SWb 13",
-   "zone": "SWb",
+   "sw_code": "SWc 13",
+   "zone": "SWc",
    "scientific": "Chaetodipterus faber",
    "name_fr": "Spadefish de l'Atlantique",
    "name_en": "Spadefish",
@@ -5378,8 +5378,8 @@
    "is_priority": false
   },
   {
-   "sw_code": "SWb 14",
-   "zone": "SWb",
+   "sw_code": "SWc 14",
+   "zone": "SWc",
    "scientific": "Chilomycterus schoepfii",
    "name_fr": "Porc-épic rayé",
    "name_en": "Striped Burrfish",
@@ -5392,8 +5392,8 @@
    "is_priority": false
   },
   {
-   "sw_code": "SWb 15",
-   "zone": "SWb",
+   "sw_code": "SWc 15",
+   "zone": "SWc",
    "scientific": "Cynoscion regalis",
    "name_fr": "Acoupa royal",
    "name_en": "Weakfish",
@@ -5406,8 +5406,8 @@
    "is_priority": false
   },
   {
-   "sw_code": "SWb 18",
-   "zone": "SWb",
+   "sw_code": "SWc 18",
+   "zone": "SWc",
    "scientific": "Gobiesox strumosus",
    "name_fr": "Poisson-ventouse écuelle",
    "name_en": "Skilletfish",
@@ -5420,8 +5420,8 @@
    "is_priority": false
   },
   {
-   "sw_code": "SWb 19",
-   "zone": "SWb",
+   "sw_code": "SWc 19",
+   "zone": "SWc",
    "scientific": "Hypanus say",
    "name_fr": "Pastenague à nez obtus",
    "name_en": "Bluntnose Stingray",
@@ -5434,8 +5434,8 @@
    "is_priority": false
   },
   {
-   "sw_code": "SWb 20",
-   "zone": "SWb",
+   "sw_code": "SWc 20",
+   "zone": "SWc",
    "scientific": "Hypsoblennius hentz",
    "name_fr": "Blennie plumeuse",
    "name_en": "Feather Blenny",
@@ -5448,8 +5448,8 @@
    "is_priority": false
   },
   {
-   "sw_code": "SWb 21",
-   "zone": "SWb",
+   "sw_code": "SWc 21",
+   "zone": "SWc",
    "scientific": "Leiostomus xanthurus",
    "name_fr": "Spot",
    "name_en": "Spot",
@@ -5462,8 +5462,8 @@
    "is_priority": false
   },
   {
-   "sw_code": "SWb 22",
-   "zone": "SWb",
+   "sw_code": "SWc 22",
+   "zone": "SWc",
    "scientific": "Leucoraja erinacea",
    "name_fr": "Petite raie",
    "name_en": "Little Skate",
@@ -5476,8 +5476,8 @@
    "is_priority": false
   },
   {
-   "sw_code": "SWb 24",
-   "zone": "SWb",
+   "sw_code": "SWc 24",
+   "zone": "SWc",
    "scientific": "Menticirrhus americanus",
    "name_fr": "Kingfish du Sud",
    "name_en": "Southern Kingfish",
@@ -5490,8 +5490,8 @@
    "is_priority": false
   },
   {
-   "sw_code": "SWb 25",
-   "zone": "SWb",
+   "sw_code": "SWc 25",
+   "zone": "SWc",
    "scientific": "Menticirrhus saxatilis",
    "name_fr": "Kingfish du Nord",
    "name_en": "Northern Kingfish",
@@ -5504,8 +5504,8 @@
    "is_priority": false
   },
   {
-   "sw_code": "SWb 26",
-   "zone": "SWb",
+   "sw_code": "SWc 26",
+   "zone": "SWc",
    "scientific": "Micropogonias undulatus",
    "name_fr": "Croca de l'Atlantique",
    "name_en": "Atlantic Croaker",
@@ -5518,8 +5518,8 @@
    "is_priority": false
   },
   {
-   "sw_code": "SWb 27",
-   "zone": "SWb",
+   "sw_code": "SWc 27",
+   "zone": "SWc",
    "scientific": "Mustelus canis",
    "name_fr": "Émissole lisse",
    "name_en": "Dusky Smooth-hound",
@@ -5532,8 +5532,8 @@
    "is_priority": false
   },
   {
-   "sw_code": "SWb 28",
-   "zone": "SWb",
+   "sw_code": "SWc 28",
+   "zone": "SWc",
    "scientific": "Myliobatis freminvillei",
    "name_fr": "Raie aigle bullnose",
    "name_en": "Bullnose Eagle Ray",
@@ -5546,8 +5546,8 @@
    "is_priority": false
   },
   {
-   "sw_code": "SWb 29",
-   "zone": "SWb",
+   "sw_code": "SWc 29",
+   "zone": "SWc",
    "scientific": "Opsanus tau",
    "name_fr": "Poisson-crapaud huître",
    "name_en": "Oyster Toadfish",
@@ -5560,8 +5560,8 @@
    "is_priority": false
   },
   {
-   "sw_code": "SWb 30",
-   "zone": "SWb",
+   "sw_code": "SWc 30",
+   "zone": "SWc",
    "scientific": "Paralichthys dentatus",
    "name_fr": "Cardeau d'été (fluke)",
    "name_en": "Summer Flounder",
@@ -5574,8 +5574,8 @@
    "is_priority": false
   },
   {
-   "sw_code": "SWb 31",
-   "zone": "SWb",
+   "sw_code": "SWc 31",
+   "zone": "SWc",
    "scientific": "Pogonias cromis",
    "name_fr": "Tambour noir",
    "name_en": "Black Drum",
@@ -5588,8 +5588,8 @@
    "is_priority": false
   },
   {
-   "sw_code": "SWb 32",
-   "zone": "SWb",
+   "sw_code": "SWc 32",
+   "zone": "SWc",
    "scientific": "Pomatomus saltatrix",
    "name_fr": "Tassergal",
    "name_en": "Bluefish",
@@ -5602,8 +5602,8 @@
    "is_priority": false
   },
   {
-   "sw_code": "SWb 33",
-   "zone": "SWb",
+   "sw_code": "SWc 33",
+   "zone": "SWc",
    "scientific": "Prionotus carolinus",
    "name_fr": "Grondin de Caroline",
    "name_en": "Northern Searobin",
@@ -5616,8 +5616,8 @@
    "is_priority": false
   },
   {
-   "sw_code": "SWb 34",
-   "zone": "SWb",
+   "sw_code": "SWc 34",
+   "zone": "SWc",
    "scientific": "Prionotus evolans",
    "name_fr": "Grondin rayé",
    "name_en": "Striped Searobin",
@@ -5644,8 +5644,8 @@
    "is_priority": false
   },
   {
-   "sw_code": "SWb 35",
-   "zone": "SWb",
+   "sw_code": "SWc 35",
+   "zone": "SWc",
    "scientific": "Rhinoptera bonasus",
    "name_fr": "Raie museau de vache",
    "name_en": "Cownose Ray",
@@ -5658,8 +5658,8 @@
    "is_priority": false
   },
   {
-   "sw_code": "SWb 36",
-   "zone": "SWb",
+   "sw_code": "SWc 36",
+   "zone": "SWc",
    "scientific": "Rostroraja eglanteria",
    "name_fr": "Raie à nez clair",
    "name_en": "Clearnose Skate",
@@ -5672,8 +5672,8 @@
    "is_priority": false
   },
   {
-   "sw_code": "SWb 37",
-   "zone": "SWb",
+   "sw_code": "SWc 37",
+   "zone": "SWc",
    "scientific": "Seriola zonata",
    "name_fr": "Pilote rayé",
    "name_en": "Banded Rudderfish",
@@ -5686,8 +5686,8 @@
    "is_priority": false
   },
   {
-   "sw_code": "SWb 38",
-   "zone": "SWb",
+   "sw_code": "SWc 38",
+   "zone": "SWc",
    "scientific": "Sphoeroides maculatus",
    "name_fr": "Tétraodon du nord",
    "name_en": "Northern Puffer",
@@ -5700,8 +5700,8 @@
    "is_priority": false
   },
   {
-   "sw_code": "SWb 39",
-   "zone": "SWb",
+   "sw_code": "SWc 39",
+   "zone": "SWc",
    "scientific": "Stenotomus chrysops",
    "name_fr": "Porgy (scup)",
    "name_en": "Scup",
@@ -5714,8 +5714,8 @@
    "is_priority": false
   },
   {
-   "sw_code": "SWb 41",
-   "zone": "SWb",
+   "sw_code": "SWc 41",
+   "zone": "SWc",
    "scientific": "Tautoga onitis",
    "name_fr": "Tautog (blackfish)",
    "name_en": "Tautog",
@@ -5728,8 +5728,8 @@
    "is_priority": false
   },
   {
-   "sw_code": "SWc 1",
-   "zone": "SWc",
+   "sw_code": "SWb 1",
+   "zone": "SWb",
    "scientific": "Brosme brosme",
    "name_fr": "Brosme",
    "name_en": "Cusk",
@@ -5974,5 +5974,5 @@
   "missing_rt": 125,
   "missing_sw": 165
  },
- "version": "2026-12-16-r119"
+ "version": "2026-12-16-r120"
 }

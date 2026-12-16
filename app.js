@@ -20,7 +20,7 @@ let state = null;
 let adminUnlocked = false; // true only when signed in AND verified as admin in Supabase (user_roles)
 let formPhoto = null;        // dataURL chosen/cropped in the admin form
 let tmpPhotoDataUrl = null;  // optional photo chosen in the Tmp form
-const APP_VERSION = 'r119'
+const APP_VERSION = 'r120'
 const DATA_DATE = '2026-12-16';   // shown in Admin summary; bump with data.json on each deploy
 let transferFromId = null;   // missing_qc fish id being transferred
 let editId = null;           // fish id being edited
@@ -60,7 +60,7 @@ const T = {
     f_local: 'Local name (optional)', local_name: 'Local name',
     f_endemic: '★ Endemic species', endemic: 'Endemic', endemic_only: '★ Endemics only', unique_only: '◆ Uniques only', unique_region: 'Unique to the region',
     code_legend: 'Qc = Québec species (can be caught elsewhere) · Rt = road trip · V = travel · Tmp = temporary, information to validate · ★ = endemic',
-    code_legend_sw: 'SWa = St. Lawrence · SWb = Mid-Atlantic · SWc = New England / Gulf of Maine · SWd = Southeastern United States · Qc/Rt = freshwater species also present in saltwater · ★ = endemic',
+    code_legend_sw: 'SWa = St. Lawrence · SWb = New England / Gulf of Maine · SWc = Mid-Atlantic · SWd = Southeastern United States · Qc/Rt = freshwater species also present in saltwater · ★ = endemic',
     sw_regions_label: 'Saltwater regions', sw_regions_save: 'Save saltwater regions',
     tmp_to_validate: 'Information to validate', miss_tmp: 'Temporary', miss_v: 'Travel', edit_btn: 'Edit', local_save: 'Save local name', tmp_convert: 'Convert',
     adm_todo: 'To handle', adm_fish: 'Fish', adm_tmp: 'Temporary Missing', adm_data: 'Data', adm_settings: 'Settings', adm_security: 'Security', adm_trash: 'Trash', trash_text: 'Deleted in the last 30 days. Restorable in one tap; after 30 days, erased for good automatically.', trash_empty: 'Trash is empty.', trash_restore: 'Restore', trash_erase: 'Erase', trash_left: 'days left', adm_show: 'Show', adm_hide: 'Hide',
@@ -178,7 +178,7 @@ const T = {
     f_local: 'Nom local (optionnel)', local_name: 'Nom local',
     f_endemic: '★ Espèce endémique', endemic: 'Endémique', endemic_only: '★ Endémiques seulement', unique_only: '◆ Uniques seulement', unique_region: 'Unique à la région',
     code_legend: 'Qc = espèce du Québec (peut être prise ailleurs) · Rt = road trip · V = voyage · Tmp = temporaire, information à valider · ★ = endémique',
-    code_legend_sw: 'SWa = Saint-Laurent · SWb = Médio-Atlantique · SWc = Nouvelle-Angleterre / golfe du Maine · SWd = Sud-Est des États-Unis · Qc/Rt = espèces d’eau douce aussi présentes en eau salée · ★ = endémique',
+    code_legend_sw: 'SWa = Saint-Laurent · SWb = Nouvelle-Angleterre / golfe du Maine · SWc = Médio-Atlantique · SWd = Sud-Est des États-Unis · Qc/Rt = espèces d’eau douce aussi présentes en eau salée · ★ = endémique',
     sw_regions_label: 'Régions eau salée', sw_regions_save: 'Enregistrer les régions eau salée',
     tmp_to_validate: 'Information à valider', miss_tmp: 'Temporaire', miss_v: 'Voyage', edit_btn: 'Modifier', local_save: 'Enregistrer le nom local', tmp_convert: 'Convertir',
     adm_health: 'Santé des données', health_ok: 'Tout est beau — rien à corriger.', health_no_photo: 'Prises sans photo', health_no_inat: 'Prises sans lien iNaturalist', health_no_date: 'Prises sans date', health_no_family: 'Poissons sans famille', health_no_drawing: 'Fiches Manquants sans dessin', health_dup_sci: 'Noms scientifiques en double', health_dup_num: 'Numéros de capture en double', health_inat_check: 'Vérifier les liens iNaturalist', health_inat_checking: 'Vérification…', health_inat_ok: 'Liens iNaturalist : tout est beau', health_inat_bad: 'Liens iNaturalist à vérifier',
@@ -1032,12 +1032,12 @@ const mirrorsAll = () => missingUnified().filter(isMirror);
 const missingSaltwater = () => missingSwAll().concat(mirrorsAll());
 const saltRegions = (f) => (f.gallery === 'missing_sw' ? (f.regions || []) : (f.sw_regions || []));
 /* Presence zones are DERIVED from saltwater regions (multi-zone); the
-   code never changes — Gulf Stream orphans stay SWd, present SWb+SWd. */
-const SW_REGION_ZONE = { 'Québec': 'SWa', 'Maine': 'SWc', 'New York': 'SWb', 'New Jersey': 'SWb', 'Pennsylvanie (tidal)': 'SWb', 'Virginie': 'SWb', 'Caroline du Nord': 'SWd', 'Floride': 'SWd' };
+   code never changes — Gulf Stream orphans stay SWd, present SWc+SWd. */
+const SW_REGION_ZONE = { 'Québec': 'SWa', 'Maine': 'SWb', 'New York': 'SWc', 'New Jersey': 'SWc', 'Pennsylvanie (tidal)': 'SWc', 'Virginie': 'SWc', 'Caroline du Nord': 'SWd', 'Floride': 'SWd' };
 const SW_ZONES = ['SWa', 'SWb', 'SWc', 'SWd'];
 const SW_ZONE_LABEL = {
-  en: { SWa: 'St. Lawrence', SWb: 'Mid-Atlantic', SWc: 'New England / Gulf of Maine', SWd: 'Southeastern United States' },
-  fr: { SWa: 'Saint-Laurent', SWb: 'Médio-Atlantique', SWc: 'Nouvelle-Angleterre / golfe du Maine', SWd: 'Sud-Est des États-Unis' }
+  en: { SWa: 'St. Lawrence', SWb: 'New England / Gulf of Maine', SWc: 'Mid-Atlantic', SWd: 'Southeastern United States' },
+  fr: { SWa: 'Saint-Laurent', SWb: 'Nouvelle-Angleterre / golfe du Maine', SWc: 'Médio-Atlantique', SWd: 'Sud-Est des États-Unis' }
 };
 const zoneLabel = (z) => z + ' — ' + ((SW_ZONE_LABEL[lang] || SW_ZONE_LABEL.en)[z] || z);
 const presenceZones = (f) => SW_ZONES.filter((z) => saltRegions(f).some((r) => SW_REGION_ZONE[r] === z));
