@@ -350,3 +350,29 @@ html[data-theme="dark"] .car-card,html[data-theme="dark"] .car-body .primary{col
 .gs-chips{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 2px}.gs-chip{border:2px solid #004393;background:#eef2f7;color:#004393;border-radius:999px;padding:5px 16px;font-weight:700;cursor:pointer}.gs-chip.on{background:#004393;color:#fff}
 
 .gs-hit mark{background:#ffe58a;color:inherit;border-radius:3px;padding:0 1px}
+
+/* ----- Missing Saltwater (r117): turquoise SW badges + dropdowns ----- */
+.badge.sw{background:#0e9594}
+.count.sw{background:#dff5f4;color:#0b6b6a}
+.rowcard .right .num.sw{color:#0e9594}
+.drop{position:relative;display:inline-block}
+.drop-menu{display:none;position:absolute;top:calc(100% + 6px);left:0;z-index:70;min-width:240px;
+  background:var(--card);border:1px solid var(--border);border-radius:12px;padding:6px;
+  box-shadow:0 8px 24px rgba(0,0,0,.18);text-align:left}
+.drop.open .drop-menu{display:block}
+@media(hover:hover) and (min-width:761px){.drop:hover .drop-menu{display:block}}
+.drop-menu a{display:block;text-decoration:none;color:var(--text);font-weight:600;
+  padding:10px 12px;border-radius:8px;white-space:nowrap}
+.drop-menu a:hover{background:var(--blue-pale)}
+.drop-menu a.active{background:var(--blue);color:#fff}
+.nav-drop .drop-btn{background:none;border:0;color:var(--text);padding:8px 12px;border-radius:999px;
+  font-weight:600;font-size:.95rem;cursor:pointer;font:inherit}
+.nav-drop .drop-btn:hover{background:var(--blue-pale)}
+.nav-drop .drop-btn.active{background:var(--blue);color:#fff}
+.pill-drop .drop-btn{border:2px solid var(--blue);cursor:pointer;font:inherit}
+.pill-drop .drop-menu{left:50%;transform:translateX(-50%)}
+@media(max-width:760px){
+  .nav-drop{display:block}
+  .nav-drop .drop-btn{display:block;width:100%;text-align:left}
+  .nav-drop .drop-menu{position:static;box-shadow:none;border:0;padding:0 0 0 14px;min-width:0}
+}

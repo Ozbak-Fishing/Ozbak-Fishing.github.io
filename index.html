@@ -23,7 +23,13 @@
     <a href="#" data-nav="main" data-i18n="nav_main">Main species</a>
     <a href="#" data-nav="subspecies" data-i18n="nav_sub">Subspecies and variants</a>
     <a href="#" data-nav="hybrids" data-i18n="nav_hyb">Hybrids</a>
-    <a href="#" data-nav="missing" data-i18n="nav_missing">Missing QC</a>
+    <span class="drop nav-drop">
+      <button type="button" class="drop-btn" id="missingNavBtn" aria-haspopup="true" aria-expanded="false">Missing ▾</button>
+      <span class="drop-menu">
+        <a href="#" data-nav="missing" id="missingNavFw">Missing Freshwater</a>
+        <a href="#" data-nav="missing_sw" id="missingNavSw">Missing Saltwater</a>
+      </span>
+    </span>
     <a href="#" data-nav="admin"><span data-i18n="nav_admin">Admin</span><span id="adminBadge" class="admin-badge" hidden></span></a>
     <button id="themeToggle" class="langbtn" title="Dark mode / Mode sombre" aria-label="Dark mode / Mode sombre">🌙</button>
     <button id="langToggle" class="langbtn" title="Switch language / Changer de langue">FR</button>

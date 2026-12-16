@@ -20,7 +20,7 @@ let state = null;
 let adminUnlocked = false; // true only when signed in AND verified as admin in Supabase (user_roles)
 let formPhoto = null;        // dataURL chosen/cropped in the admin form
 let tmpPhotoDataUrl = null;  // optional photo chosen in the Tmp form
-const APP_VERSION = 'r116'
+const APP_VERSION = 'r117'
 const DATA_DATE = '2026-12-16';   // shown in Admin summary; bump with data.json on each deploy
 let transferFromId = null;   // missing_qc fish id being transferred
 let editId = null;           // fish id being edited
@@ -30,7 +30,7 @@ let pendingEditId = null;    // fish to load when Admin opens (popup Edit button
 const T = {
   en: {
     nav_home: 'Home', nav_main: 'Main species', nav_sub: 'Subspecies and variants', nav_hyb: 'Hybrids',
-    nav_missing: 'Missing', nav_admin: 'Admin',
+    nav_missing: 'Missing', nav_missing_fw: 'Missing Freshwater', nav_missing_sw: 'Missing Saltwater', fw_label: 'Freshwater', sw_label: 'Saltwater', nav_admin: 'Admin',
     footer_text: 'Ozbak — Lifelist · Catch & release',
     hero_title: 'Ozbak — Lifelist',
     hero_intro: "I'm Ozbak, a lifelister from Montréal (Anjou), Québec. I fish from shore, almost always catch & release, and I keep track of every species I catch.",
@@ -39,7 +39,7 @@ const T = {
     follow: 'Follow me',
     qr_caption: 'Scan to see my lifelist',
     galleries: 'Galleries', latest_title: 'Latest catches',
-    prio_title_qc: '★ Québec priorities', prio_title_voy: '★ Travel priorities', prio_add: '☆ Make priority', prio_remove: '★ Remove from priorities',
+    prio_title_qc: '★ Québec priorities', prio_title_voy: '★ Travel priorities', prio_title_sw: '★ Saltwater priorities', prio_add: '☆ Make priority', prio_remove: '★ Remove from priorities',
     prio_full: 'You already have 5 priority quests — remove one first.',
     stats: 'Statistics',
     stat_year: 'By year', stat_place: 'By country / region', stat_water: 'Freshwater vs Saltwater', stat_family: 'By family',
@@ -56,10 +56,12 @@ const T = {
     goal_qc_target: 'Québec goal', goals_note: 'Both counts are automatic: the lifelist count is your main species caught, and the Québec count is the goal minus your remaining Missing QC quests.',
     goals_saved: 'Goals saved — they will apply on all your devices.', save_btn: 'Save',
     search_ph: 'Search a species…',
-    all_families: 'All families', all_types: 'All types', all_codes: 'All codes', all_countries: 'All countries', all_places: 'All regions', all_years: 'All years',
+    all_families: 'All families', all_types: 'All types', all_codes: 'All codes', all_zones: 'All zones', zone_label: 'Zone', all_countries: 'All countries', all_places: 'All regions', all_years: 'All years',
     f_local: 'Local name (optional)', local_name: 'Local name',
     f_endemic: '★ Endemic species', endemic: 'Endemic', endemic_only: '★ Endemics only', unique_only: '◆ Uniques only', unique_region: 'Unique to the region',
     code_legend: 'Qc = Québec species (can be caught elsewhere) · Rt = road trip · V = travel · Tmp = temporary, information to validate · ★ = endemic',
+    code_legend_sw: 'SWa = St. Lawrence · SWb = Mid-Atlantic · SWc = New England / Gulf of Maine · SWd = Southeastern United States · Qc/Rt = freshwater species also present in saltwater · ★ = endemic',
+    sw_regions_label: 'Saltwater regions', sw_regions_save: 'Save saltwater regions',
     tmp_to_validate: 'Information to validate', miss_tmp: 'Temporary', miss_v: 'Travel', edit_btn: 'Edit', local_save: 'Save local name', tmp_convert: 'Convert',
     adm_todo: 'To handle', adm_fish: 'Fish', adm_tmp: 'Temporary Missing', adm_data: 'Data', adm_settings: 'Settings', adm_security: 'Security', adm_trash: 'Trash', trash_text: 'Deleted in the last 30 days. Restorable in one tap; after 30 days, erased for good automatically.', trash_empty: 'Trash is empty.', trash_restore: 'Restore', trash_erase: 'Erase', trash_left: 'days left', adm_show: 'Show', adm_hide: 'Hide',
     adm_backup: 'Backup', adm_visits: 'Visits', adm_todo_count: 'To handle',
@@ -79,7 +81,8 @@ const T = {
     gal_main_d: 'My main collection of caught fish species.',
     gal_sub_d: 'Subspecies and variants I have caught.',
     gal_hyb_d: 'Hybrids I have caught.',
-    gal_missing_d: 'Fish I have not caught yet — in Québec and on road trips. This page is freshwater only — I also hunt saltwater species.',
+    gal_missing_d: 'Freshwater fish I have not caught yet — in Québec and on road trips.',
+    gal_missing_sw_d: 'Saltwater fish I have not caught yet — from the St. Lawrence to Florida.',
     miss_qc: 'Québec', miss_rt: 'Road trip', all_regions: 'All regions', regions: 'Regions',
     transfer: 'Transfer (I caught it!)',
     admin_title: 'Admin',
@@ -91,7 +94,7 @@ const T = {
     sync_status: 'Sync status', synchronized: 'Synchronized', pending_sync: 'Pending', sync_offline: 'Offline',
     data_control: 'Data control (sync)', sync_blocked: 'Sync blocked', sync_wifi: 'Wi-Fi only', sync_both: 'Wi-Fi + mobile data',
     sync_now: 'Sync now', backup_btn: '⬇ Full backup (ZIP: data + photos)', backup_running: 'Preparing backup…',
-    offline_title: 'Offline cache', offline_text: 'Tick your lifelist and/or every region on your route, then one download prepares everything. Species shared by several regions are downloaded only once.', offline_lifelist: 'My lifelist (3 galleries)',
+    offline_title: 'Offline cache', offline_text: 'Tick your lifelist, the freshwater regions and/or the saltwater zones (SWa–SWd) on your route, then one download prepares everything. Species shared by several regions or zones are downloaded only once.', offline_lifelist: 'My lifelist (3 galleries)',
     offline_prepare: 'Prepare the selection', offline_remove: 'Remove the selection', offline_none: 'No region prepared on this device yet.',
     offline_ready: 'Ready', offline_downloading: 'Downloading… {done}/{total} images', offline_done: 'Done: {n} images ready ({mb} MB) for {regions}.',
     offline_removed: 'Removed from this device: {regions}.', offline_select: 'Tick at least one box first.', offline_unsupported: 'Offline cache is not available in this browser.', offline_images: 'images',
@@ -145,7 +148,7 @@ const T = {
   },
   fr: {
     nav_home: 'Accueil', nav_main: 'Espèces principales', nav_sub: 'Sous-espèces et variants', nav_hyb: 'Hybrides',
-    nav_missing: 'Manquants', nav_admin: 'Admin',
+    nav_missing: 'Manquants', nav_missing_fw: 'Manquants eau douce', nav_missing_sw: 'Manquants eau salée', fw_label: 'Eau douce', sw_label: 'Eau salée', nav_admin: 'Admin',
     footer_text: 'Ozbak — Lifelist · Remise à l’eau',
     hero_title: 'Ozbak — Lifelist',
     hero_intro: "Je suis Ozbak, un lifelister de Montréal (Anjou), au Québec. Je pêche du bord, presque toujours en remise à l'eau, et je note chaque espèce que je capture.",
@@ -154,7 +157,7 @@ const T = {
     follow: 'Suivez-moi',
     qr_caption: 'Scanne pour voir ma lifelist',
     galleries: 'Galeries', latest_title: 'Dernières prises',
-    prio_title_qc: '★ Priorités Québec', prio_title_voy: '★ Priorités Voyages', prio_add: '☆ Mettre en prioritaire', prio_remove: '★ Retirer des prioritaires',
+    prio_title_qc: '★ Priorités Québec', prio_title_voy: '★ Priorités Voyages', prio_title_sw: '★ Priorités Saltwater', prio_add: '☆ Mettre en prioritaire', prio_remove: '★ Retirer des prioritaires',
     prio_full: 'Tu as déjà 5 quêtes prioritaires — retire-en une d\'abord.',
     stats: 'Statistiques',
     stat_year: 'Par année', stat_place: 'Par pays / région', stat_water: 'Eau douce vs eau salée', stat_family: 'Par famille',
@@ -171,10 +174,12 @@ const T = {
     goal_qc_target: 'Objectif Québec', goals_note: 'Les deux nombres sont automatiques : celui de la lifelist, ce sont tes espèces principales prises ; celui du Québec, c\'est l\'objectif moins tes quêtes Missing QC restantes.',
     goals_saved: 'Objectifs enregistrés — ils s\'appliqueront sur tous tes appareils.', save_btn: 'Enregistrer',
     search_ph: 'Rechercher une espèce…',
-    all_families: 'Toutes les familles', all_types: 'Tous types', all_codes: 'Tous les codes', all_countries: 'Tous les pays', all_places: 'Toutes les régions', all_years: 'Toutes les années',
+    all_families: 'Toutes les familles', all_types: 'Tous types', all_codes: 'Tous les codes', all_zones: 'Toutes les zones', zone_label: 'Zone', all_countries: 'Tous les pays', all_places: 'Toutes les régions', all_years: 'Toutes les années',
     f_local: 'Nom local (optionnel)', local_name: 'Nom local',
     f_endemic: '★ Espèce endémique', endemic: 'Endémique', endemic_only: '★ Endémiques seulement', unique_only: '◆ Uniques seulement', unique_region: 'Unique à la région',
     code_legend: 'Qc = espèce du Québec (peut être prise ailleurs) · Rt = road trip · V = voyage · Tmp = temporaire, information à valider · ★ = endémique',
+    code_legend_sw: 'SWa = Saint-Laurent · SWb = Médio-Atlantique · SWc = Nouvelle-Angleterre / golfe du Maine · SWd = Sud-Est des États-Unis · Qc/Rt = espèces d’eau douce aussi présentes en eau salée · ★ = endémique',
+    sw_regions_label: 'Régions eau salée', sw_regions_save: 'Enregistrer les régions eau salée',
     tmp_to_validate: 'Information à valider', miss_tmp: 'Temporaire', miss_v: 'Voyage', edit_btn: 'Modifier', local_save: 'Enregistrer le nom local', tmp_convert: 'Convertir',
     adm_health: 'Santé des données', health_ok: 'Tout est beau — rien à corriger.', health_no_photo: 'Prises sans photo', health_no_inat: 'Prises sans lien iNaturalist', health_no_date: 'Prises sans date', health_no_family: 'Poissons sans famille', health_no_drawing: 'Fiches Manquants sans dessin', health_dup_sci: 'Noms scientifiques en double', health_dup_num: 'Numéros de capture en double', health_inat_check: 'Vérifier les liens iNaturalist', health_inat_checking: 'Vérification…', health_inat_ok: 'Liens iNaturalist : tout est beau', health_inat_bad: 'Liens iNaturalist à vérifier',
     adm_todo: 'À traiter', adm_fish: 'Poisson', adm_tmp: 'Missing temporaire', adm_data: 'Données', adm_settings: 'Réglages', adm_security: 'Sécurité', adm_trash: 'Corbeille', trash_text: 'Supprimés depuis moins de 30 jours. Restaurables en un tap ; après 30 jours, effacés pour de vrai automatiquement.', trash_empty: 'La corbeille est vide.', trash_restore: 'Restaurer', trash_erase: 'Effacer', trash_left: 'jours restants', adm_show: 'Show', adm_hide: 'Hide',
@@ -195,7 +200,8 @@ const T = {
     gal_main_d: 'Ma collection principale d’espèces de poissons capturées.',
     gal_sub_d: 'Sous-espèces et variants que j’ai capturés.',
     gal_hyb_d: 'Hybrides que j’ai capturés.',
-    gal_missing_d: 'Les poissons que je n’ai pas encore capturés — au Québec et en road trip. Cette page est réservée à l’eau douce — je cherche aussi des espèces d’eau salée.',
+    gal_missing_d: 'Les poissons d’eau douce que je n’ai pas encore capturés — au Québec et en road trip.',
+    gal_missing_sw_d: 'Les poissons d’eau salée que je n’ai pas encore capturés — du Saint-Laurent à la Floride.',
     miss_qc: 'Québec', miss_rt: 'Road trip', all_regions: 'Toutes les régions', regions: 'Régions',
     transfer: 'Transférer (je l’ai pris !)',
     admin_title: 'Admin',
@@ -207,7 +213,7 @@ const T = {
     sync_status: 'État de la synchro', synchronized: 'Synchronisé', pending_sync: 'En attente', sync_offline: 'Hors ligne',
     data_control: 'Contrôle des données (synchro)', sync_blocked: 'Synchro bloquée', sync_wifi: 'Wi-Fi seulement', sync_both: 'Wi-Fi + données mobiles',
     sync_now: 'Synchroniser', backup_btn: '⬇ Sauvegarde complète (ZIP : données + photos)', backup_running: 'Préparation de la sauvegarde…',
-    offline_title: 'Cache hors ligne', offline_text: 'Coche ta lifelist et/ou toutes les régions sur ta route, puis un seul téléchargement prépare tout. Les espèces communes à plusieurs régions ne sont téléchargées qu’une fois.', offline_lifelist: 'Ma lifelist (3 galeries)',
+    offline_title: 'Cache hors ligne', offline_text: 'Coche ta lifelist, les régions d’eau douce et/ou les zones d’eau salée (SWa–SWd) sur ta route, puis un seul téléchargement prépare tout. Les espèces communes à plusieurs régions ou zones ne sont téléchargées qu’une fois.', offline_lifelist: 'Ma lifelist (3 galeries)',
     offline_prepare: 'Préparer la sélection', offline_remove: 'Retirer la sélection', offline_none: 'Aucune région préparée sur cet appareil pour l’instant.',
     offline_ready: 'Prêt', offline_downloading: 'Téléchargement… {done}/{total} images', offline_done: 'Terminé : {n} images prêtes ({mb} Mo) pour {regions}.',
     offline_removed: 'Retiré de cet appareil : {regions}.', offline_select: 'Coche au moins une case d’abord.', offline_unsupported: 'Le cache hors ligne n’est pas disponible dans ce navigateur.', offline_images: 'images',
@@ -360,7 +366,8 @@ function mapMissingRow(r) {
     name_en: r.english_name || '', name_fr: m ? String(r.french_name).slice(m[0].length) : (r.french_name || ''), local: r.local_name || '',
     scientific: r.scientific_name || '', family: r.family || '', date: '', country: countries[0] || '', countries, place: '',
     notes: r.notes || '', photo: r.image_url || null, inaturalist: '', status: 'missing', priority: !!r.is_priority,
-    suggested_place: '', when: '', regions
+    suggested_place: '', when: '', regions,
+    sw_regions: r.sw_regions ? String(r.sw_regions).split(',').map((x) => x.trim()).filter(Boolean) : []
   };
 }
 /* Road-trip missing species (table missing_rt): same shape as a QC quest,
@@ -375,7 +382,23 @@ function mapMissingRtRow(r) {
     name_en: r.name_en || '', name_fr: r.name_fr || '', local: r.local_name || '',
     scientific: r.scientific_name || '', family: r.family || '', date: '', country: countries[0] || '', countries, place: '',
     notes: r.notes || '', photo: r.photo || null, inaturalist: '', status: 'missing', priority: !!r.is_priority,
-    suggested_place: '', when: '', endemic: !!r.is_endemic, regions
+    suggested_place: '', when: '', endemic: !!r.is_endemic, regions,
+    sw_regions: r.sw_regions ? String(r.sw_regions).split(',').map((x) => x.trim()).filter(Boolean) : []
+  };
+}
+/* Saltwater missing species (table missing_sw): gallery 'missing_sw',
+   quest carries the full SW code (« SWa 44 »), zone its origin zone.
+   regions = saltwater regions of presence. Qc/Rt mirrors are NOT here:
+   they stay their single freshwater fiche carrying sw_regions. */
+function mapMissingSwRow(r) {
+  const regions = r.regions ? String(r.regions).split(',').map((x) => x.trim()).filter(Boolean) : [];
+  const countries = countriesFor(regions);
+  return {
+    id: 'dbsw-' + r.id, dbId: r.id, num: null, quest: String(r.sw_code || ''), gallery: 'missing_sw', category: 'Saltwater', water: 'Saltwater',
+    name_en: r.name_en || '', name_fr: r.name_fr || '', local: r.local_name || '',
+    scientific: r.scientific_name || '', family: r.family || '', date: '', country: countries[0] || '', countries, place: '',
+    notes: r.notes || '', photo: r.photo || null, inaturalist: '', status: 'missing', priority: !!r.is_priority,
+    suggested_place: '', when: '', endemic: !!r.is_endemic, regions, sw_regions: regions, zone: r.zone || ''
   };
 }
 function mapMissingVRow(r) {
@@ -442,6 +465,8 @@ async function fetchLiveDataset() {
   try { tmp = await sbGet('/rest/v1/missing_tmp?select=*'); } catch (e) { tmp = []; }
   let vv = [];
   try { vv = await sbGet('/rest/v1/missing_v?select=*'); } catch (e) { vv = []; }
+  let sw = [];
+  try { sw = await sbGet('/rest/v1/missing_sw?select=*'); } catch (e) { sw = []; }
   try {
     const meta = await sbGet('/rest/v1/app_meta?select=*');
     const row = (meta || []).find((m) => m.key === 'last_backup');
@@ -481,7 +506,7 @@ async function fetchLiveDataset() {
     const vs = await sbGet('/rest/v1/visit_stats?select=total&id=eq.1');
     if (Array.isArray(vs) && vs[0] && typeof vs[0].total === 'number') state.visits = vs[0].total;
   } catch (e) { /* counter stays as-is */ }
-  return { fish: species.map(mapSpeciesRow).concat((pend || []).map(mapPendingRow)).concat(missing.map(mapMissingRow)).concat(rt.map(mapMissingRtRow)).concat(vv.map(mapMissingVRow)).concat(tmp.map(mapMissingTmpRow)) };
+  return { fish: species.map(mapSpeciesRow).concat((pend || []).map(mapPendingRow)).concat(missing.map(mapMissingRow)).concat(rt.map(mapMissingRtRow)).concat(vv.map(mapMissingVRow)).concat(tmp.map(mapMissingTmpRow)).concat(sw.map(mapMissingSwRow)) };
 }
 
 /* ----- visitor counter (one counted visit per device per day) -----
@@ -713,7 +738,7 @@ async function executeOp(op) {
     /* Priority star: QC quests patch missing_species, road-trip quests
        patch missing_rt. Ops queued before this change carry no gallery
        and default to missing_species (backward compatible). */
-    await sbWrite('PATCH', '/rest/v1/' + (op.gallery === 'missing_rt' ? 'missing_rt' : op.gallery === 'missing_v' ? 'missing_v' : 'missing_species') + '?id=eq.' + op.dbId, { is_priority: op.value });
+    await sbWrite('PATCH', '/rest/v1/' + (op.gallery === 'missing_rt' ? 'missing_rt' : op.gallery === 'missing_v' ? 'missing_v' : op.gallery === 'missing_sw' ? 'missing_sw' : 'missing_species') + '?id=eq.' + op.dbId, { is_priority: op.value });
   } else if (op.kind === 'patchNum') {
     await sbWrite('PATCH', '/rest/v1/species?id=eq.' + op.dbId, { capture_number: op.num });
   } else if (op.kind === 'insertPending') {
@@ -786,6 +811,11 @@ async function executeOp(op) {
     if (op.tmpDbId) await sbWrite('DELETE', '/rest/v1/missing_tmp?id=eq.' + op.tmpDbId, null);
   } else if (op.kind === 'localName') {
     await sbWrite('PATCH', '/rest/v1/' + op.table + '?id=eq.' + op.dbId, { local_name: op.value || null });
+  } else if (op.kind === 'swRegions') {
+    /* Saltwater regions edit: mirrors patch sw_regions on their single
+       freshwater fiche; SW fiches patch their regions column. */
+    const patch = {}; patch[op.column || 'sw_regions'] = op.value || null;
+    await sbWrite('PATCH', '/rest/v1/' + op.table + '?id=eq.' + op.dbId, patch);
   } else if (op.kind === 'deleteTmp') {
     await sbWrite('DELETE', '/rest/v1/missing_tmp?id=eq.' + op.dbId, null);
   } else if (op.kind === 'trashDelete') {
@@ -866,9 +896,9 @@ async function refreshDataset() {
   /* A missing fish whose transfer is still queued must not resurrect from
      the live copy while its delete waits to sync (QC and Rt alike: the
      transfer op carries the source table in transferTable). */
-  const pendingTransfers = new Set(state.outbox.filter((o) => o.transferDbId).map((o) => String(o.transferDbId)));
+  const pendingTransfers = new Set(state.outbox.filter((o) => o.transferDbId).map((o) => (o.transferTable || 'missing_species') + ':' + String(o.transferDbId)));
   const pendingTmpDeletes = new Set(state.outbox.filter((o) => o.kind === 'deleteTmp' || (o.kind === 'trashDelete' && o.table === 'missing_tmp')).map((o) => String(o.dbId)));
-  state.fish = live.fish.filter((f) => !pendingDeletes.has(f.dbId) && !(f.status === 'pending' && pendingPendingDeletes.has(f.dbId)) && !(f.status === 'missing' && pendingTransfers.has(String(f.dbId))) && !(f.gallery === 'missing_tmp' && pendingTmpDeletes.has(String(f.dbId)))).concat(unsynced);
+  state.fish = live.fish.filter((f) => !pendingDeletes.has(f.dbId) && !(f.status === 'pending' && pendingPendingDeletes.has(f.dbId)) && !(f.status === 'missing' && pendingTransfers.has(tableForGallery(f.gallery) + ':' + String(f.dbId))) && !(f.gallery === 'missing_tmp' && pendingTmpDeletes.has(String(f.dbId)))).concat(unsynced);
   state.dataSource = 'live';
   /* The shared backup marker wins when it is the newest: one backup on any
      device clears the reminder dot on every device. */
@@ -908,7 +938,8 @@ function seedFromData(data) {
       gallery: 'missing', category: 'Freshwater', water: 'Freshwater', name_en: x.name_en || '', name_fr: x.name_fr || '', local: x.local || '',
       scientific: x.scientific || '', family: x.family || '', date: '', country: countries[0] || '', countries, place: '',
       notes: x.notes || '', photo: x.photo || null, inaturalist: '', status: 'missing', priority: !!x.priority,
-      suggested_place: x.suggested_place || '', when: x.when || '', regions
+      suggested_place: x.suggested_place || '', when: x.when || '', regions,
+      sw_regions: x.sw_regions ? String(x.sw_regions).split(',').map((r) => r.trim()).filter(Boolean) : []
     });
   });
   /* Road-trip missing species (data.json missing_rt): same shape as a QC
@@ -922,7 +953,21 @@ function seedFromData(data) {
       gallery: 'missing_rt', category: 'Freshwater', water: 'Freshwater', name_en: x.name_en || '', name_fr: x.name_fr || '', local: x.local || '',
       scientific: x.scientific || '', family: x.family || '', date: '', country: countries[0] || '', countries, place: '',
       notes: x.notes || '', photo: x.photo || null, inaturalist: '', status: 'missing', priority: !!x.is_priority,
-      suggested_place: '', when: '', endemic: !!x.endemic, regions
+      suggested_place: '', when: '', endemic: !!x.endemic, regions,
+      sw_regions: x.sw_regions ? String(x.sw_regions).split(',').map((r) => r.trim()).filter(Boolean) : []
+    });
+  });
+  /* Saltwater missing species (data.json missing_sw): gallery
+     'missing_sw', quest = full SW code, mystery fish until drawings. */
+  (data.missing_sw || []).forEach((x, i) => {
+    const regions = Array.isArray(x.regions) ? x.regions : (x.regions ? String(x.regions).split(',').map((r) => r.trim()).filter(Boolean) : []);
+    const countries = countriesFor(regions);
+    fish.push({
+      id: 'missing-sw-' + i + '-' + slug(x.scientific), dbId: null, num: null, quest: String(x.sw_code || ''),
+      gallery: 'missing_sw', category: 'Saltwater', water: 'Saltwater', name_en: x.name_en || '', name_fr: x.name_fr || '', local: x.local || '',
+      scientific: x.scientific || '', family: x.family || '', date: '', country: countries[0] || '', countries, place: '',
+      notes: x.notes || '', photo: x.photo || null, inaturalist: '', status: 'missing', priority: !!x.is_priority,
+      suggested_place: '', when: '', endemic: !!x.endemic, regions, sw_regions: regions, zone: x.zone || ''
     });
   });
   return { fish };
@@ -977,22 +1022,62 @@ const missingVAll = () => state.fish.filter((f) => f.gallery === 'missing_v' && 
 /* The unified Missing gallery: QC quests + road-trip species + temporary
    Tmp fiches (outside the Qc/Rt counters). */
 const missingUnified = () => missingAll().concat(missingRtAll()).concat(missingVAll()).concat(missingTmpAll());
+/* Saltwater: 165 SW fiches + 27 Qc/Rt mirrors. A mirror is the SAME
+   single freshwater fiche (carrying sw_regions) shown in both
+   galleries — never a second object, so no false duplicate in Santé,
+   one priority star, one transfer, once in global search (Missing FW). */
+const missingSwAll = () => state.fish.filter((f) => f.gallery === 'missing_sw' && f.status === 'missing');
+const isMirror = (f) => f.status === 'missing' && f.gallery !== 'missing_sw' && (f.sw_regions || []).length > 0;
+const mirrorsAll = () => missingUnified().filter(isMirror);
+const missingSaltwater = () => missingSwAll().concat(mirrorsAll());
+const saltRegions = (f) => (f.gallery === 'missing_sw' ? (f.regions || []) : (f.sw_regions || []));
+/* Presence zones are DERIVED from saltwater regions (multi-zone); the
+   code never changes — Gulf Stream orphans stay SWd, present SWb+SWd. */
+const SW_REGION_ZONE = { 'Québec': 'SWa', 'Maine': 'SWc', 'New York': 'SWb', 'New Jersey': 'SWb', 'Pennsylvanie (tidal)': 'SWb', 'Virginie': 'SWb', 'Caroline du Nord': 'SWd', 'Floride': 'SWd' };
+const SW_ZONES = ['SWa', 'SWb', 'SWc', 'SWd'];
+const SW_ZONE_LABEL = {
+  en: { SWa: 'St. Lawrence', SWb: 'Mid-Atlantic', SWc: 'New England / Gulf of Maine', SWd: 'Southeastern United States' },
+  fr: { SWa: 'Saint-Laurent', SWb: 'Médio-Atlantique', SWc: 'Nouvelle-Angleterre / golfe du Maine', SWd: 'Sud-Est des États-Unis' }
+};
+const zoneLabel = (z) => z + ' — ' + ((SW_ZONE_LABEL[lang] || SW_ZONE_LABEL.en)[z] || z);
+const presenceZones = (f) => SW_ZONES.filter((z) => saltRegions(f).some((r) => SW_REGION_ZONE[r] === z));
+const SW_REGION_ORDER = ['Québec', 'Maine', 'New York', 'New Jersey', 'Pennsylvanie (tidal)', 'Virginie', 'Caroline du Nord', 'Floride'];
+function tableForGallery(gallery) {
+  return gallery === 'missing_rt' ? 'missing_rt' : gallery === 'missing_v' ? 'missing_v' : gallery === 'missing_tmp' ? 'missing_tmp' : gallery === 'missing_sw' ? 'missing_sw' : 'missing_species';
+}
+/* Priority list of a fiche, by CODE: Qc → Québec, Rt/V → Voyages,
+   SW → Saltwater (mirrors count in their Qc/Rt list, not Saltwater). */
+const priorityListOf = (f) => { const tier = codeTier(f); return tier === 'Qc' ? 'qc' : (tier === 'Rt' || tier === 'V') ? 'voy' : /^SW/.test(tier) ? 'sw' : null; };
 /* Code badge for a missing fish: « Qc 8 » (blue) or « Rt 97 » (green) —
    one species = one code, decided 3 Dec 2026. */
 const codeTier = (f) => {
+  const swm = String(f.quest || '').match(/^SW([a-d])\s*\d/i);
+  if (swm) return 'SW' + swm[1].toLowerCase();
   const m = String(f.quest || '').match(/^(Tmp|Qc|Rt|V)\s*\d/i);
   if (m) return m[1].toLowerCase() === 'tmp' ? 'Tmp' : m[1][0].toUpperCase() + m[1].slice(1).toLowerCase();
-  return f.gallery === 'missing_rt' ? 'Rt' : f.gallery === 'missing_tmp' ? 'Tmp' : f.gallery === 'missing_v' ? 'V' : 'Qc';
+  return f.gallery === 'missing_sw' ? (f.zone || 'SWa') : f.gallery === 'missing_rt' ? 'Rt' : f.gallery === 'missing_tmp' ? 'Tmp' : f.gallery === 'missing_v' ? 'V' : 'Qc';
 };
-const codeBadge = (f) => codeTier(f) + ' ' + String(f.quest || '').replace(/^(Tmp|Qc|Rt|V)\s*/i, '');
+const codeBadge = (f) => codeTier(f) + ' ' + String(f.quest || '').replace(/^(SW[a-d]|Tmp|Qc|Rt|V)\s*/i, '');
+/* Default Missing Saltwater order: SWa → SWb → SWc → SWd, then Qc
+   mirrors, then Rt mirrors; number inside each group. */
+const codeOrderKey = (f) => {
+  const tier = codeTier(f);
+  const rank = { SWa: 0, SWb: 1, SWc: 2, SWd: 3, Qc: 4, Rt: 5, V: 6, Tmp: 7 }[tier];
+  const n = parseInt(String(f.quest || '').replace(/^(SW[a-d]|Tmp|Qc|Rt|V)\s*/i, ''), 10);
+  return (rank == null ? 8 : rank) * 100000 + (isNaN(n) ? 9999 : n);
+};
 /* Searchable code of a fiche: "Rt 15" / "Qc 39" / "X4" for quests,
    "#51" for a catch — matched space- and #-insensitively. */
 const codeOf = (f) => (f.status === 'missing' ? codeBadge(f) : ('#' + (f.num || '')));
 /* Unique to one region (◆ in the checklist space): a quest present in a
    single one of the 11 regions. Admin-only marker in the app. */
-const isUniqueRegion = (f) => f.status === 'missing' && f.gallery !== 'missing_tmp' && (f.regions || []).length === 1;
-const uniqMark = (f) => (adminUnlocked && isUniqueRegion(f) ? ' <span class="uniq-mark">◆</span>' : '');
-const codeBadgeCls = (f) => codeTier(f).toLowerCase();
+/* Unique = present in a single region OF THE PAGE OF ORIGIN: freshwater
+   regions on Missing Freshwater, saltwater regions on Missing
+   Saltwater (a mirror can be unique on one page and not the other). */
+const isUniqueRegion = (f, gallery) => f.status === 'missing' && f.gallery !== 'missing_tmp' &&
+  ((gallery === 'missing_sw' ? saltRegions(f) : (f.regions || [])).length === 1);
+const uniqMark = (f, gallery) => (adminUnlocked && isUniqueRegion(f, gallery) ? ' <span class="uniq-mark">◆</span>' : '');
+const codeBadgeCls = (f) => (/^SW/.test(codeTier(f)) ? 'sw' : codeTier(f).toLowerCase());
 
 /* ---------------- rendering ---------------- */
 function setActiveNav() {
@@ -1001,7 +1086,40 @@ function setActiveNav() {
     const active = (route.name === 'home' && n === 'home') || (route.name === 'gallery' && n === route.gallery) || (route.name === 'admin' && n === 'admin');
     a.classList.toggle('active', !!active);
   });
+  /* Missing dropdown (nav): label carries the active page, submenu
+     items carry the dynamic counters. */
+  const btn = document.getElementById('missingNavBtn');
+  if (btn && state) {
+    const onFw = route.name === 'gallery' && route.gallery === 'missing';
+    const onSw = route.name === 'gallery' && route.gallery === 'missing_sw';
+    btn.textContent = t('nav_missing') + (onFw ? ' · ' + t('fw_label') : onSw ? ' · ' + t('sw_label') : '') + ' ▾';
+    btn.classList.toggle('active', onFw || onSw);
+    const fwItem = document.getElementById('missingNavFw');
+    const swItem = document.getElementById('missingNavSw');
+    if (fwItem) fwItem.textContent = t('nav_missing_fw') + ' (' + missingUnified().length + ')';
+    if (swItem) swItem.textContent = t('nav_missing_sw') + ' (' + missingSaltwater().length + ')';
+  }
   $('#langToggle').textContent = lang === 'en' ? 'FR' : 'EN';
+}
+/* Missing dropdowns (home pill + top nav): tap/click toggles, desktop
+   hover opens via CSS, outside tap / Échap closes. */
+function wireDrop(drop) {
+  if (!drop || drop._wired) return;
+  drop._wired = true;
+  const btn = drop.querySelector('.drop-btn');
+  if (!btn) return;
+  btn.addEventListener('click', (e) => {
+    e.preventDefault(); e.stopPropagation();
+    const was = drop.classList.contains('open');
+    document.querySelectorAll('.drop.open').forEach((d) => { d.classList.remove('open'); const b = d.querySelector('.drop-btn'); if (b) b.setAttribute('aria-expanded', 'false'); });
+    if (!was) { drop.classList.add('open'); btn.setAttribute('aria-expanded', 'true'); }
+  });
+  drop.querySelectorAll('.drop-menu a').forEach((a) => a.addEventListener('click', () => {
+    drop.classList.remove('open'); btn.setAttribute('aria-expanded', 'false');
+  }));
+}
+function closeDrops() {
+  document.querySelectorAll('.drop.open').forEach((d) => { d.classList.remove('open'); const b = d.querySelector('.drop-btn'); if (b) b.setAttribute('aria-expanded', 'false'); });
 }
 function applyStaticI18n() {
   document.querySelectorAll('[data-i18n]').forEach((el) => { el.textContent = t(el.getAttribute('data-i18n')); });
@@ -1036,7 +1154,7 @@ function render() {
   stopCarousels();
   applyStaticI18n(); setActiveNav(); updateAdminBadge();
   const v = $('#view');
-  if (route.name === 'home') { v.innerHTML = homeHTML(); v.querySelectorAll('[data-fish]').forEach((el) => el.addEventListener('click', () => openPopup(el.getAttribute('data-fish')))); initCarousels(v); wireGlobalSearch(v); }
+  if (route.name === 'home') { v.innerHTML = homeHTML(); v.querySelectorAll('[data-fish]').forEach((el) => el.addEventListener('click', () => openPopup(el.getAttribute('data-fish')))); initCarousels(v); wireGlobalSearch(v); v.querySelectorAll('.drop').forEach(wireDrop); }
   else if (route.name === 'gallery') { v.innerHTML = galleryHTML(route.gallery); wireGallery(route.gallery); }
   else if (route.name === 'guestbook') { v.innerHTML = guestbookHTML(); const gf = $('#gbForm'); if (gf) gf.addEventListener('submit', submitGuestbook); }
   else if (route.name === 'stats') { v.innerHTML = statsPageHTML(); }
@@ -1563,11 +1681,13 @@ function initCarousels(root) {
 }
 /* ----- priority quests: the owner's star toggle (admin, option B) ----- */
 function togglePriority(f) {
-  if (f.gallery !== 'missing' && f.gallery !== 'missing_rt' && f.gallery !== 'missing_v') return; // priorities are missing quests (QC or road trip)
+  if (!['missing', 'missing_rt', 'missing_v', 'missing_sw'].includes(f.gallery)) return; // priorities are missing quests
   const val = !f.priority;
-  /* Max 5 PER LIST, counted independently: QC quests (gallery 'missing')
-     and road-trip quests (gallery 'missing_rt') each have their own 5. */
-  if (val && state.fish.filter((x) => x.status === 'missing' && x.gallery === f.gallery && x.priority).length >= 5) { alert(t('prio_full')); return; }
+  /* Max 5 PER LIST, by code: Qc → Québec, Rt/V → Voyages, SW →
+     Saltwater. One star per species: a mirror's star lives in its
+     Qc/Rt list even when toggled from the Saltwater page. */
+  const list = priorityListOf(f);
+  if (val && state.fish.filter((x) => x.status === 'missing' && x.priority && priorityListOf(x) === list).length >= 5) { alert(t('prio_full')); return; }
   f.priority = val;
   state.outbox.push({ kind: 'priority', dbId: f.dbId, value: val, gallery: f.gallery });
   saveState(); updateAdminBadge(); processOutbox(false);
@@ -1580,7 +1700,9 @@ function wireGlobalSearch(root){
   const q=norm(inp.value.trim()); if(q.length<2){box.innerHTML='';return;}
   const qc=q.replace(/[\s#]/g,'');
   let approx=false;
-  let all=state.fish.filter(f=> norm(f.name_en).includes(q)||norm(f.name_fr).includes(q)||norm(f.scientific).includes(q)||norm(f.local||'').includes(q)||qc===norm(codeOf(f)).replace(/[\s#]/g,'')||(f.num!=null&&qc===String(f.num)));
+  const codeHit=(f)=>{const c=norm(codeOf(f)).replace(/[\s#]/g,'');return qc===c||(/^sw[a-d]?\d*$/.test(qc)&&c.startsWith(qc));};
+  const swCodeOnly=/^sw[a-d]?\d*$/.test(qc);
+  let all=state.fish.filter(f=> swCodeOnly?codeHit(f):(norm(f.name_en).includes(q)||norm(f.name_fr).includes(q)||norm(f.scientific).includes(q)||norm(f.local||'').includes(q)||codeHit(f)||(f.num!=null&&qc===String(f.num))));
   if(!all.length && q.length>=5){
    const ed1=(a,b)=>{if(Math.abs(a.length-b.length)>1)return false;let i=0,j=0,d=0;while(i<a.length&&j<b.length){if(a[i]===b[j]){i++;j++;}else{if(++d>1)return false;if(a.length>b.length)i++;else if(b.length>a.length)j++;else{if(a[i+1]===b[j]&&a[i]===b[j+1]){i+=2;j+=2;}else{i++;j++;}}}}return d+(a.length-i)+(b.length-j)<=1;};
    all=state.fish.filter(f=>[f.name_en,f.name_fr,f.scientific,f.local||''].some(n=>norm(n).split(/[^a-z0-9]+/).some(w=>w.length>=5&&ed1(q,w))));
@@ -1589,14 +1711,14 @@ function wireGlobalSearch(root){
   const rank=(f)=>f.status==='missing'?3:({main:0,subspecies:1,hybrids:2}[f.gallery]??0);
   const starts=(f)=>[f.name_en,f.name_fr,f.scientific,f.local||''].some(n=>norm(n).startsWith(q))?0:1;
   all.sort((a,b)=>rank(a)-rank(b)||starts(a)-starts(b));
-  const galBadge=(f)=>{const m={main:['Main','#004393'],subspecies:['Subspecies','#096E80'],hybrids:['Hybrids','#5E35B1']};const b=f.status==='missing'?['Missing','#666']:(m[f.gallery]||m.main);return '<span class="gs-badge" style="background:'+b[1]+'">'+b[0]+'</span>';};
-  const galOf=(f)=>f.status==='missing'?'missing':f.gallery;
+  const galBadge=(f)=>{const m={main:['Main','#004393'],subspecies:['Subspecies','#096E80'],hybrids:['Hybrids','#5E35B1']};const b=f.status==='missing'?(f.gallery==='missing_sw'?['Missing SW','#0e9594']:['Missing FW','#666']):(m[f.gallery]||m.main);return '<span class="gs-badge" style="background:'+b[1]+'">'+b[0]+'</span>';};
+  const galOf=(f)=>f.status==='missing'?(f.gallery==='missing_sw'?'missing_sw':'missing_fw'):f.gallery;
   let gsFilter='all';
   const draw=()=>{
    const filtered=gsFilter==='all'?all:all.filter(f=>galOf(f)===gsFilter);
    const hits=filtered.slice(0,12);
-   const chips=all.length?'<div class="gs-chips">'+[['all',state.lang==='fr'?'Tout':'All'],['main','Main'],['subspecies','Subspecies'],['hybrids','Hybrids'],['missing','Missing']].filter(c=>c[0]==='all'||all.some(f=>galOf(f)===c[0])).map(c=>'<button type="button" class="gs-chip'+(gsFilter===c[0]?' on':'')+'" data-gsf="'+c[0]+'">'+c[1]+'</button>').join('')+'</div>':'';
-   box.innerHTML=chips+(hits.length?('<div class="gs-count">'+(filtered.length>12?('12 / '+filtered.length+' — '+(state.lang==='fr'?'précise ta recherche':'refine your search')):((approx?(state.lang==='fr'?'Résultats approximatifs · ':'Approximate results · '):'')+filtered.length+' '+(state.lang==='fr'?(filtered.length>1?'résultats':'résultat'):(filtered.length>1?'results':'result'))))+'</div>')+hits.map(f=>{const hl=(txt)=>{const raw=inp.value.trim();const i=norm(txt).indexOf(q);if(i<0||!raw)return esc(txt);return esc(txt.slice(0,i))+'<mark>'+esc(txt.slice(i,i+raw.length))+'</mark>'+esc(txt.slice(i+raw.length));};return '<button type="button" class="gs-hit" data-gs="'+esc(f.id)+'">'+galBadge(f)+' <b>'+esc(f.status==='missing'?codeOf(f):'#'+f.num)+'</b> '+hl(primaryName(f))+' <i>'+hl(f.scientific)+'</i></button>';}).join(''):'<div class="gs-none">'+esc(t('no_results'))+'</div>');
+   const chips=all.length?'<div class="gs-chips">'+[['all',lang==='fr'?'Tout':'All'],['main','Main'],['subspecies','Subspecies'],['hybrids','Hybrids'],['missing_fw','Missing FW'],['missing_sw','Missing SW']].filter(c=>c[0]==='all'||all.some(f=>galOf(f)===c[0])).map(c=>'<button type="button" class="gs-chip'+(gsFilter===c[0]?' on':'')+'" data-gsf="'+c[0]+'">'+c[1]+'</button>').join('')+'</div>':'';
+   box.innerHTML=chips+(hits.length?('<div class="gs-count">'+(filtered.length>12?('12 / '+filtered.length+' — '+(lang==='fr'?'précise ta recherche':'refine your search')):((approx?(lang==='fr'?'Résultats approximatifs · ':'Approximate results · '):'')+filtered.length+' '+(lang==='fr'?(filtered.length>1?'résultats':'résultat'):(filtered.length>1?'results':'result'))))+'</div>')+hits.map(f=>{const hl=(txt)=>{const raw=inp.value.trim();const i=norm(txt).indexOf(q);if(i<0||!raw)return esc(txt);return esc(txt.slice(0,i))+'<mark>'+esc(txt.slice(i,i+raw.length))+'</mark>'+esc(txt.slice(i+raw.length));};return '<button type="button" class="gs-hit" data-gs="'+esc(f.id)+'">'+galBadge(f)+' <b>'+esc(f.status==='missing'?codeOf(f):'#'+f.num)+'</b> '+hl(primaryName(f))+' <i>'+hl(f.scientific)+'</i></button>';}).join(''):'<div class="gs-none">'+esc(t('no_results'))+'</div>');
    box.querySelectorAll('[data-gsf]').forEach(el=>el.addEventListener('click',()=>{gsFilter=el.getAttribute('data-gsf');draw();}));
    box.querySelectorAll('[data-gs]').forEach(el=>el.addEventListener('click',()=>{popupNavIds=hits.map(f=>f.id);openPopup(el.getAttribute('data-gs'));}));
   };
@@ -1605,7 +1727,7 @@ function wireGlobalSearch(root){
 }
 
 function homeHTML() {
-  const cM = caught('main').length, cS = caught('subspecies').length, cH = caught('hybrids').length, cQ = missingAll().length + missingRtAll().length + missingVAll().length + missingTmpAll().length;
+  const cM = caught('main').length, cS = caught('subspecies').length, cH = caught('hybrids').length, cFw = missingUnified().length, cSw = missingSaltwater().length, cQ = cFw + cSw;
   const latest = state.fish.filter((f) => f.status === 'caught').slice()
     .sort((a, b) => (b.date || '').localeCompare(a.date || '') || ((b.num || 0) - (a.num || 0))).slice(0, 5);
   const priosQc = missingAll().filter((f) => f.priority)
@@ -1615,6 +1737,8 @@ function homeHTML() {
   const rtNum = (f) => { const n = parseInt(String(f.quest || '').replace(/^Rt\s*/i, ''), 10); return isNaN(n) ? 999 : n; };
   const priosVoy = missingRtAll().concat(missingVAll()).filter((f) => f.priority)
     .sort((a, b) => rtNum(a) - rtNum(b));
+  const priosSw = missingSwAll().filter((f) => f.priority)
+    .sort((a, b) => codeOrderKey(a) - codeOrderKey(b));
   return '<section class="hero"><img class="logo" src="ozbak-logo.png" alt="Ozbak logo">' +
     '<h1>' + esc(t('hero_title')) + '</h1><p>' + esc(t('hero_intro')) + '</p>' +
     '<div class="global-search"><input type="search" id="globalQ" placeholder="🔎 ' + esc(t('search_ph')) + '" autocomplete="off"><div id="globalResults"></div></div>' +
@@ -1622,7 +1746,11 @@ function homeHTML() {
     '<a class="pill" href="#" data-go="main">' + cM + ' Main species</a>' +
     '<a class="pill" href="#" data-go="subspecies">' + cS + ' Subspecies and variants</a>' +
     '<a class="pill" href="#" data-go="hybrids">' + cH + ' Hybrids</a>' +
-    '<a class="pill secondary" href="#" data-go="missing">' + cQ + ' Missing</a></div>' +
+    '<span class="drop pill-drop"><button type="button" class="pill secondary drop-btn" aria-haspopup="true" aria-expanded="false">' + cQ + ' ' + esc(t('nav_missing')) + ' ▾</button>' +
+    '<span class="drop-menu">' +
+    '<a href="#" data-go="missing">' + esc(t('nav_missing_fw')) + ' (' + cFw + ')</a>' +
+    '<a href="#" data-go="missing_sw">' + esc(t('nav_missing_sw')) + ' (' + cSw + ')</a>' +
+    '</span></span></div>' +
     '<div class="socials"><span style="align-self:center;font-weight:700;color:var(--blue)">' + esc(t('follow')) + ' :</span>' +
     '<a href="https://www.youtube.com/@Ozbak-fishing" target="_blank" rel="noopener">YouTube</a><a href="https://www.instagram.com/ozbak.fishing/" target="_blank" rel="noopener">Instagram</a><a href="https://www.facebook.com/profile.php?id=61596772891004" target="_blank" rel="noopener">Facebook</a><a href="https://www.inaturalist.org/people/6703182" target="_blank" rel="noopener">iNaturalist</a></div>' +
     '<div class="qr-block"><button type="button" class="qr-btn" data-qr aria-label="QR code — https://ozbak-fishing.github.io/"><img src="qr-site.svg" alt="QR code — https://ozbak-fishing.github.io/"></button>' +
@@ -1635,6 +1763,8 @@ function homeHTML() {
       carouselHTML(priosQc.map((f) => carCardHTML(f)).join('')) + '</section>' : '') +
     (priosVoy.length ? '<section class="section"><h2>' + esc(t('prio_title_voy')) + '</h2>' +
       carouselHTML(priosVoy.map((f) => carCardHTML(f)).join('')) + '</section>' : '') +
+    (priosSw.length ? '<section class="section"><h2>' + esc(t('prio_title_sw')) + '</h2>' +
+      carouselHTML(priosSw.map((f) => carCardHTML(f)).join('')) + '</section>' : '') +
     '<section class="section stats-teaser"><a class="btn" href="#" data-go="stats">📊 ' + esc(t('stats_short')) + '</a> <a class="btn" href="#" data-go="trophies">🏆 ' + esc(t('tr_title')) + '</a> <a class="btn" href="#" data-go="guestbook">📖 ' + esc(t('gb_title')) + '</a></section>';
 }
 
@@ -1673,20 +1803,21 @@ async function submitGuestbook(e) {
 }
 
 /* ----- gallery ----- */
-const GAL_TITLE = { main: 'nav_main', subspecies: 'nav_sub', hybrids: 'nav_hyb', missing: 'nav_missing' };
-const GAL_DESC = { main: 'gal_main_d', subspecies: 'gal_sub_d', hybrids: 'gal_hyb_d', missing: 'gal_missing_d' };
+const GAL_TITLE = { main: 'nav_main', subspecies: 'nav_sub', hybrids: 'nav_hyb', missing: 'nav_missing_fw', missing_sw: 'nav_missing_sw' };
+const GAL_DESC = { main: 'gal_main_d', subspecies: 'gal_sub_d', hybrids: 'gal_hyb_d', missing: 'gal_missing_d', missing_sw: 'gal_missing_sw_d' };
 /* The 11 regions of the road-trip checklist (French labels, used by the
    region filter on the unified Missing page and by the regions data). */
 const REGIONS = ['Québec', 'Ontario', 'New Jersey', 'Maine', 'Vermont', 'New York', 'Pennsylvanie', 'Connecticut', 'Massachusetts', 'New Hampshire', 'Rhode Island', 'Virginie-Occidentale', 'Virginie', 'Kentucky', 'Caroline du Nord'];
 /* Pays de chaque région : une fiche peut avoir plusieurs pays, comme elle a
    plusieurs régions (Québec/Ontario -> Canada, les 9 États -> Usa). Une future
    région de voyage (Travel) devra ajouter son pays ici. */
-const REGION_COUNTRY = { 'Québec': 'Canada', 'Ontario': 'Canada', 'New Jersey': 'Usa', 'New York': 'Usa', 'Pennsylvanie': 'Usa', 'Connecticut': 'Usa', 'Massachusetts': 'Usa', 'Rhode Island': 'Usa', 'Maine': 'Usa', 'Vermont': 'Usa', 'New Hampshire': 'Usa', 'Virginie-Occidentale': 'Usa', 'Virginie': 'Usa', 'Kentucky': 'Usa', 'Caroline du Nord': 'Usa' };
+const REGION_COUNTRY = { 'Québec': 'Canada', 'Ontario': 'Canada', 'New Jersey': 'Usa', 'New York': 'Usa', 'Pennsylvanie': 'Usa', 'Connecticut': 'Usa', 'Massachusetts': 'Usa', 'Rhode Island': 'Usa', 'Maine': 'Usa', 'Vermont': 'Usa', 'New Hampshire': 'Usa', 'Virginie-Occidentale': 'Usa', 'Virginie': 'Usa', 'Kentucky': 'Usa', 'Caroline du Nord': 'Usa', 'Pennsylvanie (tidal)': 'Usa', 'Floride': 'Usa' };
 const countriesFor = (regions) => [...new Set((regions || []).map((r) => REGION_COUNTRY[r]).filter(Boolean))];
 const countryLabel = (f) => (f.countries && f.countries.length ? f.countries : [f.country]).filter(Boolean).join(', ');
-let galFilters = { q: '', family: '', type: '', code: '', country: '', place: '', year: '', region: '', endemic: false, unique: false, sort: 'number', dir: 'desc' };
+let galFilters = { q: '', family: '', type: '', code: '', country: '', place: '', year: '', region: '', zone: '', endemic: false, unique: false, sort: 'number', dir: 'desc' };
 function galleryItems(gallery) {
   if (gallery === 'missing') return missingUnified();
+  if (gallery === 'missing_sw') return missingSaltwater();
   /* Unconfirmed catches sit in their gallery too (badged), ahead of the
      confirmed ones — they never count in the counters or the stats. */
   return caught(gallery).concat(state.fish.filter((f) => f.gallery === gallery && f.status === 'pending'));
@@ -1700,22 +1831,34 @@ function galleryHTML(gallery) {
   /* Regions follow the selected Country on the Missing page, like Places
      do elsewhere: only that country's regions (all 11 when no country
      is selected — Québec/Ontario for Canada, the 9 states for Usa). */
-  const regions = REGIONS.filter((r) => !galFilters.country || REGION_COUNTRY[r] === galFilters.country);
+  const isMiss = gallery === 'missing' || gallery === 'missing_sw';
+  const isSw = gallery === 'missing_sw';
+  const regions = isSw
+    ? SW_REGION_ORDER.filter((r) => (!galFilters.zone || SW_REGION_ZONE[r] === galFilters.zone) && items.some((f) => saltRegions(f).includes(r)))
+    : REGIONS.filter((r) => !galFilters.country || REGION_COUNTRY[r] === galFilters.country);
+  const swCodeOpts = SW_ZONES.map((z) => [z, zoneLabel(z), items.filter((f) => codeTier(f) === z).length])
+    .concat([['Qc', 'Qc — Québec', items.filter((f) => codeTier(f) === 'Qc').length],
+             ['Rt', 'Rt — Road trip', items.filter((f) => codeTier(f) === 'Rt').length]]);
+  const swZoneOpts = SW_ZONES.map((z) => [z, zoneLabel(z), items.filter((f) => presenceZones(f).includes(z)).length]);
   const years = [...new Set(items.map((f) => (f.date || '').slice(0, 4)).filter(Boolean))].sort().reverse();
   const opt = (vals, allLabel) => '<option value="">' + esc(allLabel) + '</option>' + vals.map((v) => '<option value="' + esc(v) + '">' + esc(v) + '</option>').join('');
   const optC = (vals, allLabel, countFn) => '<option value="">' + esc(allLabel) + '</option>' + vals.map((v) => '<option value="' + esc(v) + '">' + esc(v) + ' (' + countFn(v) + ')</option>').join('');
   return '<div class="gal-head"><h1>' + esc(t(GAL_TITLE[gallery])) + '</h1><p>' + esc(t(GAL_DESC[gallery])) + '</p>' +
-    (gallery === 'missing' ? '<p><span class="count">' + missingAll().length + ' ' + esc(t('miss_qc')) + '</span> <span class="count rt">' + missingRtAll().length + ' ' + esc(t('miss_rt')) + '</span>' + (missingVAll().length ? ' <span class="count v">' + missingVAll().length + ' ' + esc(t('miss_v')) + '</span>' : '') + (missingTmpAll().length ? ' <span class="count tmp">' + missingTmpAll().length + ' ' + esc(t('miss_tmp')) + '</span>' : '') + '</p><p class="small">' + esc(t('code_legend')) + '</p>' : '') + '</div>' +
-    (gallery === 'missing' && adminUnlocked ? '<div class="ok">' + esc(t('missing_admin_note')) + '</div>' : '') +
+    (gallery === 'missing' ? '<p><span class="count">' + missingAll().length + ' ' + esc(t('miss_qc')) + '</span> <span class="count rt">' + missingRtAll().length + ' ' + esc(t('miss_rt')) + '</span>' + (missingVAll().length ? ' <span class="count v">' + missingVAll().length + ' ' + esc(t('miss_v')) + '</span>' : '') + (missingTmpAll().length ? ' <span class="count tmp">' + missingTmpAll().length + ' ' + esc(t('miss_tmp')) + '</span>' : '') + '</p><p class="small">' + esc(t('code_legend')) + '</p>' : '') +
+    (isSw ? '<p>' + swCodeOpts.map(([c, , n]) => '<span class="count ' + (c === 'Qc' ? '' : c === 'Rt' ? 'rt' : 'sw') + '">' + n + ' ' + c + '</span>').join(' ') + '</p><p class="small">' + esc(t('code_legend_sw')) + '</p>' : '') + '</div>' +
+    (isMiss && adminUnlocked ? '<div class="ok">' + esc(t('missing_admin_note')) + '</div>' : '') +
     '<div class="toolbar"><input type="search" id="gq" placeholder="' + esc(t('search_ph')) + '" value="' + esc(galFilters.q) + '">' +
     "<div class=\"row\"><select id=\"gfam\">" + '<option value="">' + esc(t('all_families')) + '</option>' + fams.map((v) => '<option value="' + esc(v) + '">' + esc(v) + ' (' + items.filter((f) => f.family === v).length + ')</option>').join('') + '</select>' +
-    (gallery === 'missing' ? '<select id="gcode">' + '<option value="">' + esc(t('all_codes')) + '</option>' + [['Qc', missingAll().length], ['Rt', missingRtAll().length], ['V', missingVAll().length], ['Tmp', missingTmpAll().length]].map(([c, n]) => '<option value="' + c + '">' + c + ' (' + n + ')</option>').join('') + '</select>' : "<select id=\"gtype\">" + '<option value="">' + esc(t('all_types')) + '</option>' + types.map((v) => '<option value="' + esc(v) + '">' + esc(v) + ' (' + items.filter((f) => f.category === v).length + ')</option>').join('') + '</select>') +
-    '<select id="gcountry">' + optC(countries, t('all_countries'), (v) => items.filter((f) => (f.countries || [f.country]).includes(v)).length) + '</select>' +
-    (gallery === 'missing' ? '' : '<select id="gplace">' + optC(places, t('all_places'), (v) => items.filter((f) => f.place === v).length) + '</select>') +
-    (gallery === 'missing' ? '<select id="gregion">' + optC(regions, t('all_regions'), (v) => items.filter((f) => (f.regions || []).includes(v)).length) + '</select>' : '') +
-    (gallery === 'missing' ? '<label class="chk"><input type="checkbox" id="gendemic"' + (galFilters.endemic ? ' checked' : '') + '> ' + esc(t('endemic_only')) + '</label>' : '') +
-    (gallery === 'missing' && adminUnlocked ? '<label class="chk"><input type="checkbox" id="gunique"' + (galFilters.unique ? ' checked' : '') + '> ' + esc(t('unique_only')) + '</label>' : '') +
-    (gallery === 'missing' ? '' : '<select id="gyear">' + optC(years, t('all_years'), (v) => items.filter((f) => (f.date || '').slice(0, 4) === v).length) + '</select>') +
+    (isSw ? '<select id="gcode">' + '<option value="">' + esc(t('all_codes')) + '</option>' + swCodeOpts.map(([c, label, n]) => '<option value="' + c + '">' + esc(label) + ' (' + n + ')</option>').join('') + '</select>'
+      : gallery === 'missing' ? '<select id="gcode">' + '<option value="">' + esc(t('all_codes')) + '</option>' + [['Qc', missingAll().length], ['Rt', missingRtAll().length], ['V', missingVAll().length], ['Tmp', missingTmpAll().length]].map(([c, n]) => '<option value="' + c + '">' + c + ' (' + n + ')</option>').join('') + '</select>'
+      : "<select id=\"gtype\">" + '<option value="">' + esc(t('all_types')) + '</option>' + types.map((v) => '<option value="' + esc(v) + '">' + esc(v) + ' (' + items.filter((f) => f.category === v).length + ')</option>').join('') + '</select>') +
+    (isSw ? '<select id="gzone">' + '<option value="">' + esc(t('all_zones')) + '</option>' + swZoneOpts.map(([z, label, n]) => '<option value="' + z + '">' + esc(label) + ' (' + n + ')</option>').join('') + '</select>'
+      : '<select id="gcountry">' + optC(countries, t('all_countries'), (v) => items.filter((f) => (f.countries || [f.country]).includes(v)).length) + '</select>') +
+    (isMiss ? '' : '<select id="gplace">' + optC(places, t('all_places'), (v) => items.filter((f) => f.place === v).length) + '</select>') +
+    (isMiss ? '<select id="gregion">' + optC(regions, t('all_regions'), (v) => items.filter((f) => (isSw ? saltRegions(f) : (f.regions || [])).includes(v)).length) + '</select>' : '') +
+    (isMiss ? '<label class="chk"><input type="checkbox" id="gendemic"' + (galFilters.endemic ? ' checked' : '') + '> ' + esc(t('endemic_only')) + '</label>' : '') +
+    (isMiss && adminUnlocked ? '<label class="chk"><input type="checkbox" id="gunique"' + (galFilters.unique ? ' checked' : '') + '> ' + esc(t('unique_only')) + '</label>' : '') +
+    (isMiss ? '' : '<select id="gyear">' + optC(years, t('all_years'), (v) => items.filter((f) => (f.date || '').slice(0, 4) === v).length) + '</select>') +
     '<select id="gsort"><option value="number">' + esc(t('sort_number')) + '</option><option value="name">' + esc(t('sort_name')) + '</option><option value="family">' + esc(t('sort_family')) + '</option></select>' +
     '<button id="gdir" type="button"></button></div>' +
     '<div class="meta"><span class="count" id="gcount"></span><button id="greset" type="button" class="reset-btn">' + esc(t('reset_filters')) + '</button>' +
@@ -1761,7 +1904,7 @@ async function doBackup(btn) {
   try {
     const files = [{ name: 'ozbak-data.json', data: new TextEncoder().encode(JSON.stringify({ exported_at: new Date().toISOString(), fish: state.fish, pending: state.pending }, null, 2)) }];
     const urls = new Map();
-    state.fish.forEach((f) => { if (f.photo && f.photo.indexOf('http') === 0) urls.set(f.photo, ((f.gallery === 'missing' || f.gallery === 'missing_rt' || f.gallery === 'missing_v' || f.gallery === 'missing_tmp') ? 'illustrations/' : 'photos/') + zipFileName(f.photo)); });
+    state.fish.forEach((f) => { if (f.photo && f.photo.indexOf('http') === 0) urls.set(f.photo, ((String(f.gallery).startsWith('missing')) ? 'illustrations/' : 'photos/') + zipFileName(f.photo)); });
     for (const pair of urls) {
       try { const r = await fetch(pair[0]); if (r.ok) files.push({ name: pair[1], data: new Uint8Array(await r.arrayBuffer()) }); } catch (e) { /* unreachable photo: skipped, its URL stays in the JSON */ }
     }
@@ -1788,40 +1931,48 @@ function filteredItems(gallery) {
     if (!qc) return false;
     if (broadTier) return f.status === 'missing' && codeTier(f).toLowerCase() === broadTier;
     const c = norm(codeOf(f)).replace(/[\s#]/g, '');
+    /* SW codes search complete AND partial: swa44, swb, sw. */
+    if (/^sw[a-d]?\d*$/.test(qc)) return c.startsWith(qc);
     return qc === c || qc === c.replace(/^(rt|qc|tmp|v)/, '');
   };
+  const isMiss = gallery === 'missing' || gallery === 'missing_sw';
+  const isSw = gallery === 'missing_sw';
   let items = galleryItems(gallery).filter((f) => {
     if (broadTier ? !codeMatch(f) : (q && !(norm(f.name_en).includes(q) || norm(f.name_fr).includes(q) || norm(f.scientific).includes(q) || norm(f.local || '').includes(q) || codeMatch(f)))) return false;
-    if (gallery !== 'missing' && galFilters.year && (f.date || '').slice(0, 4) !== galFilters.year) return false;
+    if (!isMiss && galFilters.year && (f.date || '').slice(0, 4) !== galFilters.year) return false;
     if (galFilters.family && f.family !== galFilters.family) return false;
-    if (gallery !== 'missing' && galFilters.type && f.category !== galFilters.type) return false;
-    if (gallery === 'missing' && galFilters.code && codeTier(f) !== galFilters.code) return false;
-    if (galFilters.country && !(f.countries || [f.country]).includes(galFilters.country)) return false;
+    if (!isMiss && galFilters.type && f.category !== galFilters.type) return false;
+    if (isMiss && galFilters.code && codeTier(f) !== galFilters.code) return false;
+    if (isSw && galFilters.zone && !presenceZones(f).includes(galFilters.zone)) return false;
+    if (!isSw && galFilters.country && !(f.countries || [f.country]).includes(galFilters.country)) return false;
     if (galFilters.place && f.place !== galFilters.place) return false;
     /* Region filter, Missing page only: a fiche appears under each of its
        regions (QC quests carry Québec + the road-trip regions where the
        species also occurs). */
-    if (gallery === 'missing' && galFilters.region && !(f.regions || []).includes(galFilters.region)) return false;
+    if (isMiss && galFilters.region && !(isSw ? saltRegions(f) : (f.regions || [])).includes(galFilters.region)) return false;
     /* Endemics checkbox, Missing page only (QC + road-trip quests):
        keeps only the endemic species (f.endemic or a known endemic by
        scientific name — the same test as the ★ on the cards). */
-    if (gallery === 'missing' && galFilters.endemic && !isEndemicFish(f)) return false;
+    if (isMiss && galFilters.endemic && !isEndemicFish(f)) return false;
     /* Uniques checkbox, Missing page + admin only (same gate as the ◆
        marker): keeps only quests present in exactly one region. The
        adminUnlocked test also neutralizes a leftover checked state if
        the admin signs out while the filter is on. */
-    if (gallery === 'missing' && adminUnlocked && galFilters.unique && !isUniqueRegion(f)) return false;
+    if (isMiss && adminUnlocked && galFilters.unique && !isUniqueRegion(f, gallery)) return false;
     return true;
   });
   const questNum = (f) => { const n = parseInt(f.quest, 10); return isNaN(n) ? 9999 : n; };
   const dirF = galFilters.dir === 'desc' ? -1 : 1;
   if (galFilters.sort === 'name') items.sort((a, b) => dirF * primaryName(a).localeCompare(primaryName(b)));
   else if (galFilters.sort === 'family') items.sort((a, b) => dirF * ((a.family || '').localeCompare(b.family || '') || primaryName(a).localeCompare(primaryName(b))));
-  else items.sort((a, b) => dirF * (gallery === 'missing' ? questNum(a) - questNum(b) || String(a.quest).localeCompare(String(b.quest)) : (a.num || 0) - (b.num || 0)));
+  else items.sort((a, b) => dirF * (isSw ? codeOrderKey(a) - codeOrderKey(b) : gallery === 'missing' ? questNum(a) - questNum(b) || String(a.quest).localeCompare(String(b.quest)) : (a.num || 0) - (b.num || 0)));
   /* Missing (unified route 'missing', QC + road-trip quests): the owner's
      priority quests always sit on top of the gallery; the chosen sort
      still applies inside each group. */
-  if (gallery === 'missing') items = items.filter((f) => f.priority).concat(items.filter((f) => !f.priority));
+  /* Priority pinning: Freshwater pins its quests; Saltwater pins only
+     SW priorities — a mirror's Qc/Rt star must not break the default
+     code order (SWa → SWd, then Qc mirrors, then Rt mirrors). */
+  if (isMiss) { const pinned = (f) => f.priority && (!isSw || priorityListOf(f) === 'sw'); items = items.filter(pinned).concat(items.filter((f) => !pinned(f))); }
   /* Unconfirmed catches always sit on top of their gallery, whatever the
      sort — they are the ones waiting for an identification. */
   else items = items.filter((f) => f.status === 'pending').concat(items.filter((f) => f.status !== 'pending'));
@@ -1834,17 +1985,18 @@ function photoHTML(f, cls) {
 function cardHTML(f, gallery) {
   const isPending = f.status === 'pending';
   const badge = f.status === 'missing' ? codeBadge(f) : (isPending ? '?' : ('#' + f.num));
-  const wlab = f.gallery === 'subspecies' ? (f.water || 'Freshwater') : (f.category || '—');
+  const wlab = gallery === 'missing_sw' ? 'Saltwater' : f.gallery === 'subspecies' ? (f.water || 'Freshwater') : (f.category || '—');
+  const placeTxt = gallery === 'missing_sw' ? countriesFor(saltRegions(f)).join(', ') : placeLabel(f);
   let h = '<div' + (f.status === 'missing' ? ' class="mcell"' : '') + '><button class="card' + (isPending ? ' unc' : '') + (f.status === 'missing' ? ' missing' : '') + '" data-fish="' + f.id + '"><span class="ph">' + photoHTML(f) +
-    '<span class="badge' + (f.status === 'missing' ? ' ' + codeBadgeCls(f) : '') + '">' + badge + uniqMark(f) + '</span>'  + '<span class="sci">' + esc(f.scientific) + '</span>' +
+    '<span class="badge' + (f.status === 'missing' ? ' ' + codeBadgeCls(f) : '') + '">' + badge + uniqMark(f, gallery) + '</span>'  + '<span class="sci">' + esc(f.scientific) + '</span>' +
     (isEndemicFish(f) ? '<span class="end-star">★</span>' : '') +
     (isPending ? '<span class="badge unc">' + esc(t('unconfirmed')) + '</span>' : '') +
-    (gallery === 'missing' && f.priority ? '<span class="prio">' + esc(t('priority')) + '</span>' : '') + '</span>' +
+    ((gallery === 'missing' || gallery === 'missing_sw') && f.priority ? '<span class="prio">' + esc(t('priority')) + '</span>' : '') + '</span>' +
     '<span class="body" style="display:flex;flex-direction:column;flex:1"><span class="primary" style="display:block">' + esc(primaryName(f)) + '</span>' +
     '<span class="secondary" style="display:block">' + esc(secondaryName(f)) + '</span>' +
     "<span class=\"foot\"><span class=\"water" + (wlab === 'Saltwater' ? ' salt' : '') + '\">' + esc(wlab) + '</span>' + (designationLabel(f) ? '<span class="water desig">' + esc(designationLabel(f)) + '</span>' : '') +
-    '<span class="place">' + esc(placeLabel(f)) + '</span></span></span></button>';
-  if (gallery === 'missing' && adminUnlocked) h += '<button class="transfer-btn" data-transfer="' + f.id + '">' + esc(t('transfer')) + '</button>';
+    '<span class="place">' + esc(placeTxt) + '</span></span></span></button>';
+  if ((gallery === 'missing' || gallery === 'missing_sw') && adminUnlocked) h += '<button class="transfer-btn" data-transfer="' + f.id + '">' + esc(t('transfer')) + '</button>';
   return h + '</div>';
 }
 function rowHTML(f, gallery) {
@@ -1854,8 +2006,8 @@ function rowHTML(f, gallery) {
   let h = '<div><button class="rowcard" data-fish="' + f.id + '">' + thumb +
     '<span class="mid"><span class="primary">' + esc(primaryName(f)) + '</span><br><span class="sci">' + esc(f.scientific) + '</span><br>' +
     '<span class="sub">' + esc([placeLabel(f), f.date, isPending ? t('unconfirmed') : ''].filter(Boolean).join(' • ')) + '</span></span>' +
-    '<span class="right"><span class="num' + (f.status === 'missing' ? ' ' + codeBadgeCls(f) : '') + '">' + badge + uniqMark(f) + (isEndemicFish(f) ? ' <span class="end-star">★</span>' : '') + '</span><br><span class="fam">' + esc(f.family) + '</span></span></button>';
-  if (gallery === 'missing' && adminUnlocked) h += '<button class="transfer-btn" data-transfer="' + f.id + '">' + esc(t('transfer')) + '</button>';
+    '<span class="right"><span class="num' + (f.status === 'missing' ? ' ' + codeBadgeCls(f) : '') + '">' + badge + uniqMark(f, gallery) + (isEndemicFish(f) ? ' <span class="end-star">★</span>' : '') + '</span><br><span class="fam">' + esc(f.family) + '</span></span></button>';
+  if ((gallery === 'missing' || gallery === 'missing_sw') && adminUnlocked) h += '<button class="transfer-btn" data-transfer="' + f.id + '">' + esc(t('transfer')) + '</button>';
   return h + '</div>';
 }
 let popupNavIds = [];
@@ -1872,11 +2024,12 @@ function drawGalleryResults(gallery) {
   box.querySelectorAll('[data-transfer]').forEach((el) => el.addEventListener('click', (e) => { e.stopPropagation(); startTransfer(el.getAttribute('data-transfer')); }));
 }
 function wireGallery(gallery) {
-  if (window._lastGal !== gallery) { galFilters = { q: '', family: '', type: '', code: '', country: '', place: '', year: '', region: '', endemic: false, unique: false, sort: 'number', dir: gallery === 'missing' ? 'asc' : 'desc' }; window._lastGal = gallery; }
+  if (window._lastGal !== gallery) { galFilters = { q: '', family: '', type: '', code: '', country: '', place: '', year: '', region: '', zone: '', endemic: false, unique: false, sort: 'number', dir: (gallery === 'missing' || gallery === 'missing_sw') ? 'asc' : 'desc' }; window._lastGal = gallery; }
   const on = () => drawGalleryResults(gallery);
   if (galFilters.family) $('#gfam').value = galFilters.family;
   if (galFilters.type && $('#gtype')) $('#gtype').value = galFilters.type;
   if (galFilters.code && $('#gcode')) $('#gcode').value = galFilters.code;
+  if (galFilters.zone && $('#gzone')) $('#gzone').value = galFilters.zone;
   /* The Place list follows the selected Country: only that country's
      places (all places when no country is selected). A place that is no
      longer valid after a country change resets to "all". */
@@ -1894,10 +2047,15 @@ function wireGallery(gallery) {
      when no country is selected). A region that is no longer valid
      after a country change resets to "all". */
   const refreshRegions = () => {
-    if (!regionSel) return; /* pas de filtre région hors de la page Manquants */
-    const vals = REGIONS.filter((r) => !galFilters.country || REGION_COUNTRY[r] === galFilters.country);
+    if (!regionSel) return; /* pas de filtre région hors des pages Manquants */
+    const isSw = gallery === 'missing_sw';
+    /* Saltwater: the Region list follows the selected Zone (presence);
+       Freshwater: it follows the selected Country. */
+    const vals = isSw
+      ? SW_REGION_ORDER.filter((r) => (!galFilters.zone || SW_REGION_ZONE[r] === galFilters.zone) && galleryItems(gallery).some((f) => saltRegions(f).includes(r)))
+      : REGIONS.filter((r) => !galFilters.country || REGION_COUNTRY[r] === galFilters.country);
     if (galFilters.region && !vals.includes(galFilters.region)) galFilters.region = '';
-    regionSel.innerHTML = '<option value="">' + esc(t('all_regions')) + '</option>' + vals.map((v) => '<option value="' + esc(v) + '">' + esc(v) + ' (' + galleryItems(gallery).filter((f) => (f.regions || []).includes(v)).length + ')</option>').join('');
+    regionSel.innerHTML = '<option value="">' + esc(t('all_regions')) + '</option>' + vals.map((v) => '<option value="' + esc(v) + '">' + esc(v) + ' (' + galleryItems(gallery).filter((f) => (isSw ? saltRegions(f) : (f.regions || [])).includes(v)).length + ')</option>').join('');
     regionSel.value = galFilters.region || '';
   };
   const countrySel = $('#gcountry');
@@ -1911,6 +2069,7 @@ function wireGallery(gallery) {
   $('#gfam').addEventListener('change', (e) => { galFilters.family = e.target.value; on(); });
   if ($('#gtype')) $('#gtype').addEventListener('change', (e) => { galFilters.type = e.target.value; on(); });
   if ($('#gcode')) $('#gcode').addEventListener('change', (e) => { galFilters.code = e.target.value; on(); });
+  if ($('#gzone')) $('#gzone').addEventListener('change', (e) => { galFilters.zone = e.target.value; refreshRegions(); on(); });
   if (countrySel) countrySel.addEventListener('change', (e) => { galFilters.country = e.target.value; refreshPlaces(); refreshRegions(); on(); });
   if (placeSel) placeSel.addEventListener('change', (e) => { galFilters.place = e.target.value; on(); });
   /* Endemics checkbox, Missing page only. The checkbox itself lives in
@@ -1930,27 +2089,45 @@ function wireGallery(gallery) {
   $('#vgrid').addEventListener('click', () => { viewMode = 'grid'; localStorage.setItem(VIEW_KEY, 'grid'); render(); });
   $('#vlist').addEventListener('click', () => { viewMode = 'list'; localStorage.setItem(VIEW_KEY, 'list'); render(); });
   const resetBtn = $('#greset');
-  if (resetBtn) resetBtn.addEventListener('click', () => { galFilters = { q: '', family: '', type: '', code: '', country: '', place: '', year: '', region: '', endemic: false, unique: false, sort: 'number', dir: gallery === 'missing' ? 'asc' : 'desc' }; render(); });
+  if (resetBtn) resetBtn.addEventListener('click', () => { galFilters = { q: '', family: '', type: '', code: '', country: '', place: '', year: '', region: '', zone: '', endemic: false, unique: false, sort: 'number', dir: (gallery === 'missing' || gallery === 'missing_sw') ? 'asc' : 'desc' }; render(); });
   drawGalleryResults(gallery);
 }
 
 /* ----- detail popup ----- */
 let popupCurrentId = null;
 const INAT_TAXA = {"acantharchus pomotis": 93011, "acipenser oxyrinchus": 93187, "acipenser brevirostrum": 49823, "alosa aestivalis": 49225, "alosa pseudoharengus": 51362, "alosa chrysochloris": 56942, "alosa mediocris": 49224, "ameiurus natalis": 58657, "ameiurus catus": 93844, "ameiurus melas": 82278, "amia ocellicauda": 1439817, "ammocrypta pellucida": 93852, "anchoa mitchilli": 94070, "apeltes quadracus": 48400, "aphredoderus sayanus": 94272, "aplodinotus grunniens": 49749, "brevoortia tyrannus": 51363, "campostoma anomalum": 96631, "caranx hippos": 47230, "carpiodes cyprinus": 96819, "carpiodes carpio": 96818, "carpiodes velifer": 96820, "catostomus catostomus": 96858, "catostomus commersonii": 81556, "catostomus utawana": 96875, "channa argus": 128487, "chrosomus eos": 97764, "chrosomus neogaeus": 187234, "chrosomus erythrogaster": 97765, "clinostomus elongatus": 97985, "clinostomus funduloides": 97986, "coregonus artedi": 98438, "coregonus clupeaformis": 98445, "coregonus hoyi": 98456, "coregonus kiyi": 98459, "coregonus nigripinnis": 98470, "coregonus nipigon": 217591, "coregonus reighardi": 98480, "coregonus zenithicus": 98491, "cottus bairdii": 47636, "cottus cognatus": 98563, "cottus ricei": 98588, "cottus caeruleomentum": 98560, "cottus girardi": 98568, "cottus immaculatus": 217664, "couesius plumbeus": 98595, "ctenopharyngodon idella": 128500, "cycleptus elongatus": 98830, "cyprinella analostana": 98891, "cyprinodon variegatus": 98945, "cyprinus rubrofuscus": 187316, "dorosoma cepedianum": 99544, "enneacanthus chaetodon": 99991, "enneacanthus gloriosus": 99992, "enneacanthus obesus": 99993, "ericymba buccata": 219446, "erimystax dissimilis": 100356, "erimystax x-punctatus": 219464, "erimyzon oblongus": 100359, "erimyzon sucetta": 58660, "esox americanus": 100428, "etheostoma exile": 58631, "etheostoma flabellare": 100476, "etheostoma nigrum": 58630, "etheostoma olmstedi": 100515, "etheostoma blennioides": 100447, "etheostoma caeruleum": 58633, "etheostoma fusiforme": 100482, "etheostoma microperca": 100506, "etheostoma variatum": 100559, "etheostoma zonale": 100564, "exoglossum maxillingua": 100831, "exoglossum laurae": 100830, "fundulus heteroclitus": 1647731, "fundulus luciae": 101063, "fundulus majalis": 1647735, "fundulus notatus": 1647740, "gambusia affinis": 59115, "gambusia holbrooki": 101204, "gasterosteus aculeatus": 48403, "gasterosteus wheatlandi": 48398, "gymnocephalus cernua": 101887, "hiodon alosoides": 49228, "hybognathus hankinsoni": 102978, "hybognathus regius": 102982, "hybopsis amblops": 102983, "hypentelium nigricans": 58659, "hypophthalmichthys molitrix": 128274, "hypophthalmichthys nobilis": 130886, "ictalurus furcatus": 103276, "ictiobus bubalus": 103292, "ictiobus cyprinellus": 103293, "ictiobus niger": 103294, "labidesthes sicculus": 103870, "lepisosteus osseus": 58609, "lepisosteus oculatus": 104249, "lepisosteus platostomus": 104250, "lepomis peltastes": 358056, "lepomis auritus": 85365, "lepomis gulosus": 104252, "lepomis humilis": 104253, "lepomis megalotis": 1553125, "lepomis microlophus": 85127, "lota lota": 104813, "lucania parva": 104824, "luxilus cornutus": 58618, "luxilus chrysocephalus": 104867, "lythrurus umbratilis": 104961, "macrhybopsis storeriana": 104988, "margariscus nachtriebi": 224440, "margariscus margarita": 105208, "menidia beryllina": 105567, "menidia menidia": 146827, "micropterus punctulatus": 1627796, "miniellus anogenus": 1674644, "miniellus heterodon": 1545652, "miniellus stramineus": 1660925, "minytrema melanops": 105905, "misgurnus anguillicaudatus": 128425, "monopterus albus": 53511, "morone chrysops": 106195, "moxostoma hubbsi": 106213, "moxostoma valenciennesi": 106221, "moxostoma breviceps": 62028, "moxostoma duquesnei": 1316284, "moxostoma erythrurum": 106212, "mugil cephalus": 106222, "mugil curema": 179537, "myoxocephalus quadricornis": 225387, "myoxocephalus thompsonii": 106352, "myoxocephalus aenaeus": 203490, "nocomis biguttatus": 107069, "nocomis micropogon": 107072, "notropis atherinoides": 58620, "notropis bifrenatus": 107210, "notropis heterolepis": 58623, "notropis rubellus": 107253, "notropis amoenus": 107203, "notropis ariommus": 107204, "notropis photogenis": 107249, "noturus flavus": 58653, "noturus gyrinus": 58649, "noturus insignis": 61485, "noturus eleutherus": 107278, "noturus miurus": 107291, "noturus stigmosus": 107297, "oncorhynchus clarkii": 68075, "oncorhynchus gorbuscha": 107570, "oncorhynchus kisutch": 53692, "oncorhynchus mykiss": 47516, "oncorhynchus nerka": 69922, "oncorhynchus tshawytscha": 54191, "oncorhynchus keta": 107572, "opsopoeodus emiliae": 107741, "osmerus mordax": 179504, "paranotropis buchanani": 1545661, "percina caprodes": 58626, "percina copelandi": 109077, "percina bimaculata": 227438, "percina evides": 1684238, "percina macrocephala": 109087, "percina maculata": 109089, "percina peltata": 109097, "percina sciera": 109101, "percina shumardi": 109102, "percopsis omiscomaycus": 109113, "pimephales promelas": 109536, "pimephales vigilax": 109538, "platichthys flesus": 109631, "polyodon spathula": 54721, "pomoxis nigromaculatus": 49594, "pomoxis annularis": 49593, "prosopium cylindraceum": 110661, "prosopium coulterii": 110660, "proterorhinus semilunaris": 110671, "pungitius pungitius": 48399, "pylodictis olivaris": 81552, "rhinichthys cataractae": 111654, "rhinichthys obtusus": 84498, "rhodeus sericeus": 111760, "salmo salar": 48648, "salmo trutta": 47518, "salvelinus alpinus": 111974, "salvelinus fontinalis": 49596, "sander canadensis": 48155, "scaphirhynchus platorynchus": 112107, "scardinius erythrophthalmus": 112118, "strongylura marina": 113308, "syngnathus fuscus": 146828, "trinectes maculatus": 56047, "umbra pygmaea": 114748, "cottus sp.": 47644, "esox americanus ssp. vermiculatus": 58650, "esox lucius x esox masquinongy": 417618, "etheostoma camurum": 1556843, "etheostoma maculatum": 1556770, "etheostoma tippecanoe": 1556772, "notropis blennius": 1545614, "notropis chalybaeus": 1545659, "notropis dorsalis": 1545654, "notropis procne": 1545607, "percina oxyrhyncha": 109094, "salvelinus fontinalis x salvelinus namaycush": 415468};
-const agoLabel=(dateStr)=>{ if(!dateStr) return ''; const d=new Date(dateStr+'T12:00:00'); if(isNaN(d)) return ''; const days=Math.floor((Date.now()-d.getTime())/86400000); if(days<0) return ''; const fr=state.lang==='fr'; if(days===0) return fr?"aujourd'hui":'today'; if(days<30) return fr?('il y a '+days+(days>1?' jours':' jour')):(days+(days>1?' days ago':' day ago')); const months=Math.floor(days/30.44); if(months<12) return fr?('il y a '+months+' mois'):(months+(months>1?' months ago':' month ago')); const years=Math.floor(months/12); const rem=months%12; if(fr) return 'il y a '+years+(years>1?' ans':' an')+(rem?(' et '+rem+' mois'):''); return years+(years>1?' years':' year')+(rem?(' and '+rem+(rem>1?' months':' month')):'')+' ago'; };
+/* Saltwater Missing taxa (check-up n°3, 16 Dec 2026): 164 direct links;
+   SWa 23 Careproctus longipinnis is deliberately absent — its iNaturalist
+   taxon is inactive with no successor, so it falls back to taxon search. */
+const INAT_TAXA_SW = {"amblyraja radiata": 48402, "ammodytes americanus": 213402, "ammodytes dubius": 213403, "anarhichas denticulatus": 213518, "anarhichas lupus": 213519, "anarhichas minor": 213520, "anisarchus medius": 213639, "arctogadus glacialis": 214096, "arctozenus risso": 214112, "argentina silus": 318007, "argyropelecus gigas": 459328, "artediellus atlanticus": 214212, "artediellus uncinatus": 214215, "aspidophoroides monopterygius": 214489, "aspidophoroides olrikii": 607872, "bathylagus euryops": 459177, "bathyraja spinicauda": 95526, "benthosema glaciale": 215151, "boreogadus saida": 215318, "borostomias antarcticus": 459178, "careproctus ranula": 216118, "careproctus reinhardti": 216119, "centroscyllium fabricii": 96968, "ceratias holboelli": 1605875, "chauliodus sloani": 120645, "clupea harengus": 97990, "cottunculus microps": 217661, "cryptacanthodes maculatus": 217788, "cryptopsaras couesii": 217839, "cyclothone microdon": 217974, "dactylopterus volitans": 55016, "enchelyopus cimbrius": 219127, "epigonus pandionis": 317093, "eumesogrammus praecisus": 219756, "eumicrotremus terraenovae": 459183, "gadus morhua": 63740, "gadus ogac": 1316214, "gaidropsarus ensis": 459173, "glyptocephalus cynoglossus": 220480, "gobiosoma ginsburgi": 220509, "gymnelus retrodorsalis": 450430, "gymnelus viridis": 101883, "harengula jaguana": 179571, "helicolenus dactylopterus": 118629, "hemitripterus americanus": 47634, "hippoglossoides platessoides": 221382, "hoplostethus mediterraneus": 120620, "icelus bicornis": 222147, "icelus spatula": 222150, "isurus oxyrinchus": 69677, "lamna nasus": 63508, "lampadena speculigera": 222641, "lampanyctus macdonaldi": 120706, "leptagonus decagonus": 223403, "leptoclinus maculatus": 223433, "leucoraja ocellata": 104540, "limanda ferruginea": 1316547, "liopsetta putnami": 1316545, "liparis atlanticus": 223889, "liparis bathyarcticus": 615884, "liparis coheni": 223891, "liparis fabricii": 223893, "liparis tunicatus": 223900, "lophius americanus": 194675, "lumpenus fabricii": 224162, "lumpenus lampretaeformis": 224163, "lycenchelys paxillus": 224173, "lycenchelys verrillii": 60629, "lycodes esmarkii": 224186, "lycodes lavalaei": 224187, "lycodes polaris": 224192, "lycodes terraenovae": 224197, "lycodes vahlii": 224199, "malacocephalus occidentalis": 105109, "malacoraja senta": 105124, "mallotus villosus": 165100, "melanogrammus aeglefinus": 82351, "melanostigma atlanticum": 224813, "menticirrhus littoralis": 179544, "micromesistius poutassou": 120702, "myctophum punctatum": 225372, "myxine limosa": 317235, "nemichthys scolopaceus": 67619, "neoscopelus macrolepidotus": 225733, "nezumia bairdii": 225943, "notacanthus chemnitzii": 225999, "notoscopelus kroyeri": 458048, "paraliparis calidus": 227029, "paraliparis copei": 187997, "peprilus triacanthus": 179507, "pholis fasciata": 450441, "pholis gunnellus": 152974, "phycis chesteri": 450418, "polyipnus clarus": 109976, "polymetme corythaeola": 317309, "rajella fyllae": 111545, "reinhardtius hippoglossoides": 229837, "scomberesox saurus": 120672, "scophthalmus aquosus": 61388, "sebastes fasciatus": 112417, "sebastes mentella": 112419, "sebastes norvegicus": 230758, "serrivomer beanii": 459451, "somniosus microcephalus": 112841, "squalus acanthias": 52306, "stomias boa": 775942, "synaphobranchus kaupii": 113564, "tautogolabrus adspersus": 51390, "triglops murrayi": 232945, "triglops nybelini": 232946, "urophycis tenuis": 233277, "xenodermichthys copei": 317453, "zoarces americanus": 233996, "archosargus probatocephalus": 49750, "astroscopus guttatus": 214509, "bairdiella chrysoura": 179512, "balistes capriscus": 49606, "carcharhinus obscurus": 96762, "carcharhinus plumbeus": 53583, "carcharias taurus": 96768, "centropristis striata": 83439, "chaetodipterus faber": 49316, "chilomycterus schoepfii": 82264, "cynoscion regalis": 154500, "gobiesox strumosus": 179586, "hypanus say": 623856, "hypsoblennius hentz": 179553, "leiostomus xanthurus": 179563, "leucoraja erinacea": 1383579, "menticirrhus americanus": 179545, "menticirrhus saxatilis": 179547, "micropogonias undulatus": 146600, "mustelus canis": 49961, "myliobatis freminvillei": 106322, "opsanus tau": 51372, "paralichthys dentatus": 53744, "pogonias cromis": 57814, "pomatomus saltatrix": 50984, "prionotus carolinus": 56042, "prionotus evolans": 56041, "prionotus scitulus": 49616, "rhinoptera bonasus": 82385, "rostroraja eglanteria": 1032432, "seriola zonata": 133676, "sphoeroides maculatus": 146796, "stenotomus chrysops": 56043, "tautoga onitis": 52547, "brosme brosme": 215458, "abudefduf saxatilis": 49402, "chaetodon capistratus": 52956, "chaetodon ocellatus": 49273, "chaetodon striatus": 97202, "fistularia tabacaria": 47242, "haemulon aurolineatum": 49950, "holacanthus bermudensis": 49632, "kyphosus sectatrix": 131523, "lobotes surinamensis": 120694, "lutjanus griseus": 49509, "pomacanthus arcuatus": 49427, "pomacanthus paru": 49257, "pterois volitans": 47280, "selene vomer": 179469, "stegastes adustus": 49923, "stegastes leucostictus": 180708};
+const agoLabel=(dateStr)=>{ if(!dateStr) return ''; const d=new Date(dateStr+'T12:00:00'); if(isNaN(d)) return ''; const days=Math.floor((Date.now()-d.getTime())/86400000); if(days<0) return ''; const fr=lang==='fr'; if(days===0) return fr?"aujourd'hui":'today'; if(days<30) return fr?('il y a '+days+(days>1?' jours':' jour')):(days+(days>1?' days ago':' day ago')); const months=Math.floor(days/30.44); if(months<12) return fr?('il y a '+months+' mois'):(months+(months>1?' months ago':' month ago')); const years=Math.floor(months/12); const rem=months%12; if(fr) return 'il y a '+years+(years>1?' ans':' an')+(rem?(' et '+rem+' mois'):''); return years+(years>1?' years':' year')+(rem?(' and '+rem+(rem>1?' months':' month')):'')+' ago'; };
 function openPopup(id) {
   popupCurrentId = id;
   const f = state.fish.find((x) => x.id === id) || state.pending.find((x) => x.id === id);
   if (!f) return;
   const isMissing = f.status === 'missing';
   const isPending = f.status === 'pending';
+  /* Page of origin: clickable regions/zones return there. A mirror
+     opened from Saltwater shows its saltwater regions; from Freshwater,
+     its freshwater regions — same single fiche either way. */
+  const originGal = (route.name === 'gallery' && (route.gallery === 'missing' || route.gallery === 'missing_sw'))
+    ? route.gallery : (f.gallery === 'missing_sw' ? 'missing_sw' : 'missing');
+  const fromSw = isMissing && originGal === 'missing_sw';
   const title = isMissing ? (codeBadge(f) + ' · ' + esc(primaryName(f)))
     : (isPending ? esc(primaryName(f)) : ('#' + f.num + ' ' + esc(primaryName(f))));
-  const waterLabel = f.gallery === 'subspecies' ? (f.water || 'Freshwater') : (f.category || '—');
+  const waterLabel = fromSw ? 'Saltwater' : f.gallery === 'subspecies' ? (f.water || 'Freshwater') : (f.category || '—');
   const big = f.photo ? '<img class="bigphoto" src="' + f.photo + '" alt="' + esc(primaryName(f)) + '">'
     : '<img class="bigphoto" src="mystery-fish.png" alt="' + esc(primaryName(f)) + '">';
   let captureRows = '';
-  if (isMissing) {
+  if (isMissing && fromSw) {
+    const sregs = saltRegions(f);
+    captureRows =
+      '<div><dt>' + esc(t('zone_label')) + ':</dt><dd>' + presenceZones(f).map((z) => '<button class="linklike" data-link="zone" data-val="' + z + '">' + esc(zoneLabel(z)) + '</button>').join(', ') + '</dd></div>' +
+      '<div><dt>' + esc(t('country')) + ':</dt><dd>' + esc(countriesFor(sregs).join(', ') || '—') + '</dd></div>' +
+      (sregs.length ? '<div><dt>' + esc(t('regions')) + ':</dt><dd>' + sregs.map((r) => '<button class="linklike" data-link="region" data-val="' + esc(r) + '">' + esc(r) + '</button>').join(', ') + '</dd></div>' : '') +
+      (f.suggested_place ? '<div><dt>' + esc(t('suggested_place')) + ':</dt><dd>' + esc(f.suggested_place) + '</dd></div>' : '') +
+      (f.when ? '<div><dt>' + esc(t('when')) + ':</dt><dd>' + esc(f.when) + '</dd></div>' : '');
+  } else if (isMissing) {
     captureRows =
       '<div><dt>' + esc(t('country')) + ':</dt><dd>' + (countryLabel(f) ? countryLabel(f).split(', ').map((c) => '<button class="linklike" data-link="country" data-val="' + esc(c) + '">' + esc(c) + '</button>').join(', ') : '—') + '</dd></div>' +
       ((f.regions || []).length ? '<div><dt>' + esc(t('regions')) + ':</dt><dd>' + f.regions.map((r) => '<button class="linklike" data-link="region" data-val="' + esc(r) + '">' + esc(r) + '</button>').join(', ') + '</dd></div>' : '') +
@@ -1964,7 +2141,7 @@ function openPopup(id) {
   }
   const _ni = popupNavIds.indexOf(f.id);
   const _nav = _ni >= 0 ? '<div class="popup-nav"><button id="popPrev" type="button"' + (_ni === 0 ? ' disabled' : '') + '>‹</button><span>' + (_ni + 1) + ' / ' + popupNavIds.length + '</span><button id="popNext" type="button"' + (_ni === popupNavIds.length - 1 ? ' disabled' : '') + '>›</button></div>' : '';
-  $('#popupContent').innerHTML = _nav + '<h2>' + title + (isPending ? ' <span class="pill-unc">' + esc(t('unconfirmed')) + '</span>' : '') + (f.gallery === 'missing_tmp' ? ' <span class="pill-tmp">' + esc(t('tmp_to_validate')) + '</span>' : '') + (designationLabel(f) ? ' <span class="pill-desig">' + esc(designationLabel(f)) + '</span>' : '') + (isEndemicFish(f) ? ' <span class="pill-end">★ ' + esc(t('endemic')) + '</span>' : '') + (adminUnlocked && isUniqueRegion(f) ? ' <span class="pill-uniq">◆ ' + esc(t('unique_region')) + '</span>' : '') + '</h2>' + big +
+  $('#popupContent').innerHTML = _nav + '<h2>' + title + (isPending ? ' <span class="pill-unc">' + esc(t('unconfirmed')) + '</span>' : '') + (f.gallery === 'missing_tmp' ? ' <span class="pill-tmp">' + esc(t('tmp_to_validate')) + '</span>' : '') + (designationLabel(f) ? ' <span class="pill-desig">' + esc(designationLabel(f)) + '</span>' : '') + (isEndemicFish(f) ? ' <span class="pill-end">★ ' + esc(t('endemic')) + '</span>' : '') + (adminUnlocked && isUniqueRegion(f, originGal) ? ' <span class="pill-uniq">◆ ' + esc(t('unique_region')) + '</span>' : '') + '</h2>' + big +
     '<div class="cols"><div><h3>' + esc(t('identification')) + '</h3><dl>' +
     '<div><dt>' + esc(t('scientific')) + ':</dt><dd><i>' + esc(f.scientific) + '</i></dd></div>' +
     '<div><dt>' + esc(t('english')) + ':</dt><dd>' + esc(f.name_en) + '</dd></div>' +
@@ -1973,15 +2150,16 @@ function openPopup(id) {
     '<div><dt>' + esc(t('family')) + ':</dt><dd><button class="linklike" data-link="family" data-val="' + esc(f.family) + '">' + esc(f.family) + '</button></dd></div></dl>' +
     '<h3 style="margin-top:14px">' + esc(t('water_type')) + '</h3><span class="water' + (waterLabel === 'Saltwater' ? ' salt' : '') + '">' + esc(waterLabel) + '</span></div>' +
     '<div><h3>' + esc(t('capture')) + '</h3><dl>' + captureRows + '</dl>' +
-    (f.inaturalist ? '<p><a class="inat-btn" href="' + esc(f.inaturalist) + '" target="_blank" rel="noopener"><img class="inat-logo" src="inat-logo.png" alt="">' + 'iNaturalist</a></p>' : (isMissing && f.scientific ? '<p><a class="inat-btn" href="https://www.inaturalist.org/taxa/' + (INAT_TAXA[String(f.scientific).toLowerCase()] || ('search?q=' + encodeURIComponent(f.scientific))) + '" target="_blank" rel="noopener"><img class="inat-logo" src="inat-logo.png" alt="">iNaturalist</a></p>' : '')) +
+    (f.inaturalist ? '<p><a class="inat-btn" href="' + esc(f.inaturalist) + '" target="_blank" rel="noopener"><img class="inat-logo" src="inat-logo.png" alt="">' + 'iNaturalist</a></p>' : (isMissing && f.scientific ? '<p><a class="inat-btn" href="https://www.inaturalist.org/taxa/' + ((f.gallery === 'missing_sw' ? INAT_TAXA_SW[String(f.scientific).toLowerCase()] : INAT_TAXA[String(f.scientific).toLowerCase()]) || ('search?q=' + encodeURIComponent(f.scientific))) + '" target="_blank" rel="noopener"><img class="inat-logo" src="inat-logo.png" alt="">iNaturalist</a></p>' : '')) +
     '</div></div>' +
     (f.notes && (!isMissing || adminUnlocked || f.gallery === 'missing_tmp') ? '<h3 style="margin-top:16px">' + esc(t('notes')) + '</h3><p class="notes">' + esc(f.notes) + '</p>' : '') +
     (isPending ? '<p class="unconfirmed-note">' + esc(t('unconfirmed_note')) + '</p>' : '') +
     '<button class="share-btn" id="shareBtn">↗ ' + esc(t('share')) + '</button>' +
     '<button class="share-btn" id="cardBtn" style="margin-left:8px">🃏 ' + esc(t('card_btn')) + '</button>' +
     (!isMissing && adminUnlocked ? '<button class="share-btn" id="editBtn" style="margin-left:8px">✎ ' + esc(t('edit_btn')) + '</button>' : '') +
-    (isMissing && (f.gallery === 'missing' || f.gallery === 'missing_rt' || f.gallery === 'missing_v') && adminUnlocked && f.dbId ? '<button class="share-btn" id="prioBtn" style="margin-left:8px">' + esc(f.priority ? t('prio_remove') : t('prio_add')) + '</button>' : '') +
-    (isMissing && adminUnlocked && f.dbId ? '<div style="margin-top:14px"><label>' + esc(t('f_local')) + '</label><input id="localNameInput" value="' + esc(f.local || '') + '" style="max-width:260px"> <button class="share-btn" id="localNameBtn">' + esc(t('local_save')) + '</button></div>' : '');
+    (isMissing && ['missing', 'missing_rt', 'missing_v', 'missing_sw'].includes(f.gallery) && adminUnlocked && f.dbId ? '<button class="share-btn" id="prioBtn" style="margin-left:8px">' + esc(f.priority ? t('prio_remove') : t('prio_add')) + '</button>' : '') +
+    (isMissing && adminUnlocked && f.dbId ? '<div style="margin-top:14px"><label>' + esc(t('f_local')) + '</label><input id="localNameInput" value="' + esc(f.local || '') + '" style="max-width:260px"> <button class="share-btn" id="localNameBtn">' + esc(t('local_save')) + '</button></div>' : '') +
+    (isMissing && adminUnlocked && f.dbId && (f.gallery === 'missing_sw' || isMirror(f)) ? '<div style="margin-top:10px"><label>' + esc(t('sw_regions_label')) + '</label><input id="swRegionsInput" value="' + esc(saltRegions(f).join(', ')) + '" style="max-width:340px"> <button class="share-btn" id="swRegionsBtn">' + esc(t('sw_regions_save')) + '</button></div>' : '');
   $('#popup').hidden = false;
   const _pv = $('#popPrev'); if (_pv) _pv.addEventListener('click', () => { const i = popupNavIds.indexOf(f.id); if (i > 0) openPopup(popupNavIds[i - 1]); });
   const _nx = $('#popNext'); if (_nx) _nx.addEventListener('click', () => { const i = popupNavIds.indexOf(f.id); if (i >= 0 && i < popupNavIds.length - 1) openPopup(popupNavIds[i + 1]); });
@@ -1989,19 +2167,27 @@ function openPopup(id) {
   if (bp) bp.addEventListener('click', () => bp.classList.toggle('fullscreen'));
   document.querySelectorAll('#popupContent [data-link]').forEach((el) => el.addEventListener('click', () => {
     const kind = el.getAttribute('data-link'), val = el.getAttribute('data-val');
-    const gal = isMissing ? 'missing' : (['main', 'subspecies', 'hybrids'].includes(f.gallery) ? f.gallery : 'main');
-    galFilters = { q: '', family: '', type: '', code: '', country: '', place: '', year: '', region: '', endemic: false, unique: false, sort: 'number', dir: gal === 'missing' ? 'asc' : 'desc' };
+    const gal = isMissing ? originGal : (['main', 'subspecies', 'hybrids'].includes(f.gallery) ? f.gallery : 'main');
+    galFilters = { q: '', family: '', type: '', code: '', country: '', place: '', year: '', region: '', zone: '', endemic: false, unique: false, sort: 'number', dir: (gal === 'missing' || gal === 'missing_sw') ? 'asc' : 'desc' };
     if (kind === 'family') galFilters.family = val;
     if (kind === 'country') galFilters.country = val;
     if (kind === 'place') galFilters.place = val;
     if (kind === 'region') galFilters.region = val;
+    if (kind === 'zone') galFilters.zone = val;
     if (kind === 'year') galFilters.year = val;
     window._lastGal = gal; closePopup(); go({ name: 'gallery', gallery: gal });
   }));
   $('#shareBtn').addEventListener('click', () => shareFish(f));
   const cb = $('#cardBtn'); if (cb) cb.addEventListener('click', () => f.status === 'missing' ? makeMissingCard(f) : makeCard(f));
   const pb = $('#prioBtn'); if (pb) pb.addEventListener('click', () => togglePriority(f));
-  const lb = $('#localNameBtn'); if (lb) lb.addEventListener('click', () => { f.local = $('#localNameInput').value.trim(); const table = f.gallery === 'missing' ? 'missing_species' : f.gallery === 'missing_rt' ? 'missing_rt' : f.gallery === 'missing_v' ? 'missing_v' : 'missing_tmp'; queueOp({ kind: 'localName', table, dbId: f.dbId, value: f.local }); saveState(); openPopup(f); });
+  const lb = $('#localNameBtn'); if (lb) lb.addEventListener('click', () => { f.local = $('#localNameInput').value.trim(); queueOp({ kind: 'localName', table: tableForGallery(f.gallery), dbId: f.dbId, value: f.local }); saveState(); openPopup(f.id); });
+  const sb2 = $('#swRegionsBtn'); if (sb2) sb2.addEventListener('click', () => {
+    const regs = $('#swRegionsInput').value.split(',').map((x) => x.trim()).filter(Boolean);
+    if (f.gallery === 'missing_sw') { f.regions = regs; f.sw_regions = regs; f.countries = countriesFor(regs); f.country = f.countries[0] || ''; }
+    else f.sw_regions = regs;
+    queueOp({ kind: 'swRegions', table: tableForGallery(f.gallery), column: f.gallery === 'missing_sw' ? 'regions' : 'sw_regions', dbId: f.dbId, value: regs.join(', ') });
+    saveState(); openPopup(f.id);
+  });
   const eb = $('#editBtn'); if (eb) eb.addEventListener('click', () => { closePopup(); pendingEditId = f.id; go({ name: 'admin' }); });
 }
 function closePopup() { $('#popup').hidden = true; }
@@ -2162,7 +2348,7 @@ async function makeMissingCard(f) {
   const ctx = cv.getContext('2d');
   const NAVY = '#072036', GOLD = '#E8B84B', LIGHT = '#EAF1F8';
   const tier = codeTier(f);
-  const badgeColor = tier === 'Qc' ? '#004393' : tier === 'Rt' ? '#2E7D32' : tier === 'V' ? '#6A1B9A' : '#E65100';
+  const badgeColor = tier === 'Qc' ? '#004393' : tier === 'Rt' ? '#2E7D32' : tier === 'V' ? '#6A1B9A' : /^SW/.test(tier) ? '#0e9594' : '#E65100';
   ctx.fillStyle = NAVY; ctx.fillRect(0, 0, W, H);
   let photo = null, logo = null, qr = null;
   try { logo = await loadImg('ozbak-logo.png'); } catch (e) {}
@@ -2340,7 +2526,7 @@ function outboxDiagHTML() {
 const OFFLINE_CACHE = 'ozbak-photos';
 const OFFLINE_KEY = 'ozbakOfflineRegionsV1';
 const OFFLINE_LIFELIST = '__lifelist__';
-const offlineLabel = (key) => key === OFFLINE_LIFELIST ? t('offline_lifelist') : key;
+const offlineLabel = (key) => key === OFFLINE_LIFELIST ? t('offline_lifelist') : key.startsWith('__zone_') ? zoneLabel(key.slice(7, -2)) : key;
 function offlineManifest() { try { return JSON.parse(localStorage.getItem(OFFLINE_KEY) || '{}') || {}; } catch (e) { return {}; } }
 function saveOfflineManifest(m) { try { localStorage.setItem(OFFLINE_KEY, JSON.stringify(m)); } catch (e) {} }
 function offlineRegions() {
@@ -2349,6 +2535,9 @@ function offlineRegions() {
 }
 function offlineUrlsFor(region) {
   if (region === OFFLINE_LIFELIST) return [...new Set(state.fish.filter((f) => ['main', 'subspecies', 'hybrids'].includes(f.gallery) && f.photo).map((f) => f.photo))];
+  /* Saltwater zone pack: SW fiches + mirrors present in the zone;
+     shared drawings are downloaded once (Set). */
+  if (region.startsWith('__zone_')) { const z = region.slice(7, -2); return [...new Set(missingSaltwater().filter((f) => presenceZones(f).includes(z) && f.photo).map((f) => f.photo))]; }
   return [...new Set(missingUnified().filter((f) => (f.regions || []).includes(region) && f.photo).map((f) => f.photo))];
 }
 function fmtMB(bytes) { return (bytes / 1e6).toFixed(1).replace('.', lang === 'fr' ? ',' : '.'); }
@@ -2362,7 +2551,8 @@ function offlinePanelHTML() {
   const m = offlineManifest();
   const lifelistBox = '<label style="background:#004393;color:#fff;border-color:#004393;font-weight:700"><input type="checkbox" name="offline-region" value="' + OFFLINE_LIFELIST + '" style="accent-color:#E8B84B"' + (m[OFFLINE_LIFELIST] ? ' checked' : '') + '> ' + esc(t('offline_lifelist')) + ' (' + offlineUrlsFor(OFFLINE_LIFELIST).length + ')' + (m[OFFLINE_LIFELIST] ? ' ✓' : '') + '</label>';
   const boxes = lifelistBox + offlineRegions().map((r) =>
-    '<label><input type="checkbox" name="offline-region" value="' + esc(r) + '"' + (m[r] ? ' checked' : '') + '> ' + esc(r) + ' (' + offlineUrlsFor(r).length + ')' + (m[r] ? ' ✓' : '') + '</label>').join('');
+    '<label><input type="checkbox" name="offline-region" value="' + esc(r) + '"' + (m[r] ? ' checked' : '') + '> ' + esc(r) + ' (' + offlineUrlsFor(r).length + ')' + (m[r] ? ' ✓' : '') + '</label>').join('') +
+    SW_ZONES.map((z) => { const key = '__zone_' + z + '__'; return '<label style="border-color:#0e9594"><input type="checkbox" name="offline-region" value="' + key + '"' + (m[key] ? ' checked' : '') + '> ' + esc(zoneLabel(z)) + ' (' + offlineUrlsFor(key).length + ')' + (m[key] ? ' ✓' : '') + '</label>'; }).join('');
   return '<div class="panel" id="adm-offline"><div class="panel-head"><h3>' + esc(t('offline_title')) + '</h3><button class="show-btn" type="button" data-toggle-panel="adm-offline-body">' + esc(t('adm_show')) + '</button></div>' +
     '<div id="adm-offline-body" hidden><p>' + esc(t('offline_text')) + '</p>' +
     '<div class="radio-row">' + boxes + '</div>' +
@@ -2727,9 +2917,10 @@ function fillForm(f) {
   formPhoto = f.photo || null; showPhotoPreview();
 }
 function startTransfer(id) {
+  const fromSwPage = route.name === 'gallery' && route.gallery === 'missing_sw';
   transferFromId = id; editId = null; go({ name: 'admin' });
   const f = state.fish.find((x) => x.id === id);
-  if (f && $('#fishForm')) { fillForm(f); if (!$('#af_date').value) $('#af_date').value = todayLocalISO(); $('#af_gallery').value = 'main'; $('#af_status').value = 'caught'; $('#formTitle').textContent = t('transfer') + ' — ' + primaryName(f); }
+  if (f && $('#fishForm')) { fillForm(f); if (fromSwPage || f.gallery === 'missing_sw') $('#af_water').value = 'Saltwater'; if (!$('#af_date').value) $('#af_date').value = todayLocalISO(); $('#af_gallery').value = 'main'; $('#af_status').value = 'caught'; $('#formTitle').textContent = t('transfer') + ' — ' + primaryName(f); }
 }
 function wireAdmin() {
   const icb = document.getElementById('inatCheckBtn');
@@ -2752,7 +2943,7 @@ function wireAdmin() {
         if (tn && sn && tn !== sn && !sn.startsWith(tn) && !tn.startsWith(sn)) bad.push('#' + x.f.num + ' ' + x.f.scientific + ' → ' + o.taxon.name);
       });
       let taxaLine='';
-      try { const tids=[...new Set(Object.values(INAT_TAXA))]; const tfound={};
+      try { const tids=[...new Set(Object.values(INAT_TAXA).concat(Object.values(INAT_TAXA_SW)))]; const tfound={};
         for(let i=0;i<tids.length;i+=30){const r=await fetch('https://api.inaturalist.org/v1/taxa/'+tids.slice(i,i+30).join(','));const j=await r.json();(j.results||[]).forEach(x=>{tfound[x.id]=x;});}
         const tbad=tids.filter(id=>!tfound[id]||tfound[id].is_active===false);
         taxaLine='<br>'+(tbad.length?'⚠️ Taxons Manquants à vérifier ('+tbad.length+'): '+tbad.join(', '):'✅ Taxons Manquants : tout est beau ('+tids.length+')');
@@ -3170,7 +3361,7 @@ function wireAdmin() {
     let transferDbId = null, transferTable = 'missing_species';
     if (wasTransfer) {
       const tf = state.fish.find((x) => x.id === transferFromId);
-      if (tf) { transferDbId = tf.dbId || null; transferTable = tf.gallery === 'missing_rt' ? 'missing_rt' : tf.gallery === 'missing_v' ? 'missing_v' : tf.gallery === 'missing_tmp' ? 'missing_tmp' : 'missing_species'; }
+      if (tf) { transferDbId = tf.dbId || null; transferTable = tableForGallery(tf.gallery); }
       state.fish = state.fish.filter((x) => x.id !== transferFromId);
     }
     if (asPending) {
@@ -3206,7 +3397,7 @@ $('#themeToggle').addEventListener('click', () => { const dark = document.docume
 document.addEventListener('click', (e) => {
   const el = e.target.closest('[data-stat-kind]'); if (!el) return;
   const kind = el.getAttribute('data-stat-kind'), val = el.getAttribute('data-stat-value') || '';
-  galFilters = { q: '', family: '', type: '', code: '', country: '', place: '', year: '', region: '', endemic: false, unique: false, sort: 'number', dir: 'desc' };
+  galFilters = { q: '', family: '', type: '', code: '', country: '', place: '', year: '', region: '', zone: '', endemic: false, unique: false, sort: 'number', dir: 'desc' };
   if (kind === 'place') { const parts = val.split('|'); galFilters.country = parts[0] || ''; galFilters.place = parts[1] || ''; }
   else galFilters[kind] = val;
   window._lastGal = 'main';
@@ -3214,6 +3405,9 @@ document.addEventListener('click', (e) => {
 });
 $('#langToggle').addEventListener('click', () => { lang = lang === 'en' ? 'fr' : 'en'; localStorage.setItem(LANG_KEY, lang); render(); });
 $('#burger').addEventListener('click', () => $('#mainnav').classList.toggle('open'));
+document.querySelectorAll('.mainnav .drop').forEach(wireDrop);
+document.addEventListener('click', (e) => { if (!e.target.closest('.drop')) closeDrops(); });
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeDrops(); });
 $('#popupClose').addEventListener('click', closePopup);
 $('#popup').addEventListener('click', (e) => { if (e.target.id === 'popup') closePopup(); });
 
