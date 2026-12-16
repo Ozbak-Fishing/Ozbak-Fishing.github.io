@@ -20,7 +20,7 @@ let state = null;
 let adminUnlocked = false; // true only when signed in AND verified as admin in Supabase (user_roles)
 let formPhoto = null;        // dataURL chosen/cropped in the admin form
 let tmpPhotoDataUrl = null;  // optional photo chosen in the Tmp form
-const APP_VERSION = 'r112'
+const APP_VERSION = 'r113'
 const DATA_DATE = '2026-12-13';   // shown in Admin summary; bump with data.json on each deploy
 let transferFromId = null;   // missing_qc fish id being transferred
 let editId = null;           // fish id being edited
@@ -2733,7 +2733,7 @@ function startTransfer(id) {
 }
 function wireAdmin() {
   const icb = document.getElementById('inatCheckBtn');
-  if (icb) icb.addEventListener('click', async () => {
+  const runInatCheck = async () => {
     const out = document.getElementById('inatCheckResult'); out.textContent = t('health_inat_checking');
     const caught = state.fish.filter((f) => ['main','subspecies','hybrids'].includes(f.gallery) && f.inaturalist);
     const items = caught.map((f) => { const m = String(f.inaturalist).match(/observations\/(\d+)/); return { f, id: m ? m[1] : null }; });
@@ -2759,7 +2759,14 @@ function wireAdmin() {
       } catch(e2){ taxaLine='<br>⚠️ Taxons : '+esc(e2.message); }
       out.innerHTML = (bad.length ? '⚠️ ' + esc(t('health_inat_bad')) + ' (' + bad.length + ')<br>' + bad.map(esc).join('<br>') : '✅ ' + esc(t('health_inat_ok')) + ' (' + caught.length + ')') + taxaLine;
     } catch (e) { out.textContent = '⚠️ ' + e.message; }
-  });
+    try { localStorage.setItem('ozbakInatCheck', JSON.stringify({ at: Date.now(), html: out.innerHTML })); } catch (e) {}
+  };
+  if (icb) icb.addEventListener('click', runInatCheck);
+  try { const saved = JSON.parse(localStorage.getItem('ozbakInatCheck') || 'null');
+    const out0 = document.getElementById('inatCheckResult');
+    if (saved && out0) out0.innerHTML = '<div>' + (state.lang === 'fr' ? 'Dernier contrôle : ' : 'Last check: ') + esc(new Date(saved.at).toLocaleDateString(state.lang === 'fr' ? 'fr-CA' : 'en-CA')) + '</div>' + saved.html;
+    if (icb && (!saved || Date.now() - saved.at > 86400000) && navigator.onLine) runInatCheck();
+  } catch (e) {}
 
   const loginForm = $('#loginForm');
   if (loginForm) {
