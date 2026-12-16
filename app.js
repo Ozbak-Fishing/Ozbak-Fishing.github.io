@@ -20,8 +20,8 @@ let state = null;
 let adminUnlocked = false; // true only when signed in AND verified as admin in Supabase (user_roles)
 let formPhoto = null;        // dataURL chosen/cropped in the admin form
 let tmpPhotoDataUrl = null;  // optional photo chosen in the Tmp form
-const APP_VERSION = 'r113'
-const DATA_DATE = '2026-12-13';   // shown in Admin summary; bump with data.json on each deploy
+const APP_VERSION = 'r114'
+const DATA_DATE = '2026-12-15';   // shown in Admin summary; bump with data.json on each deploy
 let transferFromId = null;   // missing_qc fish id being transferred
 let editId = null;           // fish id being edited
 let pendingEditId = null;    // fish to load when Admin opens (popup Edit button)
@@ -42,7 +42,7 @@ const T = {
     prio_title_qc: '★ Québec priorities', prio_title_voy: '★ Travel priorities', prio_add: '☆ Make priority', prio_remove: '★ Remove from priorities',
     prio_full: 'You already have 5 priority quests — remove one first.',
     stats: 'Statistics',
-    stat_year: 'By year', stat_place: 'By country / place', stat_water: 'Freshwater vs Saltwater', stat_family: 'By family',
+    stat_year: 'By year', stat_place: 'By country / region', stat_water: 'Freshwater vs Saltwater', stat_family: 'By family',
     stat_curve: 'Cumulative progress', stats_open: 'View statistics',
     stat_goal_lifelist: 'Lifelist — main species', stat_goal_qc: 'Québec — freshwater fish',
     stat_records: 'Records',
@@ -56,7 +56,7 @@ const T = {
     goal_qc_target: 'Québec goal', goals_note: 'Both counts are automatic: the lifelist count is your main species caught, and the Québec count is the goal minus your remaining Missing QC quests.',
     goals_saved: 'Goals saved — they will apply on all your devices.', save_btn: 'Save',
     search_ph: 'Search a species…',
-    all_families: 'All families', all_types: 'All types', all_codes: 'All codes', all_countries: 'All countries', all_places: 'All places', all_years: 'All years',
+    all_families: 'All families', all_types: 'All types', all_codes: 'All codes', all_countries: 'All countries', all_places: 'All regions', all_years: 'All years',
     f_local: 'Local name (optional)', local_name: 'Local name',
     f_endemic: '★ Endemic species', endemic: 'Endemic', endemic_only: '★ Endemics only', unique_only: '◆ Uniques only', unique_region: 'Unique to the region',
     code_legend: 'Qc = Québec species (can be caught elsewhere) · Rt = road trip · V = travel · Tmp = temporary, information to validate · ★ = endemic',
@@ -73,7 +73,7 @@ const T = {
     grid: 'Grid', list: 'List',
     identification: 'Identification', scientific: 'Scientific name', english: 'English name',
     french: 'French name', family: 'Family', water_type: 'Water type', capture: 'Capture',
-    date: 'Date', country: 'Country', place: 'Place', notes: 'Notes', share: 'Share', card_btn: 'Card', card_title: 'Your Instagram card', download: 'Download',
+    date: 'Date', country: 'Country', place: 'Region', notes: 'Notes', share: 'Share', card_btn: 'Card', card_title: 'Your Instagram card', download: 'Download',
     inat: 'See the identification on iNaturalist (other photos)',
     quest: 'Quest', suggested_place: 'Suggested place', when: 'When',
     gal_main_d: 'My main collection of caught fish species.',
@@ -107,7 +107,7 @@ const T = {
     add_title: 'Add a fish', edit_title: 'Edit a fish',
     f_gallery: 'Gallery', f_status: 'Add as', st_pending: 'Pending confirmation (shown as Unconfirmed)', st_caught: 'Confirmed (gets the next number)',
     f_en: 'English name', f_fr: 'French name', f_sci: 'Scientific name', f_family: 'Family',
-    f_water: 'Water type', f_date: 'Capture date', f_country: 'Country', f_place: 'Place (province / state / region)',
+    f_water: 'Water type', f_date: 'Capture date', f_country: 'Country', f_place: 'Region (province / state)',
     f_notes: 'Notes', f_inat: 'iNaturalist link (optional)', f_photo: 'Photo — pick from the device gallery',
     crop_hint: 'Crop: drag the photo, use the zoom slider, then Apply crop. The original on the phone is never touched.',
     apply_crop: 'Apply crop', skip_crop: 'Keep full photo', photo_ready: 'Photo ready ✓',
@@ -157,7 +157,7 @@ const T = {
     prio_title_qc: '★ Priorités Québec', prio_title_voy: '★ Priorités Voyages', prio_add: '☆ Mettre en prioritaire', prio_remove: '★ Retirer des prioritaires',
     prio_full: 'Tu as déjà 5 quêtes prioritaires — retire-en une d\'abord.',
     stats: 'Statistiques',
-    stat_year: 'Par année', stat_place: 'Par pays / lieu', stat_water: 'Eau douce vs eau salée', stat_family: 'Par famille',
+    stat_year: 'Par année', stat_place: 'Par pays / région', stat_water: 'Eau douce vs eau salée', stat_family: 'Par famille',
     stat_curve: 'Progression cumulée', stats_open: 'Voir les statistiques',
     stat_goal_lifelist: 'Lifelist — espèces principales', stat_goal_qc: 'Québec — poissons d\'eau douce',
     stat_records: 'Records',
@@ -171,7 +171,7 @@ const T = {
     goal_qc_target: 'Objectif Québec', goals_note: 'Les deux nombres sont automatiques : celui de la lifelist, ce sont tes espèces principales prises ; celui du Québec, c\'est l\'objectif moins tes quêtes Missing QC restantes.',
     goals_saved: 'Objectifs enregistrés — ils s\'appliqueront sur tous tes appareils.', save_btn: 'Enregistrer',
     search_ph: 'Rechercher une espèce…',
-    all_families: 'Toutes les familles', all_types: 'Tous types', all_codes: 'Tous les codes', all_countries: 'Tous les pays', all_places: 'Tous les lieux', all_years: 'Toutes les années',
+    all_families: 'Toutes les familles', all_types: 'Tous types', all_codes: 'Tous les codes', all_countries: 'Tous les pays', all_places: 'Toutes les régions', all_years: 'Toutes les années',
     f_local: 'Nom local (optionnel)', local_name: 'Nom local',
     f_endemic: '★ Espèce endémique', endemic: 'Endémique', endemic_only: '★ Endémiques seulement', unique_only: '◆ Uniques seulement', unique_region: 'Unique à la région',
     code_legend: 'Qc = espèce du Québec (peut être prise ailleurs) · Rt = road trip · V = voyage · Tmp = temporaire, information à valider · ★ = endémique',
@@ -189,7 +189,7 @@ const T = {
     grid: 'Grille', list: 'Liste',
     identification: 'Identification', scientific: 'Nom scientifique', english: 'Nom anglais',
     french: 'Nom français', family: 'Famille', water_type: "Type d'eau", capture: 'Capture',
-    date: 'Date', country: 'Pays', place: 'Lieu', notes: 'Notes', share: 'Partager', card_btn: 'Carte', card_title: 'Ta carte Instagram', download: 'Télécharger',
+    date: 'Date', country: 'Pays', place: 'Région', notes: 'Notes', share: 'Partager', card_btn: 'Carte', card_title: 'Ta carte Instagram', download: 'Télécharger',
     inat: "Voir l'identification sur iNaturalist (autres photos)",
     quest: 'Quête', suggested_place: 'Lieu suggéré', when: 'Quand',
     gal_main_d: 'Ma collection principale d’espèces de poissons capturées.',
@@ -223,7 +223,7 @@ const T = {
     add_title: 'Ajouter un poisson', edit_title: 'Modifier un poisson',
     f_gallery: 'Galerie', f_status: 'Ajouter comme', st_pending: 'En attente de confirmation (affiché Non confirmé)', st_caught: 'Confirmé (reçoit le prochain numéro)',
     f_en: 'Nom anglais', f_fr: 'Nom français', f_sci: 'Nom scientifique', f_family: 'Famille',
-    f_water: "Type d'eau", f_date: 'Date de capture', f_country: 'Pays', f_place: 'Lieu (province / État / région)',
+    f_water: "Type d'eau", f_date: 'Date de capture', f_country: 'Pays', f_place: 'Région (province / État)',
     f_notes: 'Notes', f_inat: 'Lien iNaturalist (optionnel)', f_photo: 'Photo — choisir dans la galerie du téléphone',
     crop_hint: "Recadrage : déplace la photo, utilise le zoom, puis Appliquer. L'original du téléphone n'est jamais touché.",
     apply_crop: 'Appliquer le recadrage', skip_crop: 'Garder la photo entière', photo_ready: 'Photo prête ✓',
