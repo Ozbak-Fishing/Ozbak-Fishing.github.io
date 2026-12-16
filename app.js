@@ -20,7 +20,7 @@ let state = null;
 let adminUnlocked = false; // true only when signed in AND verified as admin in Supabase (user_roles)
 let formPhoto = null;        // dataURL chosen/cropped in the admin form
 let tmpPhotoDataUrl = null;  // optional photo chosen in the Tmp form
-const APP_VERSION = 'r122'
+const APP_VERSION = 'r123'
 const DATA_DATE = '2026-12-16';   // shown in Admin summary; bump with data.json on each deploy
 let transferFromId = null;   // missing_qc fish id being transferred
 let editId = null;           // fish id being edited
@@ -1033,7 +1033,7 @@ const missingSaltwater = () => missingSwAll().concat(mirrorsAll());
 const saltRegions = (f) => (f.gallery === 'missing_sw' ? (f.regions || []) : (f.sw_regions || []));
 /* Presence zones are DERIVED from saltwater regions (multi-zone); the
    code never changes — Gulf Stream orphans stay SWd, present SWc+SWd. */
-const SW_REGION_ZONE = { 'Québec': 'SWa', 'Maine': 'SWb', 'New York': 'SWc', 'New Jersey': 'SWc', 'Pennsylvanie (tidal)': 'SWc', 'Virginie': 'SWc', 'Caroline du Nord': 'SWd', 'Floride': 'SWd' };
+const SW_REGION_ZONE = { 'Québec': 'SWa', 'Maine': 'SWb', 'New York': 'SWc', 'New Jersey': 'SWc', 'Pennsylvanie': 'SWc', 'Virginie': 'SWc', 'Caroline du Nord': 'SWd', 'Floride': 'SWd' };
 const SW_ZONES = ['SWa', 'SWb', 'SWc', 'SWd'];
 const SW_ZONE_LABEL = {
   en: { SWa: 'St. Lawrence', SWb: 'New England / Gulf of Maine', SWc: 'Mid-Atlantic', SWd: 'Southeastern United States' },
@@ -1041,7 +1041,7 @@ const SW_ZONE_LABEL = {
 };
 const zoneLabel = (z) => z + ' — ' + ((SW_ZONE_LABEL[lang] || SW_ZONE_LABEL.en)[z] || z);
 const presenceZones = (f) => SW_ZONES.filter((z) => saltRegions(f).some((r) => SW_REGION_ZONE[r] === z));
-const SW_REGION_ORDER = ['Québec', 'Maine', 'New York', 'New Jersey', 'Pennsylvanie (tidal)', 'Virginie', 'Caroline du Nord', 'Floride'];
+const SW_REGION_ORDER = ['Québec', 'Maine', 'New York', 'New Jersey', 'Pennsylvanie', 'Virginie', 'Caroline du Nord', 'Floride'];
 function tableForGallery(gallery) {
   return gallery === 'missing_rt' ? 'missing_rt' : gallery === 'missing_v' ? 'missing_v' : gallery === 'missing_tmp' ? 'missing_tmp' : gallery === 'missing_sw' ? 'missing_sw' : 'missing_species';
 }
@@ -1811,7 +1811,7 @@ const REGIONS = ['Québec', 'Ontario', 'New Jersey', 'Maine', 'Vermont', 'New Yo
 /* Pays de chaque région : une fiche peut avoir plusieurs pays, comme elle a
    plusieurs régions (Québec/Ontario -> Canada, les 9 États -> Usa). Une future
    région de voyage (Travel) devra ajouter son pays ici. */
-const REGION_COUNTRY = { 'Québec': 'Canada', 'Ontario': 'Canada', 'New Jersey': 'Usa', 'New York': 'Usa', 'Pennsylvanie': 'Usa', 'Connecticut': 'Usa', 'Massachusetts': 'Usa', 'Rhode Island': 'Usa', 'Maine': 'Usa', 'Vermont': 'Usa', 'New Hampshire': 'Usa', 'Virginie-Occidentale': 'Usa', 'Virginie': 'Usa', 'Kentucky': 'Usa', 'Caroline du Nord': 'Usa', 'Pennsylvanie (tidal)': 'Usa', 'Floride': 'Usa' };
+const REGION_COUNTRY = { 'Québec': 'Canada', 'Ontario': 'Canada', 'New Jersey': 'Usa', 'New York': 'Usa', 'Pennsylvanie': 'Usa', 'Connecticut': 'Usa', 'Massachusetts': 'Usa', 'Rhode Island': 'Usa', 'Maine': 'Usa', 'Vermont': 'Usa', 'New Hampshire': 'Usa', 'Virginie-Occidentale': 'Usa', 'Virginie': 'Usa', 'Kentucky': 'Usa', 'Caroline du Nord': 'Usa', 'Floride': 'Usa' };
 const countriesFor = (regions) => [...new Set((regions || []).map((r) => REGION_COUNTRY[r]).filter(Boolean))];
 const countryLabel = (f) => (f.countries && f.countries.length ? f.countries : [f.country]).filter(Boolean).join(', ');
 let galFilters = { q: '', family: '', type: '', code: '', country: '', place: '', year: '', region: '', zone: '', endemic: false, unique: false, sort: 'number', dir: 'desc' };

@@ -920,7 +920,7 @@
    "priority": true,
    "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/missing-1758159447124-twgw17trljf.png",
    "regions": "Québec, New Jersey, Maine, New York, Pennsylvanie, Connecticut, Massachusetts, Rhode Island",
-   "sw_regions": "Pennsylvanie (tidal), Québec"
+   "sw_regions": "Pennsylvanie, Québec"
   },
   {
    "quest_num": "8",
@@ -977,7 +977,7 @@
    "priority": false,
    "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/missing-1758237326178-43dk7l62gtm.png",
    "regions": "Québec, Ontario, New Jersey, Maine, Vermont, New York, Pennsylvanie, Connecticut, Massachusetts, New Hampshire, Rhode Island",
-   "sw_regions": "Maine, New Jersey, New York, Pennsylvanie (tidal), Québec"
+   "sw_regions": "Maine, New Jersey, New York, Pennsylvanie, Québec"
   },
   {
    "quest_num": "15",
@@ -992,7 +992,7 @@
    "priority": false,
    "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/missing-1758379373146-4voigp1tut9.png",
    "regions": "Québec, Ontario, New Jersey, Maine, Vermont, New York, Pennsylvanie, Connecticut, Massachusetts, New Hampshire, Rhode Island",
-   "sw_regions": "Pennsylvanie (tidal)"
+   "sw_regions": "Pennsylvanie"
   },
   {
    "quest_num": "16",
@@ -1007,7 +1007,7 @@
    "priority": false,
    "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/missing-1758379461985-8xlnrsmnfgo.png",
    "regions": "Québec, New Jersey, Maine, Vermont, New York, Pennsylvanie, Connecticut, Massachusetts, New Hampshire, Rhode Island",
-   "sw_regions": "Pennsylvanie (tidal), Québec"
+   "sw_regions": "Pennsylvanie, Québec"
   },
   {
    "quest_num": "20",
@@ -1640,7 +1640,7 @@
    "priority": false,
    "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/missing-1758586105425-539xc02b9un.png",
    "regions": "Québec, New Jersey, Maine, New York, Pennsylvanie, Connecticut, Massachusetts, Rhode Island",
-   "sw_regions": "Maine, New Jersey, New York, Pennsylvanie (tidal), Québec"
+   "sw_regions": "Maine, New Jersey, New York, Pennsylvanie, Québec"
   },
   {
    "quest_num": "85",
@@ -2037,7 +2037,7 @@
    "endemic": false,
    "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/Rt2_Acipenser-brevirostrum-crop.jpg",
    "is_priority": false,
-   "sw_regions": "Pennsylvanie (tidal)"
+   "sw_regions": "Pennsylvanie"
   },
   {
    "rt_code": 3,
@@ -2064,7 +2064,7 @@
    "endemic": false,
    "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/Rt4_Alosa-mediocris.png",
    "is_priority": false,
-   "sw_regions": "New Jersey, New York, Pennsylvanie (tidal)"
+   "sw_regions": "New Jersey, New York, Pennsylvanie"
   },
   {
    "rt_code": 5,
@@ -2078,7 +2078,7 @@
    "endemic": false,
    "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/Rt5_Ameiurus-catus.jpg",
    "is_priority": false,
-   "sw_regions": "Pennsylvanie (tidal)"
+   "sw_regions": "Pennsylvanie"
   },
   {
    "rt_code": 6,
@@ -2105,7 +2105,7 @@
    "endemic": false,
    "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/Rt7_Anchoa-mitchilli-v2.jpg",
    "is_priority": false,
-   "sw_regions": "New Jersey, New York, Pennsylvanie (tidal)"
+   "sw_regions": "New Jersey, New York, Pennsylvanie"
   },
   {
    "rt_code": 8,
@@ -2132,7 +2132,7 @@
    "endemic": false,
    "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/Rt9_Brevoortia-tyrannus-crop.jpg",
    "is_priority": false,
-   "sw_regions": "Maine, New Jersey, New York, Pennsylvanie (tidal), Québec"
+   "sw_regions": "Maine, New Jersey, New York, Pennsylvanie, Québec"
   },
   {
    "rt_code": 10,
@@ -2212,7 +2212,7 @@
    "endemic": false,
    "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/Rt15_Channa-argus-crop.jpg",
    "is_priority": false,
-   "sw_regions": "Pennsylvanie (tidal)"
+   "sw_regions": "Pennsylvanie"
   },
   {
    "rt_code": 16,
@@ -2421,7 +2421,7 @@
    "endemic": false,
    "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/Rt33_Cyprinodon-variegatus.jpg",
    "is_priority": false,
-   "sw_regions": "New Jersey, New York, Pennsylvanie (tidal)"
+   "sw_regions": "New Jersey, New York, Pennsylvanie"
   },
   {
    "rt_code": 34,
@@ -2695,7 +2695,7 @@
    "endemic": false,
    "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/Rt54_Fundulus-majalis.jpg",
    "is_priority": false,
-   "sw_regions": "New Jersey, New York, Pennsylvanie (tidal)"
+   "sw_regions": "New Jersey, New York, Pennsylvanie"
   },
   {
    "rt_code": 55,
@@ -2813,7 +2813,7 @@
    "endemic": false,
    "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/Rt63_Ictalurus-furcatus.jpg",
    "is_priority": false,
-   "sw_regions": "Pennsylvanie (tidal)"
+   "sw_regions": "Pennsylvanie"
   },
   {
    "rt_code": 64,
@@ -3036,7 +3036,7 @@
    "endemic": false,
    "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/Rt80_Menidia-menidia.jpg",
    "is_priority": false,
-   "sw_regions": "Maine, New Jersey, New York, Pennsylvanie (tidal), Québec"
+   "sw_regions": "Maine, New Jersey, New York, Pennsylvanie, Québec"
   },
   {
    "rt_code": 81,
@@ -3545,7 +3545,7 @@
    "endemic": false,
    "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/Rt121_Pylodictis-olivaris.jpg",
    "is_priority": false,
-   "sw_regions": "Pennsylvanie (tidal)"
+   "sw_regions": "Pennsylvanie"
   },
   {
    "rt_code": 122,
@@ -3638,7 +3638,7 @@
    "endemic": false,
    "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/Rt129_Trinectes-maculatus-crop.jpg",
    "is_priority": false,
-   "sw_regions": "New Jersey, New York, Pennsylvanie (tidal)"
+   "sw_regions": "New Jersey, New York, Pennsylvanie"
   },
   {
    "rt_code": 130,
@@ -4270,8 +4270,8 @@
    "name_fr": "Harengule jagane",
    "name_en": "Scaled Sardine",
    "family": "Dorosomatidae",
-   "regions": "Floride",
-   "notes": "Extrêmement rare au nord du cap Hatteras (NOAA) ; égaré au nord, régulier Floride/Golfe.",
+   "regions": "Caroline du Nord, Floride",
+   "notes": "Régulier dès la Caroline du Nord ; extrêmement rare au nord du cap Hatteras, Virginie/New Jersey : égarés.",
    "status": "missing",
    "endemic": false,
    "photo": null,
@@ -5315,7 +5315,7 @@
     "Caroline du Nord",
     "Floride"
    ],
-   "notes": "Pennsylvanie (tidal) : doute, présence régulière non prouvée.",
+   "notes": "Pennsylvanie : doute, présence régulière non prouvée.",
    "status": "missing",
    "endemic": false,
    "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/SWc06_Bairdiella-chrysoura.jpg",
@@ -5473,7 +5473,7 @@
    "regions": [
     "New York",
     "New Jersey",
-    "Pennsylvanie (tidal)",
+    "Pennsylvanie",
     "Virginie",
     "Caroline du Nord",
     "Floride"
@@ -5554,7 +5554,7 @@
    "regions": [
     "New York",
     "New Jersey",
-    "Pennsylvanie (tidal)",
+    "Pennsylvanie",
     "Virginie",
     "Caroline du Nord",
     "Floride"
@@ -5635,7 +5635,7 @@
    "regions": [
     "New York",
     "New Jersey",
-    "Pennsylvanie (tidal)",
+    "Pennsylvanie",
     "Virginie",
     "Caroline du Nord",
     "Floride"
@@ -5717,7 +5717,7 @@
     "Maine",
     "New York",
     "New Jersey",
-    "Pennsylvanie (tidal)",
+    "Pennsylvanie",
     "Virginie",
     "Caroline du Nord",
     "Floride"
@@ -5759,7 +5759,7 @@
     "Maine",
     "New York",
     "New Jersey",
-    "Pennsylvanie (tidal)",
+    "Pennsylvanie",
     "Virginie",
     "Caroline du Nord",
     "Floride"
@@ -5818,8 +5818,8 @@
    "name_fr": "",
    "name_en": "Leopard Searobin",
    "family": "Triglidae",
-   "regions": "Caroline du Nord, Floride",
-   "notes": "Régulier dès la Caroline du Nord, marginal en Virginie ; égaré au NJ (Wreck Pond, juin 2024).",
+   "regions": "Virginie, Caroline du Nord, Floride",
+   "notes": "Virginie : bord nord marginal ; égaré au NJ (Wreck Pond, juin 2024).",
    "status": "missing",
    "endemic": false,
    "photo": null,
@@ -5967,8 +5967,8 @@
    "name_fr": "Sergent-major",
    "name_en": "Sergeant Major",
    "family": "Pomacentridae",
-   "regions": "New Jersey, Floride",
-   "notes": "Orphelin du Gulf Stream — pris égaré au NJ ; vraie zone Floride (SWd) ; Égaré au New Jersey (Gulf Stream) ; régulier en Floride.",
+   "regions": "New Jersey, Caroline du Nord, Floride",
+   "notes": "Orphelin du Gulf Stream — égaré au NJ ; régulier dès la Caroline du Nord. New York : rare ; Virginie : non confirmée.",
    "status": "missing",
    "endemic": false,
    "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/SWd01_Abudefduf-saxatilis.jpg",
@@ -5981,8 +5981,8 @@
    "name_fr": "Poisson-papillon quatre-yeux",
    "name_en": "Foureye Butterflyfish",
    "family": "Chaetodontidae",
-   "regions": "New Jersey, Floride",
-   "notes": "Orphelin du Gulf Stream — pris égaré au NJ ; vraie zone Floride (SWd) ; Égaré au New Jersey (Gulf Stream) ; régulier en Floride.",
+   "regions": "New Jersey, Caroline du Nord, Floride",
+   "notes": "Orphelin du Gulf Stream — égaré au NJ ; régulier dès la Caroline du Nord. Massachusetts/New York : égarés ; Virginie : non confirmée.",
    "status": "missing",
    "endemic": false,
    "photo": null,
@@ -5995,8 +5995,8 @@
    "name_fr": "Poisson-papillon ocellé",
    "name_en": "Spotfin Butterflyfish",
    "family": "Chaetodontidae",
-   "regions": "New Jersey, Floride",
-   "notes": "Orphelin du Gulf Stream — pris égaré au NJ ; vraie zone Floride (SWd) ; Égaré au New Jersey (Gulf Stream) ; régulier en Floride.",
+   "regions": "New York, New Jersey, Virginie, Caroline du Nord, Floride",
+   "notes": "Saisonnier prévisible à New York/New Jersey ; Maine/Nouvelle-Écosse : égarés.",
    "status": "missing",
    "endemic": false,
    "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/SWd03_Chaetodon-ocellatus.jpg",
@@ -6009,8 +6009,8 @@
    "name_fr": "Poisson-papillon rayé",
    "name_en": "Banded Butterflyfish",
    "family": "Chaetodontidae",
-   "regions": "New Jersey, Floride",
-   "notes": "Orphelin du Gulf Stream — pris égaré au NJ ; vraie zone Floride (SWd) ; Égaré au New Jersey (Gulf Stream) ; régulier en Floride.",
+   "regions": "New York, New Jersey, Virginie, Caroline du Nord, Floride",
+   "notes": "Virginie dans l'aire régulière ; New York saisonnier, fréquence douteuse ; Massachusetts : égaré.",
    "status": "missing",
    "endemic": false,
    "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/SWd04_Chaetodon-striatus.jpg",
@@ -6023,8 +6023,8 @@
    "name_fr": "Poisson-cornet à taches bleues",
    "name_en": "Bluespotted Cornetfish",
    "family": "Fistulariidae",
-   "regions": "New Jersey, Floride",
-   "notes": "Orphelin du Gulf Stream — pris égaré au NJ ; vraie zone Floride (SWd) ; Égaré au New Jersey (Gulf Stream) ; régulier en Floride.",
+   "regions": "New York, New Jersey, Virginie, Caroline du Nord, Floride",
+   "notes": "New York : uncommon but regular ; statut d'égaré au nord de la Caroline du Nord discuté.",
    "status": "missing",
    "endemic": false,
    "photo": null,
@@ -6037,8 +6037,8 @@
    "name_fr": "Gorette tomtate",
    "name_en": "Tomtate",
    "family": "Haemulidae",
-   "regions": "New Jersey, Floride",
-   "notes": "Orphelin du Gulf Stream — pris égaré au NJ ; vraie zone Floride (SWd) ; Égaré au New Jersey (Gulf Stream) ; régulier en Floride.",
+   "regions": "New Jersey, Caroline du Nord, Floride",
+   "notes": "Orphelin du Gulf Stream — égaré au NJ ; régulier au sud du cap Hatteras. Virginie : douteuse ; New York/Massachusetts : égarés.",
    "status": "missing",
    "endemic": false,
    "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/SWd06_Haemulon-aurolineatum.jpg",
@@ -6051,8 +6051,8 @@
    "name_fr": "Ange bleu",
    "name_en": "Blue Angelfish",
    "family": "Pomacanthidae",
-   "regions": "New Jersey, Floride",
-   "notes": "Orphelin du Gulf Stream — pris égaré au NJ ; vraie zone Floride (SWd) ; Égaré au New Jersey (Gulf Stream) ; régulier en Floride.",
+   "regions": "New Jersey, Caroline du Nord, Floride",
+   "notes": "Orphelin du Gulf Stream — égaré au NJ ; régulier dès la Caroline du Nord.",
    "status": "missing",
    "endemic": false,
    "photo": null,
@@ -6065,8 +6065,8 @@
    "name_fr": "Kyphose des Bermudes",
    "name_en": "Bermuda Chub",
    "family": "Kyphosidae",
-   "regions": "New Jersey, Floride",
-   "notes": "Orphelin du Gulf Stream — pris égaré au NJ ; vraie zone Floride (SWd) ; Égaré au New Jersey (Gulf Stream) ; régulier en Floride.",
+   "regions": "New Jersey, Caroline du Nord, Floride",
+   "notes": "Orphelin du Gulf Stream — égaré au NJ ; Caroline du Nord régulière. Virginie/New York : égarés estivaux, doute.",
    "status": "missing",
    "endemic": false,
    "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/SWd08_Kyphosus-sectatrix.jpg",
@@ -6079,8 +6079,8 @@
    "name_fr": "Triple-queue",
    "name_en": "Tripletail",
    "family": "Lobotidae",
-   "regions": "New Jersey, Floride",
-   "notes": "Orphelin du Gulf Stream — pris égaré au NJ ; vraie zone Floride (SWd) ; Égaré au New Jersey (Gulf Stream) ; régulier en Floride.",
+   "regions": "New Jersey, Virginie, Caroline du Nord, Floride",
+   "notes": "Saisonnier régulier jusqu'en Virginie ; New Jersey rare ; Nouvelle-Écosse : égaré.",
    "status": "missing",
    "endemic": false,
    "photo": null,
@@ -6093,8 +6093,8 @@
    "name_fr": "Vivaneau gris",
    "name_en": "Gray Snapper",
    "family": "Lutjanidae",
-   "regions": "New Jersey, Floride",
-   "notes": "Orphelin du Gulf Stream — pris égaré au NJ ; vraie zone Floride (SWd) ; Égaré au New Jersey (Gulf Stream) ; régulier en Floride.",
+   "regions": "New Jersey, Caroline du Nord, Floride",
+   "notes": "Orphelin du Gulf Stream — égaré au NJ ; Caroline du Nord : présence faible, adultes rares. Virginie/New York : égarés.",
    "status": "missing",
    "endemic": false,
    "photo": null,
@@ -6108,7 +6108,7 @@
    "name_en": "Gray Angelfish",
    "family": "Pomacanthidae",
    "regions": "New Jersey, Floride",
-   "notes": "Orphelin du Gulf Stream — pris égaré au NJ ; vraie zone Floride (SWd) ; Égaré au New Jersey (Gulf Stream) ; régulier en Floride.",
+   "notes": "Orphelin du Gulf Stream — égaré au NJ ; aire régulière dès la Caroline du Sud, égarés jusqu'à New York.",
    "status": "missing",
    "endemic": false,
    "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/SWd11_Pomacanthus-arcuatus.jpg",
@@ -6122,7 +6122,7 @@
    "name_en": "French Angelfish",
    "family": "Pomacanthidae",
    "regions": "New Jersey, Floride",
-   "notes": "Orphelin du Gulf Stream — pris égaré au NJ ; vraie zone Floride (SWd) ; Égaré au New Jersey (Gulf Stream) ; régulier en Floride.",
+   "notes": "Orphelin du Gulf Stream — égaré au NJ ; Floride vers le sud, égarés jusqu'à New York.",
    "status": "missing",
    "endemic": false,
    "photo": null,
@@ -6135,8 +6135,8 @@
    "name_fr": "Poisson-lion rouge",
    "name_en": "Red Lionfish",
    "family": "Scorpaenidae",
-   "regions": "New Jersey, Floride",
-   "notes": "Orphelin du Gulf Stream — pris égaré au NJ ; vraie zone Floride (SWd) ; Égaré au New Jersey (Gulf Stream) ; régulier en Floride.",
+   "regions": "New Jersey, Caroline du Nord, Floride",
+   "notes": "Établi jusqu'à la Caroline du Nord ; au nord, juvéniles égarés incapables d'hiverner.",
    "status": "missing",
    "endemic": false,
    "photo": null,
@@ -6149,8 +6149,8 @@
    "name_fr": "Sélène (lookdown)",
    "name_en": "Lookdown",
    "family": "Carangidae",
-   "regions": "New Jersey, Floride",
-   "notes": "Orphelin du Gulf Stream — pris égaré au NJ ; vraie zone Floride (SWd) ; Égaré au New Jersey (Gulf Stream) ; régulier en Floride.",
+   "regions": "New Jersey, Virginie, Caroline du Nord, Floride",
+   "notes": "Saisonnier régulier au NJ/Virginie ; New York probable non confirmé ; Maine/Canada : égarés.",
    "status": "missing",
    "endemic": false,
    "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/SWd14_Selene-vomer.jpg",
@@ -6164,7 +6164,7 @@
    "name_en": "Dusky Damselfish",
    "family": "Pomacentridae",
    "regions": "New Jersey, Floride",
-   "notes": "Orphelin du Gulf Stream — pris égaré au NJ ; vraie zone Floride (SWd) ; Égaré au New Jersey (Gulf Stream) ; régulier en Floride.",
+   "notes": "Orphelin du Gulf Stream — égaré au NJ ; Floride vers le sud. Caroline du Nord : note seulement, régularité non prouvée.",
    "status": "missing",
    "endemic": false,
    "photo": null,
@@ -6178,7 +6178,7 @@
    "name_en": "Beaugregory",
    "family": "Pomacentridae",
    "regions": "New Jersey, Floride",
-   "notes": "Orphelin du Gulf Stream — pris égaré au NJ ; vraie zone Floride (SWd) ; Égaré au New Jersey (Gulf Stream) ; régulier en Floride.",
+   "notes": "Orphelin du Gulf Stream — égaré au NJ ; résident dès la Floride. Égarés estivaux au nord, Maine non prouvé.",
    "status": "missing",
    "endemic": false,
    "photo": null,
@@ -6193,5 +6193,5 @@
   "missing_rt": 125,
   "missing_sw": 165
  },
- "version": "2026-12-16-r122"
+ "version": "2026-12-16-r123"
 }
