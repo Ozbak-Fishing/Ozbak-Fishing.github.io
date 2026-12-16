@@ -20,8 +20,8 @@ let state = null;
 let adminUnlocked = false; // true only when signed in AND verified as admin in Supabase (user_roles)
 let formPhoto = null;        // dataURL chosen/cropped in the admin form
 let tmpPhotoDataUrl = null;  // optional photo chosen in the Tmp form
-const APP_VERSION = 'r115'
-const DATA_DATE = '2026-12-15';   // shown in Admin summary; bump with data.json on each deploy
+const APP_VERSION = 'r116'
+const DATA_DATE = '2026-12-16';   // shown in Admin summary; bump with data.json on each deploy
 let transferFromId = null;   // missing_qc fish id being transferred
 let editId = null;           // fish id being edited
 let pendingEditId = null;    // fish to load when Admin opens (popup Edit button)
@@ -1290,7 +1290,7 @@ const RAY_FAMILIES = new Set(['Rajidae', 'Dasyatidae', 'Myliobatidae', 'Rhinopte
    de vraies sous-espèces, même si la carpe miroir porte « ssp. carpio »
    dans son nom scientifique. Une vraie sous-espèce a un nom trinomial. */
 const KNOWN_VARIANTS = new Set(['carassius auratus', 'cyprinus carpio ssp. carpio']);
-const QC_FAM_ICON = { Anguillidae: 'eel-gold.png', Clupeidae: 'herring-gold.png', Gadidae: 'cod-gold.png', Umbridae: 'minnow-gold.png', Acipenseridae: 'sturgeon-gold.png', Cyprinidae: 'carp-gold.png', Fundulidae: 'minnow-gold.png', Gobiidae: 'goby-gold.png', Hiodontidae: 'herring-gold.png', Moronidae: 'bass-gold.png', Esocidae: 'pike-gold.png', Centrarchidae: 'sunfish-gold.png' };
+const QC_FAM_ICON = { Anguillidae: 'eel-gold.png', Clupeidae: 'herring-gold.png', Alosidae: 'herring-gold.png', Gadidae: 'cod-gold.png', Umbridae: 'minnow-gold.png', Acipenseridae: 'sturgeon-gold.png', Cyprinidae: 'carp-gold.png', Fundulidae: 'minnow-gold.png', Gobiidae: 'goby-gold.png', Hiodontidae: 'herring-gold.png', Moronidae: 'bass-gold.png', Esocidae: 'pike-gold.png', Centrarchidae: 'sunfish-gold.png' };
 const FAM_ICON = { Cyprinidae: 'carp-gold.png', Centrarchidae: 'sunfish-gold.png' };
 const CONTOUR_BY_PLACE = { 'Québec': 'contour-quebec.png', 'Vermont': 'contour-vermont.png', 'Maine': 'contour-maine.png' };
 const trL = (en, fr) => lang === 'fr' ? fr : en;

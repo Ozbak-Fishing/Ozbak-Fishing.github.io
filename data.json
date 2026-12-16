@@ -501,7 +501,7 @@
    "name_fr": "Alose savoureuse",
    "scientific": "Alosa sapidissima",
    "name_en": "American Shad",
-   "family": "Clupeidae",
+   "family": "Alosidae",
    "date": "2024-05-16",
    "country": "Canada",
    "place": "Québec",
@@ -2032,7 +2032,7 @@
    "name_fr": "Alose skipjack",
    "scientific": "Alosa chrysochloris",
    "name_en": "Skipjack Herring",
-   "family": "Clupeidae",
+   "family": "Alosidae",
    "regions": "Pennsylvanie",
    "notes": null,
    "status": "missing",
@@ -2045,7 +2045,7 @@
    "name_fr": "Alose hickory",
    "scientific": "Alosa mediocris",
    "name_en": "Hickory Shad",
-   "family": "Clupeidae",
+   "family": "Alosidae",
    "regions": "New Jersey, Maine, New York, Pennsylvanie, Connecticut, Massachusetts, Rhode Island",
    "notes": "Ne se reproduit pas en Nouvelle-Angleterre — visiteur côtier.; Occasionnelle en eau douce.; PROTÉGÉ — en voie de disparition en Pennsylvanie (58 Pa. Code ch. 75). Ne pas cibler.; Visiteur côtier : ne se reproduit pas en Nouvelle-Angleterre (Hartel et al. 2002).; Visiteur côtier occasionnel des eaux tidales.",
    "status": "missing",
@@ -2110,7 +2110,7 @@
    "name_fr": "Menhaden de l'Atlantique",
    "scientific": "Brevoortia tyrannus",
    "name_en": "Atlantic Menhaden",
-   "family": "Clupeidae",
+   "family": "Alosidae",
    "regions": "Connecticut, Rhode Island",
    "notes": "Visiteur tidal : les juvéniles fréquentent les eaux tidales en été.; Visiteur tidal : les juvéniles remontent les rivières tidales en été.",
    "status": "missing",
@@ -3137,7 +3137,7 @@
    "name_fr": "Chaboisseau bronzé",
    "scientific": "Myoxocephalus aenaeus",
    "name_en": "Grubby",
-   "family": "Cottidae",
+   "family": "Psychrolutidae",
    "regions": "Rhode Island",
    "notes": "Visiteur tidal des estuaires.",
    "status": "missing",
@@ -3634,5 +3634,5 @@
   "missing_qc": 78,
   "missing_rt": 125
  },
- "version": "2026-12-15-r115"
+ "version": "2026-12-16-r116"
 }
