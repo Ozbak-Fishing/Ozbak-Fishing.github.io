@@ -20,7 +20,7 @@ let state = null;
 let adminUnlocked = false; // true only when signed in AND verified as admin in Supabase (user_roles)
 let formPhoto = null;        // dataURL chosen/cropped in the admin form
 let tmpPhotoDataUrl = null;  // optional photo chosen in the Tmp form
-const APP_VERSION = 'r118'
+const APP_VERSION = 'r119'
 const DATA_DATE = '2026-12-16';   // shown in Admin summary; bump with data.json on each deploy
 let transferFromId = null;   // missing_qc fish id being transferred
 let editId = null;           // fish id being edited
@@ -1844,8 +1844,9 @@ function galleryHTML(gallery) {
   const opt = (vals, allLabel) => '<option value="">' + esc(allLabel) + '</option>' + vals.map((v) => '<option value="' + esc(v) + '">' + esc(v) + '</option>').join('');
   const optC = (vals, allLabel, countFn) => '<option value="">' + esc(allLabel) + '</option>' + vals.map((v) => '<option value="' + esc(v) + '">' + esc(v) + ' (' + countFn(v) + ')</option>').join('');
   return '<div class="gal-head"><h1>' + esc(t(GAL_TITLE[gallery])) + '</h1><p>' + esc(t(GAL_DESC[gallery])) + '</p>' +
-    (gallery === 'missing' ? '<p><span class="count">' + missingAll().length + ' ' + esc(t('miss_qc')) + '</span> <span class="count rt">' + missingRtAll().length + ' ' + esc(t('miss_rt')) + '</span>' + (missingVAll().length ? ' <span class="count v">' + missingVAll().length + ' ' + esc(t('miss_v')) + '</span>' : '') + (missingTmpAll().length ? ' <span class="count tmp">' + missingTmpAll().length + ' ' + esc(t('miss_tmp')) + '</span>' : '') + '</p><p class="small">' + esc(t('code_legend')) + '</p>' : '') +
-    (isSw ? '<p>' + swCodeOpts.map(([c, , n]) => '<span class="count ' + (c === 'Qc' ? '' : c === 'Rt' ? 'rt' : 'sw') + '">' + n + ' ' + c + '</span>').join(' ') + '</p><p class="small">' + esc(t('code_legend_sw')) + '</p>' : '') + '</div>' +
+    (gallery === 'missing' ? '<p>' + [['Qc', missingAll().length, ''], ['Rt', missingRtAll().length, 'rt'], ['V', missingVAll().length, 'v'], ['Tmp', missingTmpAll().length, 'tmp']].filter(([, n]) => n > 0).map(([c, n, cls]) => '<button type="button" class="count chip ' + cls + (galFilters.code === c ? ' on' : '') + '" data-chip-code="' + c + '">' + n + ' ' + c + '</button>').join(' ') + '</p><p class="small">' + esc(t('code_legend')) + '</p>' : '') +
+    (gallery === 'subspecies' ? '<p>' + [['Subspecies', items.filter((f) => designationOf(f) === 'subspecies').length], ['Variant', items.filter((f) => designationOf(f) === 'variant').length]].map(([c, n]) => '<button type="button" class="count chip desig' + (galFilters.type === c ? ' on' : '') + '" data-chip-type="' + c + '">' + n + ' ' + (lang === 'fr' ? (c === 'Subspecies' ? 'Sous-espèces' : 'Variants') : (c === 'Variant' ? 'Variants' : 'Subspecies')) + '</button>').join(' ') + '</p>' : '') +
+    (isSw ? '<p>' + swCodeOpts.map(([c, , n]) => '<button type="button" class="count chip ' + (c === 'Qc' ? '' : c === 'Rt' ? 'rt' : 'sw') + (galFilters.code === c ? ' on' : '') + '" data-chip-code="' + c + '">' + n + ' ' + c + '</button>').join(' ') + '</p><p class="small">' + esc(t('code_legend_sw')) + '</p>' : '') + '</div>' +
     (isMiss && adminUnlocked ? '<div class="ok">' + esc(t('missing_admin_note')) + '</div>' : '') +
     '<div class="toolbar"><input type="search" id="gq" placeholder="' + esc(t('search_ph')) + '" value="' + esc(galFilters.q) + '">' +
     "<div class=\"row\"><select id=\"gfam\">" + '<option value="">' + esc(t('all_families')) + '</option>' + fams.map((v) => '<option value="' + esc(v) + '">' + esc(v) + ' (' + items.filter((f) => f.family === v).length + ')</option>').join('') + '</select>' +
@@ -2025,7 +2026,23 @@ function drawGalleryResults(gallery) {
 }
 function wireGallery(gallery) {
   if (window._lastGal !== gallery) { galFilters = { q: '', family: '', type: '', code: '', country: '', place: '', year: '', region: '', zone: '', endemic: false, unique: false, sort: 'number', dir: (gallery === 'missing' || gallery === 'missing_sw') ? 'asc' : 'desc' }; window._lastGal = gallery; }
-  const on = () => drawGalleryResults(gallery);
+  const syncChips = () => {
+    document.querySelectorAll('[data-chip-code]').forEach((el) => el.classList.toggle('on', galFilters.code === el.getAttribute('data-chip-code')));
+    document.querySelectorAll('[data-chip-type]').forEach((el) => el.classList.toggle('on', galFilters.type === el.getAttribute('data-chip-type')));
+  };
+  const on = () => { syncChips(); drawGalleryResults(gallery); };
+  document.querySelectorAll('[data-chip-code]').forEach((el) => el.addEventListener('click', () => {
+    const c = el.getAttribute('data-chip-code');
+    galFilters.code = galFilters.code === c ? '' : c;
+    if ($('#gcode')) $('#gcode').value = galFilters.code;
+    on();
+  }));
+  document.querySelectorAll('[data-chip-type]').forEach((el) => el.addEventListener('click', () => {
+    const c = el.getAttribute('data-chip-type');
+    galFilters.type = galFilters.type === c ? '' : c;
+    if ($('#gtype')) $('#gtype').value = galFilters.type;
+    on();
+  }));
   if (galFilters.family) $('#gfam').value = galFilters.family;
   if (galFilters.type && $('#gtype')) $('#gtype').value = galFilters.type;
   if (galFilters.code && $('#gcode')) $('#gcode').value = galFilters.code;

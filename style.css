@@ -377,3 +377,8 @@ html[data-theme="dark"] .car-card,html[data-theme="dark"] .car-body .primary{col
   .nav-drop .drop-btn{display:block;width:100%;text-align:left}
   .nav-drop .drop-menu{position:static;box-shadow:none;border:0;padding:0 0 0 14px;min-width:0}
 }
+
+button.count.chip{border:2px solid transparent;cursor:pointer;font:inherit}
+button.count.chip:hover{border-color:currentColor}
+button.count.chip.on{border-color:var(--blue);box-shadow:inset 0 0 0 1px var(--blue)}
+.count.desig{background:#e0f2f1;color:#096e80}
