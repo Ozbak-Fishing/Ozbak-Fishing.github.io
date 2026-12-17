@@ -915,12 +915,12 @@
    "family": "Acipenseridae",
    "suggested_place": null,
    "when": null,
-   "notes": null,
+   "notes": "Saltwater : espèce protégée — régions de présence, pas de ciblage.",
    "status": "missing",
    "priority": true,
    "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/missing-1758159447124-twgw17trljf.png",
    "regions": "Québec, New Jersey, Maine, New York, Pennsylvanie, Connecticut, Massachusetts, Rhode Island",
-   "sw_regions": "Pennsylvanie, Québec"
+   "sw_regions": "Québec, Maine, New York, New Jersey, Pennsylvanie, Virginie, Caroline du Nord, Floride"
   },
   {
    "quest_num": "8",
@@ -977,7 +977,7 @@
    "priority": false,
    "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/missing-1758237326178-43dk7l62gtm.png",
    "regions": "Québec, Ontario, New Jersey, Maine, Vermont, New York, Pennsylvanie, Connecticut, Massachusetts, New Hampshire, Rhode Island",
-   "sw_regions": "Maine, New Jersey, New York, Pennsylvanie, Québec"
+   "sw_regions": "Québec, Maine, New York, New Jersey, Pennsylvanie, Virginie, Caroline du Nord"
   },
   {
    "quest_num": "15",
@@ -987,12 +987,12 @@
    "family": "Dorosomatidae",
    "suggested_place": null,
    "when": null,
-   "notes": null,
+   "notes": "Saltwater : Québec en eau douce seulement.",
    "status": "missing",
    "priority": false,
    "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/missing-1758379373146-4voigp1tut9.png",
    "regions": "Québec, Ontario, New Jersey, Maine, Vermont, New York, Pennsylvanie, Connecticut, Massachusetts, New Hampshire, Rhode Island",
-   "sw_regions": "Pennsylvanie"
+   "sw_regions": "New York, New Jersey, Pennsylvanie, Virginie, Caroline du Nord, Floride"
   },
   {
    "quest_num": "16",
@@ -1002,12 +1002,12 @@
    "family": "Alosidae",
    "suggested_place": null,
    "when": null,
-   "notes": null,
+   "notes": "Saltwater : Québec en eau douce seulement, pas de présence salée régulière.",
    "status": "missing",
    "priority": false,
    "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/missing-1758379461985-8xlnrsmnfgo.png",
    "regions": "Québec, New Jersey, Maine, Vermont, New York, Pennsylvanie, Connecticut, Massachusetts, New Hampshire, Rhode Island",
-   "sw_regions": "Pennsylvanie, Québec"
+   "sw_regions": "Maine, New York, New Jersey, Pennsylvanie, Virginie, Caroline du Nord, Floride"
   },
   {
    "quest_num": "20",
@@ -1563,12 +1563,12 @@
    "family": "Salmonidae",
    "suggested_place": null,
    "when": null,
-   "notes": null,
+   "notes": "Saltwater : New York/New Jersey historiques/vestigiaux, pas réguliers.",
    "status": "missing",
    "priority": false,
    "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/missing-1758585808902-mubwx5nm7t.png",
    "regions": "Québec, Ontario, New Jersey, Maine, Vermont, New York, Pennsylvanie, Connecticut, Massachusetts, New Hampshire, Rhode Island",
-   "sw_regions": "Québec"
+   "sw_regions": "Québec, Maine"
   },
   {
    "quest_num": "78",
@@ -1597,7 +1597,7 @@
    "priority": false,
    "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/missing-1758585930821-ejt99vwhxkb.png",
    "regions": "Québec, Ontario, New Jersey, Maine, Vermont, New York, Pennsylvanie, Connecticut, Massachusetts, New Hampshire, Rhode Island",
-   "sw_regions": "Maine, Québec"
+   "sw_regions": "Québec, Maine"
   },
   {
    "quest_num": "80",
@@ -1640,7 +1640,7 @@
    "priority": false,
    "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/missing-1758586105425-539xc02b9un.png",
    "regions": "Québec, New Jersey, Maine, New York, Pennsylvanie, Connecticut, Massachusetts, Rhode Island",
-   "sw_regions": "Maine, New Jersey, New York, Pennsylvanie, Québec"
+   "sw_regions": "Québec, Maine, New York, New Jersey, Pennsylvanie, Virginie, Caroline du Nord, Floride"
   },
   {
    "quest_num": "85",
@@ -1692,12 +1692,12 @@
    "family": "Gasterosteidae",
    "suggested_place": null,
    "when": null,
-   "notes": null,
+   "notes": "Saltwater : Pennsylvanie, doute léger (bas Delaware tidal-fresh/saumâtre).",
    "status": "missing",
    "priority": false,
    "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/missing-1758586319619-lfin3ezhv4s.png",
    "regions": "Québec, Ontario, New Jersey, Maine, New York, Pennsylvanie, Connecticut, Massachusetts, Rhode Island",
-   "sw_regions": "Québec"
+   "sw_regions": "Québec, Maine, New York, New Jersey, Pennsylvanie, Virginie, Caroline du Nord"
   },
   {
    "quest_num": "93",
@@ -1707,12 +1707,12 @@
    "family": "Gasterosteidae",
    "suggested_place": null,
    "when": null,
-   "notes": null,
+   "notes": "Saltwater : Pennsylvanie irrégulière depuis 1997 et Caroline du Nord douteuse — notes seulement.",
    "status": "missing",
    "priority": false,
    "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/missing-1758586397476-4br42mrugwx.png",
    "regions": "Québec, Ontario, New Jersey, Maine, New York, Pennsylvanie, Connecticut, Massachusetts, Rhode Island",
-   "sw_regions": "Maine, Québec"
+   "sw_regions": "Québec, Maine, New York, New Jersey, Virginie"
   },
   {
    "quest_num": "94",
@@ -1722,12 +1722,12 @@
    "family": "Gasterosteidae",
    "suggested_place": null,
    "when": null,
-   "notes": null,
+   "notes": "Saltwater : New York historique seulement, limite actuelle Massachusetts.",
    "status": "missing",
    "priority": false,
    "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/missing-1758586475609-z2f7thjq7k.png",
    "regions": "Québec, Connecticut, Massachusetts",
-   "sw_regions": "Québec"
+   "sw_regions": "Québec, Maine"
   },
   {
    "quest_num": "95",
@@ -1737,12 +1737,12 @@
    "family": "Gasterosteidae",
    "suggested_place": null,
    "when": null,
-   "notes": null,
+   "notes": "Saltwater : New Jersey, limite sud mince et localisée.",
    "status": "missing",
    "priority": false,
    "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/missing-1758586588896-4xtf3ope8q.png",
    "regions": "Québec, Ontario, New Jersey, Maine, New York, Connecticut, Massachusetts",
-   "sw_regions": "Québec"
+   "sw_regions": "Québec, Maine, New York, New Jersey"
   },
   {
    "quest_num": "96",
@@ -2032,12 +2032,12 @@
    "name_en": "Shortnose Sturgeon",
    "family": "Acipenseridae",
    "regions": "New Jersey, Maine, New York, Pennsylvanie, Connecticut, Massachusetts, Rhode Island",
-   "notes": "PROTÉGÉ (loi fédérale américaine) — ne pas cibler ; remise à l'eau immédiate si capture accidentelle.; PROTÉGÉ — en voie de disparition (fédéral + État de NY). Ne pas cibler.; PROTÉGÉ — en voie de disparition en Pennsylvanie (58 Pa. Code ch. 75) et au fédéral. Ne pas cibler.; PROTÉGÉ — en voie de disparition. Remise à l'eau immédiate, ne pas cibler.; PROTÉGÉ — espèce en voie de disparition au fédéral (ESA) : pêche et possession interdites.; PROTÉGÉ — espèce en voie de disparition au fédéral (ESA). Le RI Wildlife Action Plan le dit croit-on disparu des eaux du Rhode Island et il n'a pas été capturé aux relevés DEM 1993-2012 : ne pas cibler.",
+   "notes": "PROTÉGÉ (loi fédérale américaine) — ne pas cibler ; remise à l'eau immédiate si capture accidentelle.; PROTÉGÉ — en voie de disparition (fédéral + État de NY). Ne pas cibler.; PROTÉGÉ — en voie de disparition en Pennsylvanie (58 Pa. Code ch. 75) et au fédéral. Ne pas cibler.; PROTÉGÉ — en voie de disparition. Remise à l'eau immédiate, ne pas cibler.; PROTÉGÉ — espèce en voie de disparition au fédéral (ESA) : pêche et possession interdites.; PROTÉGÉ — espèce en voie de disparition au fédéral (ESA). Le RI Wildlife Action Plan le dit croit-on disparu des eaux du Rhode Island et il n'a pas été capturé aux relevés DEM 1993-2012 : ne pas cibler. ; Saltwater : Virginie/Caroline du Nord, populations minuscules ; Floride quasi extirpée, note seulement ; espèce en danger, présence ≠ cible.",
    "status": "missing",
    "endemic": false,
    "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/Rt2_Acipenser-brevirostrum-crop.jpg",
    "is_priority": false,
-   "sw_regions": "Pennsylvanie"
+   "sw_regions": "Maine, New York, New Jersey, Pennsylvanie, Virginie, Caroline du Nord"
   },
   {
    "rt_code": 3,
@@ -2059,12 +2059,12 @@
    "name_en": "Hickory Shad",
    "family": "Alosidae",
    "regions": "New Jersey, Maine, New York, Pennsylvanie, Connecticut, Massachusetts, Rhode Island",
-   "notes": "Ne se reproduit pas en Nouvelle-Angleterre — visiteur côtier.; Occasionnelle en eau douce.; PROTÉGÉ — en voie de disparition en Pennsylvanie (58 Pa. Code ch. 75). Ne pas cibler.; Visiteur côtier : ne se reproduit pas en Nouvelle-Angleterre (Hartel et al. 2002).; Visiteur côtier occasionnel des eaux tidales.",
+   "notes": "Ne se reproduit pas en Nouvelle-Angleterre — visiteur côtier.; Occasionnelle en eau douce.; PROTÉGÉ — en voie de disparition en Pennsylvanie (58 Pa. Code ch. 75). Ne pas cibler.; Visiteur côtier : ne se reproduit pas en Nouvelle-Angleterre (Hartel et al. 2002).; Visiteur côtier occasionnel des eaux tidales. ; Saltwater : Maine égaré/bord d’aire, note seulement.",
    "status": "missing",
    "endemic": false,
    "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/Rt4_Alosa-mediocris.png",
    "is_priority": false,
-   "sw_regions": "New Jersey, New York, Pennsylvanie"
+   "sw_regions": "New York, New Jersey, Pennsylvanie, Virginie, Caroline du Nord, Floride"
   },
   {
    "rt_code": 5,
@@ -2073,12 +2073,12 @@
    "name_en": "White Catfish",
    "family": "Ictaluridae",
    "regions": "New Jersey, Maine, New York, Pennsylvanie, Connecticut, Massachusetts, New Hampshire, Rhode Island",
-   "notes": "Mentions récentes — en expansion ?; Plus gros barbue indigène du NJ. Anale plus longue et tête plus large que la barbue de rivière.",
+   "notes": "Mentions récentes — en expansion ?; Plus gros barbue indigène du NJ. Anale plus longue et tête plus large que la barbue de rivière. ; Saltwater : Maine introduit mais établi.",
    "status": "missing",
    "endemic": false,
    "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/Rt5_Ameiurus-catus.jpg",
    "is_priority": false,
-   "sw_regions": "Pennsylvanie"
+   "sw_regions": "Maine, New York, New Jersey, Pennsylvanie, Virginie, Caroline du Nord, Floride"
   },
   {
    "rt_code": 6,
@@ -2100,12 +2100,12 @@
    "name_en": "Bay Anchovy",
    "family": "Engraulidae",
    "regions": "New York, Massachusetts, Rhode Island",
-   "notes": "Visiteur tidal régulier des estuaires.",
+   "notes": "Visiteur tidal régulier des estuaires. ; Saltwater : Maine, mention-limite historique, note seulement.",
    "status": "missing",
    "endemic": false,
    "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/Rt7_Anchoa-mitchilli-v2.jpg",
    "is_priority": false,
-   "sw_regions": "New Jersey, New York, Pennsylvanie"
+   "sw_regions": "New York, New Jersey, Pennsylvanie, Virginie, Caroline du Nord, Floride"
   },
   {
    "rt_code": 8,
@@ -2127,12 +2127,12 @@
    "name_en": "Atlantic Menhaden",
    "family": "Alosidae",
    "regions": "Connecticut, Rhode Island",
-   "notes": "Visiteur tidal : les juvéniles fréquentent les eaux tidales en été.; Visiteur tidal : les juvéniles remontent les rivières tidales en été.",
+   "notes": "Visiteur tidal : les juvéniles fréquentent les eaux tidales en été.; Visiteur tidal : les juvéniles remontent les rivières tidales en été. ; Saltwater : Québec conservé avec doute (visiteur estival du golfe).",
    "status": "missing",
    "endemic": false,
    "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/Rt9_Brevoortia-tyrannus-crop.jpg",
    "is_priority": false,
-   "sw_regions": "Maine, New Jersey, New York, Pennsylvanie, Québec"
+   "sw_regions": "Québec, Maine, New York, New Jersey, Pennsylvanie, Virginie, Caroline du Nord, Floride"
   },
   {
    "rt_code": 10,
@@ -2154,12 +2154,12 @@
    "name_en": "Crevalle Jack",
    "family": "Carangidae",
    "regions": "Massachusetts",
-   "notes": "Juvéniles visiteurs estivaux des estuaires (Hartel et al. 2002).",
+   "notes": "Juvéniles visiteurs estivaux des estuaires (Hartel et al. 2002). ; Saltwater : Virginie surtout en saison chaude.",
    "status": "missing",
    "endemic": false,
    "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/Rt11_Caranx-hippos-crop.jpg",
    "is_priority": false,
-   "sw_regions": "New Jersey, New York"
+   "sw_regions": "New York, New Jersey, Virginie, Caroline du Nord, Floride"
   },
   {
    "rt_code": 12,
@@ -2207,12 +2207,12 @@
    "name_en": "Northern Snakehead",
    "family": "Channidae",
    "regions": "New Jersey, New York, Pennsylvanie",
-   "notes": "INVASIVE établie (confirmée au NJ en 2009). DESTRUCTION OBLIGATOIRE, ne jamais relâcher : espèce potentiellement dangereuse au NJ.; Invasif — destruction obligatoire dans l'État de NY (ne pas remettre à l'eau).; Invasif — destruction obligatoire, ne pas remettre à l'eau.",
+   "notes": "INVASIVE établie (confirmée au NJ en 2009). DESTRUCTION OBLIGATOIRE, ne jamais relâcher : espèce potentiellement dangereuse au NJ.; Invasif — destruction obligatoire dans l'État de NY (ne pas remettre à l'eau).; Invasif — destruction obligatoire, ne pas remettre à l'eau. ; Saltwater : New York en eau douce seulement ; Caroline du Nord/Floride non établie.",
    "status": "missing",
    "endemic": false,
    "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/Rt15_Channa-argus-crop.jpg",
    "is_priority": false,
-   "sw_regions": "Pennsylvanie"
+   "sw_regions": "New Jersey, Pennsylvanie, Virginie"
   },
   {
    "rt_code": 16,
@@ -2421,7 +2421,7 @@
    "endemic": false,
    "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/Rt33_Cyprinodon-variegatus.jpg",
    "is_priority": false,
-   "sw_regions": "New Jersey, New York, Pennsylvanie"
+   "sw_regions": "New York, New Jersey, Pennsylvanie, Virginie, Caroline du Nord, Floride"
   },
   {
    "rt_code": 34,
@@ -2690,12 +2690,12 @@
    "name_en": "Striped Killifish",
    "family": "Fundulidae",
    "regions": "Pennsylvanie, Connecticut, Massachusetts, Rhode Island",
-   "notes": null,
+   "notes": "Saltwater : Maine sur sources locales du sud du Maine, contre la limite New Hampshire de FishBase/IUCN.",
    "status": "missing",
    "endemic": false,
    "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/Rt54_Fundulus-majalis.jpg",
    "is_priority": false,
-   "sw_regions": "New Jersey, New York, Pennsylvanie"
+   "sw_regions": "Maine, New York, New Jersey, Pennsylvanie, Virginie, Caroline du Nord, Floride"
   },
   {
    "rt_code": 55,
@@ -2808,12 +2808,12 @@
    "name_en": "Blue Catfish",
    "family": "Ictaluridae",
    "regions": "New Jersey, Pennsylvanie",
-   "notes": "INVASIVE. DESTRUCTION OBLIGATOIRE au NJ. ID : anale au bord droit, 30-36 rayons (barbue de rivière : bord arrondi, 24-29). Fosses profondes du chenal tidal.; Natif du bassin de l'Ohio ; introduit et envahissant dans le Delaware.",
+   "notes": "INVASIVE. DESTRUCTION OBLIGATOIRE au NJ. ID : anale au bord droit, 30-36 rayons (barbue de rivière : bord arrondi, 24-29). Fosses profondes du chenal tidal.; Natif du bassin de l'Ohio ; introduit et envahissant dans le Delaware. ; Saltwater : Floride non ajoutée (Panhandle/golfe, surtout eau douce) ; New York en note.",
    "status": "missing",
    "endemic": false,
    "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/Rt63_Ictalurus-furcatus.jpg",
    "is_priority": false,
-   "sw_regions": "Pennsylvanie"
+   "sw_regions": "New Jersey, Pennsylvanie, Virginie, Caroline du Nord"
   },
   {
    "rt_code": 64,
@@ -2952,12 +2952,12 @@
    "name_en": "Rainwater Killifish",
    "family": "Fundulidae",
    "regions": "Connecticut, Massachusetts, Rhode Island",
-   "notes": null,
+   "notes": "Saltwater : Pennsylvanie non ajoutée ; Maine non ajouté (limite Massachusetts).",
    "status": "missing",
    "endemic": false,
    "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/Rt74_Lucania-parva.jpg",
    "is_priority": false,
-   "sw_regions": "New Jersey"
+   "sw_regions": "New York, New Jersey, Virginie, Caroline du Nord, Floride"
   },
   {
    "rt_code": 75,
@@ -3036,7 +3036,7 @@
    "endemic": false,
    "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/Rt80_Menidia-menidia.jpg",
    "is_priority": false,
-   "sw_regions": "Maine, New Jersey, New York, Pennsylvanie, Québec"
+   "sw_regions": "Québec, Maine, New York, New Jersey, Pennsylvanie, Virginie, Caroline du Nord, Floride"
   },
   {
    "rt_code": 81,
@@ -3167,7 +3167,7 @@
    "endemic": false,
    "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/Rt90_Myoxocephalus-aenaeus.jpg",
    "is_priority": false,
-   "sw_regions": "Maine, New Jersey, New York, Québec"
+   "sw_regions": "Québec, Maine, New York, New Jersey"
   },
   {
    "rt_code": 91,
@@ -3540,12 +3540,12 @@
    "name_en": "Flathead Catfish",
    "family": "Ictaluridae",
    "regions": "Ontario, New Jersey, Pennsylvanie",
-   "notes": "INVASIVE. DESTRUCTION OBLIGATOIRE au NJ. Tête large et plate, mâchoire inférieure qui dépasse. Plutôt de nuit.; Natif du bassin de l'Ohio ; introduit (envahissant) dans la Susquehanna et le Delaware.; Pêche de fond au ver la nuit, fosses profondes de la basse Thames (Tilbury, London). En expansion — la meilleure cible « gros poisson » du sud-ouest. Nouvellement établie (basse Thames, reproduction confirmée 2016). Non listée comme envahissante (ni Loi ontarienne de 2015, ni Règlement fédéral pour l'Ontario) : pas d'obligation de destruction (vérifié 18 oct. 2026).",
+   "notes": "INVASIVE. DESTRUCTION OBLIGATOIRE au NJ. Tête large et plate, mâchoire inférieure qui dépasse. Plutôt de nuit.; Natif du bassin de l'Ohio ; introduit (envahissant) dans la Susquehanna et le Delaware.; Pêche de fond au ver la nuit, fosses profondes de la basse Thames (Tilbury, London). En expansion — la meilleure cible « gros poisson » du sud-ouest. Nouvellement établie (basse Thames, reproduction confirmée 2016). Non listée comme envahissante (ni Loi ontarienne de 2015, ni Règlement fédéral pour l'Ontario) : pas d'obligation de destruction (vérifié 18 oct. 2026). ; Saltwater : Floride non ajoutée (Panhandle/golfe, surtout eau douce) ; New York en eau douce seulement.",
    "status": "missing",
    "endemic": false,
    "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/Rt121_Pylodictis-olivaris.jpg",
    "is_priority": false,
-   "sw_regions": "Pennsylvanie"
+   "sw_regions": "New Jersey, Pennsylvanie, Virginie, Caroline du Nord"
   },
   {
    "rt_code": 122,
@@ -3606,12 +3606,12 @@
    "name_en": "Atlantic Needlefish",
    "family": "Belonidae",
    "regions": "Massachusetts",
-   "notes": "Visiteur estuarien estival.",
+   "notes": "Visiteur estuarien estival. ; Saltwater : Maine saisonnière, limite nord, abondance faible probable.",
    "status": "missing",
    "endemic": false,
    "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/Rt127_Strongylura-marina.jpg",
    "is_priority": false,
-   "sw_regions": "New Jersey, New York"
+   "sw_regions": "Maine, New York, New Jersey, Pennsylvanie, Virginie, Caroline du Nord, Floride"
   },
   {
    "rt_code": 128,
@@ -3638,7 +3638,7 @@
    "endemic": false,
    "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/Rt129_Trinectes-maculatus-crop.jpg",
    "is_priority": false,
-   "sw_regions": "New Jersey, New York, Pennsylvanie"
+   "sw_regions": "New York, New Jersey, Pennsylvanie, Virginie, Caroline du Nord, Floride"
   },
   {
    "rt_code": 130,
@@ -6193,5 +6193,5 @@
   "missing_rt": 125,
   "missing_sw": 165
  },
- "version": "2026-12-16-r124"
+ "version": "2026-12-16-r125"
 }
