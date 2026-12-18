@@ -20,7 +20,7 @@ let state = null;
 let adminUnlocked = false; // true only when signed in AND verified as admin in Supabase (user_roles)
 let formPhoto = null;        // dataURL chosen/cropped in the admin form
 let tmpPhotoDataUrl = null;  // optional photo chosen in the Tmp form
-const APP_VERSION = 'r135'
+const APP_VERSION = 'r136'
 const DATA_DATE = '2026-12-18';   // shown in Admin summary; bump with data.json on each deploy
 let transferFromId = null;   // missing_qc fish id being transferred
 let editId = null;           // fish id being edited
@@ -2135,7 +2135,9 @@ function openPopup(id) {
   const waterLabel = fromSw ? 'Saltwater' : f.gallery === 'subspecies' ? (f.water || 'Freshwater') : (f.category || '—');
   const big = (f.photo ? '<img class="bigphoto" src="' + f.photo + '" alt="' + esc(primaryName(f)) + '">'
     : '<img class="bigphoto" src="mystery-fish.png" alt="' + esc(primaryName(f)) + '">')
-    + (f.photo && f.photo.includes('-maine.jpg') ? '<p class="small" style="margin:4px 0 0;opacity:.75">Drawings provided courtesy of the Maine Department of Marine Resources Recreational Fisheries program and the Maine Outdoor Heritage Fund.</p>' : '');
+    + (f.photo && f.photo.includes('-maine.jpg') ? '<p class="small" style="margin:4px 0 0;opacity:.75">Drawings provided courtesy of the Maine Department of Marine Resources Recreational Fisheries program and the Maine Outdoor Heritage Fund.</p>' : '')
+    + (f.photo && f.photo.includes('-ctdeep.jpg') ? '<p class="small" style="margin:4px 0 0;opacity:.75">Drawing source: Connecticut DEEP / eRegulations.</p>' : '')
+    + (f.photo && f.photo.includes('-njdigest.jpg') ? '<p class="small" style="margin:4px 0 0;opacity:.75">Drawing source: New Jersey Marine Digest 2022.</p>' : '');
   let captureRows = '';
   if (isMissing && fromSw) {
     const sregs = saltRegions(f);
