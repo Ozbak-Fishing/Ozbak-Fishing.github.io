@@ -5651,7 +5651,7 @@
    "zone": "SWc",
    "scientific": "Mustelus canis",
    "name_fr": "Émissole lisse",
-   "name_en": "Dusky Smooth-hound",
+   "name_en": "Smooth Dogfish",
    "family": "Triakidae",
    "regions": [
     "New York",
@@ -5664,7 +5664,8 @@
    "status": "missing",
    "endemic": false,
    "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/SWc27_Mustelus-canis-ctdeep.jpg",
-   "is_priority": false
+   "is_priority": false,
+   "local_name": "Dusky Smooth-hound"
   },
   {
    "sw_code": "SWc 28",
@@ -6193,5 +6194,5 @@
   "missing_rt": 125,
   "missing_sw": 165
  },
- "version": "2026-12-18-r137"
+ "version": "2026-12-18-r138"
 }

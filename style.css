@@ -382,3 +382,9 @@ button.count.chip{border:2px solid transparent;cursor:pointer;font:inherit}
 button.count.chip:hover{border-color:currentColor}
 button.count.chip.on{border-color:var(--blue);box-shadow:inset 0 0 0 1px var(--blue)}
 .count.desig{background:#e0f2f1;color:#096e80}
+
+/* dark inputs fix r138: toolbar/global search specificity beat dark rule (white bg + light text) */
+html[data-theme="dark"]{color-scheme:dark}
+html[data-theme="dark"] .toolbar input[type=search],html[data-theme="dark"] .toolbar select,html[data-theme="dark"] .toolbar #gdir,html[data-theme="dark"] .global-search input,html[data-theme="dark"] input,html[data-theme="dark"] select,html[data-theme="dark"] textarea{background:#0a2740;color:#e8f1f9;border-color:var(--border)}
+html[data-theme="dark"] input::placeholder,html[data-theme="dark"] textarea::placeholder{color:#9db4c8;opacity:1}
+html[data-theme="dark"] .gs-hit,html[data-theme="dark"] .gs-none,html[data-theme="dark"] .gs-count{background:#0d2c47;color:#e8f1f9}
