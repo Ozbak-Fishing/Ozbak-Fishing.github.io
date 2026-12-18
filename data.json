@@ -4274,7 +4274,7 @@
    "notes": "Régulier dès la Caroline du Nord ; extrêmement rare au nord du cap Hatteras, Virginie/New Jersey : égarés.",
    "status": "missing",
    "endemic": false,
-   "photo": null,
+   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/SWd17_Harengula-jaguana-jordan1900.jpg",
    "is_priority": false
   },
   {
@@ -5602,7 +5602,7 @@
    "notes": "Aire tropicale (Floride/Caraïbes) ; visiteur régulier d'été au NJ/NY",
    "status": "missing",
    "endemic": false,
-   "photo": null,
+   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/SWc24_Menticirrhus-americanus-fmib.jpg",
    "is_priority": false
   },
   {
@@ -5823,7 +5823,7 @@
    "notes": "Virginie : bord nord marginal ; égaré au NJ (Wreck Pond, juin 2024).",
    "status": "missing",
    "endemic": false,
-   "photo": null,
+   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/SWd18_Prionotus-scitulus-fmib.jpg",
    "is_priority": false
   },
   {
@@ -5863,7 +5863,7 @@
    "notes": "",
    "status": "missing",
    "endemic": false,
-   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/SWc36_Rostroraja-eglanteria-delaware-raver.jpg",
+   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/SWc36_Rostroraja-eglanteria-stuart-scuba.jpg",
    "is_priority": false
   },
   {
@@ -5986,7 +5986,7 @@
    "notes": "Orphelin du Gulf Stream — égaré au NJ ; régulier dès la Caroline du Nord. Massachusetts/New York : égarés ; Virginie : non confirmée.",
    "status": "missing",
    "endemic": false,
-   "photo": null,
+   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/SWd02_Chaetodon-capistratus-evermann1902.jpg",
    "is_priority": false
   },
   {
@@ -6028,7 +6028,7 @@
    "notes": "New York : uncommon but regular ; statut d'égaré au nord de la Caroline du Nord discuté.",
    "status": "missing",
    "endemic": false,
-   "photo": null,
+   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/SWd05_Fistularia-tabacaria-castelnau1856.jpg",
    "is_priority": false
   },
   {
@@ -6056,7 +6056,7 @@
    "notes": "Orphelin du Gulf Stream — égaré au NJ ; régulier dès la Caroline du Nord.",
    "status": "missing",
    "endemic": false,
-   "photo": null,
+   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/SWd07_Holacanthus-bermudensis-noaa-photo.jpg",
    "is_priority": false
   },
   {
@@ -6084,7 +6084,7 @@
    "notes": "Saisonnier régulier jusqu'en Virginie ; New Jersey rare ; Nouvelle-Écosse : égaré.",
    "status": "missing",
    "endemic": false,
-   "photo": null,
+   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/SWd09_Lobotes-surinamensis-fmib.jpg",
    "is_priority": false
   },
   {
@@ -6098,7 +6098,7 @@
    "notes": "Orphelin du Gulf Stream — égaré au NJ ; Caroline du Nord : présence faible, adultes rares. Virginie/New York : égarés.",
    "status": "missing",
    "endemic": false,
-   "photo": null,
+   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/SWd10_Lutjanus-griseus-scielo.jpg",
    "is_priority": false
   },
   {
@@ -6126,7 +6126,7 @@
    "notes": "Orphelin du Gulf Stream — égaré au NJ ; Floride vers le sud, égarés jusqu'à New York.",
    "status": "missing",
    "endemic": false,
-   "photo": null,
+   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/SWd12_Pomacanthus-paru-bloch1787.jpg",
    "is_priority": false
   },
   {
@@ -6140,7 +6140,7 @@
    "notes": "Établi jusqu'à la Caroline du Nord ; au nord, juvéniles égarés incapables d'hiverner.",
    "status": "missing",
    "endemic": false,
-   "photo": null,
+   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/SWd13_Pterois-volitans-ian-ccbysa.jpg",
    "is_priority": false
   },
   {
@@ -6168,7 +6168,7 @@
    "notes": "Orphelin du Gulf Stream — égaré au NJ ; Floride vers le sud. Caroline du Nord : note seulement, régularité non prouvée.",
    "status": "missing",
    "endemic": false,
-   "photo": null,
+   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/SWd15_Stegastes-adustus-scielo.jpg",
    "is_priority": false
   },
   {
@@ -6182,7 +6182,7 @@
    "notes": "Orphelin du Gulf Stream — égaré au NJ ; résident dès la Floride. Égarés estivaux au nord, Maine non prouvé.",
    "status": "missing",
    "endemic": false,
-   "photo": null,
+   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/SWd16_Stegastes-leucostictus-fmib.jpg",
    "is_priority": false
   }
  ],
@@ -6194,5 +6194,5 @@
   "missing_rt": 125,
   "missing_sw": 165
  },
- "version": "2026-12-18-r139"
+ "version": "2026-12-18-r140"
 }
