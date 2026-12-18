@@ -20,7 +20,7 @@ let state = null;
 let adminUnlocked = false; // true only when signed in AND verified as admin in Supabase (user_roles)
 let formPhoto = null;        // dataURL chosen/cropped in the admin form
 let tmpPhotoDataUrl = null;  // optional photo chosen in the Tmp form
-const APP_VERSION = 'r138'
+const APP_VERSION = 'r139'
 const DATA_DATE = '2026-12-18';   // shown in Admin summary; bump with data.json on each deploy
 let transferFromId = null;   // missing_qc fish id being transferred
 let editId = null;           // fish id being edited
@@ -2140,7 +2140,8 @@ function openPopup(id) {
     + (f.photo && f.photo.includes('-njdigest.jpg') ? '<p class="small" style="margin:4px 0 0;opacity:.75">Drawing source: New Jersey Marine Digest 2022.</p>' : '')
     + (f.photo && f.photo.includes('-delaware-raver.jpg') ? '<p class="small" style="margin:4px 0 0;opacity:.75">Illustration by Duane Raver, Jr. Source: Delaware DNREC.</p>' : '')
     + (f.photo && f.photo.includes('-delaware-dfw.jpg') ? '<p class="small" style="margin:4px 0 0;opacity:.75">Illustration by Delaware Division of Fish and Wildlife.</p>' : '')
-    + (f.photo && f.photo.includes('-nps-raver.jpg') ? '<p class="small" style="margin:4px 0 0;opacity:.75">Illustration by Duane Raver, Jr. Source: NPS.</p>' : '');
+    + (f.photo && f.photo.includes('-nps-raver.jpg') ? '<p class="small" style="margin:4px 0 0;opacity:.75">Illustration by Duane Raver, Jr. Source: NPS.</p>' : '')
+    + (f.photo && f.photo.includes('-stuart-scuba.jpg') ? '<p class="small" style="margin:4px 0 0;opacity:.75">Drawing source: Stuart Scuba.</p>' : '');
   let captureRows = '';
   if (isMissing && fromSw) {
     const sregs = saltRegions(f);

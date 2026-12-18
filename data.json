@@ -5521,7 +5521,7 @@
    "notes": "Massachusetts : rare.",
    "status": "missing",
    "endemic": false,
-   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/SWc19_Hypanus-say-delaware-raver.jpg",
+   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/SWc19_Hypanus-say-stuart-scuba.jpg",
    "is_priority": false
   },
   {
@@ -6194,5 +6194,5 @@
   "missing_rt": 125,
   "missing_sw": 165
  },
- "version": "2026-12-18-r138"
+ "version": "2026-12-18-r139"
 }
