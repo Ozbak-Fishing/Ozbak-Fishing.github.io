@@ -3764,7 +3764,7 @@
    "notes": "",
    "status": "missing",
    "endemic": false,
-   "photo": null,
+   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/SWa09_Arctogadus-glacialis-fao1990.jpg",
    "is_priority": false
   },
   {
@@ -4142,7 +4142,7 @@
    "notes": "",
    "status": "missing",
    "endemic": false,
-   "photo": null,
+   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/SWa38_Eumesogrammus-praecisus-auteur-inconnu.jpg",
    "is_priority": false
   },
   {
@@ -4156,7 +4156,7 @@
    "notes": "Maine : vieux spécimens réattribués, confusion possible avec Eumicrotremus spinosus.",
    "status": "missing",
    "endemic": false,
-   "photo": null,
+   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/SWa39_Eumicrotremus-terraenovae-bourque1995.jpg",
    "is_priority": false
   },
   {
@@ -4246,7 +4246,7 @@
    "notes": "",
    "status": "missing",
    "endemic": false,
-   "photo": null,
+   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/SWa45_Gymnelus-retrodorsalis-cmn-douglas.jpg",
    "is_priority": false
   },
   {
@@ -4554,7 +4554,7 @@
    "notes": "",
    "status": "missing",
    "endemic": false,
-   "photo": null,
+   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/SWa68_Liparis-tunicatus-dfo1980.jpg",
    "is_priority": false
   },
   {
@@ -4652,7 +4652,7 @@
    "notes": "",
    "status": "missing",
    "endemic": false,
-   "photo": null,
+   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/SWa75_Lycodes-lavalaei-fishbase.jpg",
    "is_priority": false
   },
   {
@@ -4680,7 +4680,7 @@
    "notes": "Maine non documenté ; Floride : égaré, note seulement.",
    "status": "missing",
    "endemic": false,
-   "photo": null,
+   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/SWa77_Lycodes-terraenovae-fishbase.jpg",
    "is_priority": false
   },
   {
@@ -4909,7 +4909,7 @@
    "notes": "",
    "status": "missing",
    "endemic": false,
-   "photo": null,
+   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/SWa97_Paraliparis-calidus-tottenham1995.jpg",
    "is_priority": false
   },
   {
@@ -5217,7 +5217,7 @@
    "notes": "Maine : larves seulement, note.",
    "status": "missing",
    "endemic": false,
-   "photo": null,
+   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/SWa123_Triglops-nybelini-artsdatabanken.jpg",
    "is_priority": false
   },
   {
@@ -6194,5 +6194,5 @@
   "missing_rt": 125,
   "missing_sw": 165
  },
- "version": "2026-12-18-r144"
+ "version": "2026-12-18-r145"
 }
