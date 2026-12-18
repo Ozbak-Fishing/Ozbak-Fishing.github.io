@@ -2130,7 +2130,7 @@
    "notes": "Visiteur tidal : les juvéniles fréquentent les eaux tidales en été.; Visiteur tidal : les juvéniles remontent les rivières tidales en été. ; Saltwater : Québec conservé avec doute (visiteur estival du golfe).",
    "status": "missing",
    "endemic": false,
-   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/Rt9_Brevoortia-tyrannus-crop.jpg",
+   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/Rt9_Brevoortia-tyrannus-maine.jpg",
    "is_priority": false,
    "sw_regions": "Québec, Maine, New York, New Jersey, Pennsylvanie, Virginie, Caroline du Nord, Floride"
   },
@@ -3722,7 +3722,7 @@
    "notes": "Nom français : variantes selon la région (Québec : « Loup atlantique » ; autre : « Loup de l'Atlantique ») ; New York/New Jersey : égarés rares, note seulement.",
    "status": "missing",
    "endemic": false,
-   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/SWa05_Anarhichas-lupus.jpg",
+   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/SWa05_Anarhichas-lupus-maine.jpg",
    "is_priority": false
   },
   {
@@ -4170,7 +4170,7 @@
    "notes": "Caroline du Nord : limite historique Hatteras, égaré actuel, note seulement.",
    "status": "missing",
    "endemic": false,
-   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/SWa40_Gadus-morhua.jpg",
+   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/SWa40_Gadus-morhua-maine.jpg",
    "is_priority": false
   },
   {
@@ -4302,7 +4302,7 @@
    "notes": "Nom français : variantes selon la région (Québec : « Hémitriptère atlantique » ; autre : « Hémitriptère de l'Atlantique »)",
    "status": "missing",
    "endemic": false,
-   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/SWa49_Hemitripterus-americanus.jpg",
+   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/SWa49_Hemitripterus-americanus-maine.jpg",
    "is_priority": false
   },
   {
@@ -4568,7 +4568,7 @@
    "notes": "Floride : sporadique offshore, note seulement.",
    "status": "missing",
    "endemic": false,
-   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/SWa69_Lophius-americanus.jpg",
+   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/SWa69_Lophius-americanus-maine.jpg",
    "is_priority": false
   },
   {
@@ -4750,7 +4750,7 @@
    "notes": "Virginie/Caroline du Nord : limite sud rare récurrente.",
    "status": "missing",
    "endemic": false,
-   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/SWa82_Melanogrammus-aeglefinus.jpg",
+   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/SWa82_Melanogrammus-aeglefinus-maine.jpg",
    "is_priority": false
   },
   {
@@ -5021,7 +5021,7 @@
    "notes": "New York/New Jersey : post-larves Hudson, conflit de sources, notes seulement.",
    "status": "missing",
    "endemic": false,
-   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/SWa107_Rajella-fyllae.jpg",
+   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/SWa107_Rajella-fyllae-tete-haut.jpg",
    "is_priority": false
   },
   {
@@ -5077,7 +5077,7 @@
    "notes": "New Jersey : limite historique du complexe, note seulement.",
    "status": "missing",
    "endemic": false,
-   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/SWa112_Sebastes-fasciatus.jpg",
+   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/SWa112_Sebastes-fasciatus-maine.jpg",
    "is_priority": false
   },
   {
@@ -5147,7 +5147,7 @@
    "notes": "Floride : rare, note seulement.",
    "status": "missing",
    "endemic": false,
-   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/SWa117_Squalus-acanthias.jpg",
+   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/SWa117_Squalus-acanthias-maine.jpg",
    "is_priority": false
   },
   {
@@ -5259,7 +5259,7 @@
    "notes": "Virginie/Caroline du Nord : égaré, notes seulement.",
    "status": "missing",
    "endemic": false,
-   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/SWa128_Zoarces-americanus.jpg",
+   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/SWa128_Zoarces-americanus-maine.jpg",
    "is_priority": false
   },
   {
@@ -5582,7 +5582,7 @@
    "notes": "",
    "status": "missing",
    "endemic": false,
-   "photo": null,
+   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/SWc22_Leucoraja-erinacea-maine.jpg",
    "is_priority": false
   },
   {
@@ -5767,7 +5767,7 @@
    "notes": "Nouvelle-Écosse : années d’abondance seulement.",
    "status": "missing",
    "endemic": false,
-   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/SWc32_Pomatomus-saltatrix.jpg",
+   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/SWc32_Pomatomus-saltatrix-maine.jpg",
    "is_priority": false
   },
   {
@@ -5957,7 +5957,7 @@
    "notes": "",
    "status": "missing",
    "endemic": false,
-   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/SWb01_Brosme-brosme.jpg",
+   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/SWb01_Brosme-brosme-maine.jpg",
    "is_priority": false
   },
   {
@@ -6193,5 +6193,5 @@
   "missing_rt": 125,
   "missing_sw": 165
  },
- "version": "2026-12-16-r132"
+ "version": "2026-12-18-r133"
 }
