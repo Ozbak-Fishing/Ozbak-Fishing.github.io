@@ -4380,7 +4380,7 @@
    "zone": "SWa",
    "scientific": "Lamna nasus",
    "name_fr": "Requin-taupe commun",
-   "name_en": "Porbeagle",
+   "name_en": "Porbeagle Shark",
    "family": "Lamnidae",
    "regions": "Québec, Maine",
    "notes": "New York/New Jersey : rarement, note seulement.",
@@ -6193,5 +6193,5 @@
   "missing_rt": 125,
   "missing_sw": 165
  },
- "version": "2026-12-18-r134"
+ "version": "2026-12-18-r135"
 }
