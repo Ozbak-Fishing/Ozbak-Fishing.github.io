@@ -20,7 +20,7 @@ let state = null;
 let adminUnlocked = false; // true only when signed in AND verified as admin in Supabase (user_roles)
 let formPhoto = null;        // dataURL chosen/cropped in the admin form
 let tmpPhotoDataUrl = null;  // optional photo chosen in the Tmp form
-const APP_VERSION = 'r145'
+const APP_VERSION = 'r146'
 const DATA_DATE = '2026-12-18';   // shown in Admin summary; bump with data.json on each deploy
 let transferFromId = null;   // missing_qc fish id being transferred
 let editId = null;           // fish id being edited
@@ -2151,7 +2151,9 @@ function openPopup(id) {
     + (f.photo && f.photo.includes('-dfo1980.jpg') ? '<p class="small" style="margin:4px 0 0;opacity:.75">Drawing source: DFO Bulletin 208 (1980), Crown copyright Canada.</p>' : '')
     + (f.photo && f.photo.includes('-fishbase.jpg') ? '<p class="small" style="margin:4px 0 0;opacity:.75">Drawing source: FishBase.</p>' : '')
     + (f.photo && f.photo.includes('-tottenham1995.jpg') ? '<p class="small" style="margin:4px 0 0;opacity:.75">Illustration by John L. Tottenham (1995).</p>' : '')
-    + (f.photo && f.photo.includes('-artsdatabanken.jpg') ? '<p class="small" style="margin:4px 0 0;opacity:.75">Illustration by Jan Fekjan / Artsdatabanken.</p>' : '');
+    + (f.photo && f.photo.includes('-artsdatabanken.jpg') ? '<p class="small" style="margin:4px 0 0;opacity:.75">Illustration by Jan Fekjan / Artsdatabanken.</p>' : '')
+    + (f.photo && f.photo.includes('-faroe-seafood.jpg') ? '<p class="small" style="margin:4px 0 0;opacity:.75">Drawing source: Faroe Islands Seafood.</p>' : '')
+    + (f.photo && f.photo.includes('-figueiredo1978.jpg') ? '<p class="small" style="margin:4px 0 0;opacity:.75">Drawing source: Figueiredo &amp; Menezes (1978), via FishBase.</p>' : '');
   let captureRows = '';
   if (isMissing && fromSw) {
     const sregs = saltRegions(f);
