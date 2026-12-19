@@ -20,7 +20,7 @@ let state = null;
 let adminUnlocked = false; // true only when signed in AND verified as admin in Supabase (user_roles)
 let formPhoto = null;        // dataURL chosen/cropped in the admin form
 let tmpPhotoDataUrl = null;  // optional photo chosen in the Tmp form
-const APP_VERSION = 'r150'
+const APP_VERSION = 'r151'
 const DATA_DATE = '2026-12-19';   // shown in Admin summary; bump with data.json on each deploy
 let transferFromId = null;   // missing_qc fish id being transferred
 let editId = null;           // fish id being edited
@@ -39,7 +39,7 @@ const T = {
     follow: 'Follow me',
     qr_caption: 'Scan to see my lifelist',
     galleries: 'Galleries', latest_title: 'Latest catches',
-    prio_title_qc: '★ Québec priorities', prio_title_voy: '★ Travel priorities', prio_title_sw: '★ Saltwater priorities', prio_add: '☆ Make priority', prio_remove: '★ Remove from priorities',
+    prio_title_qc: '★ Québec priorities', prio_title_voy: '★ Travel priorities', prio_title_sw: '★ Saltwater priorities', prio_add: '☆ Make priority', prio_remove: '★ Remove from priorities', prio_sw_add: '☆ Saltwater priority', prio_sw_remove: '★ Remove Saltwater priority',
     prio_full: 'You already have 5 priority quests — remove one first.',
     stats: 'Statistics',
     stat_year: 'By year', stat_place: 'By country / region', stat_water: 'Freshwater vs Saltwater', stat_family: 'By family',
@@ -157,7 +157,7 @@ const T = {
     follow: 'Suivez-moi',
     qr_caption: 'Scanne pour voir ma lifelist',
     galleries: 'Galeries', latest_title: 'Dernières prises',
-    prio_title_qc: '★ Priorités Québec', prio_title_voy: '★ Priorités Voyages', prio_title_sw: '★ Priorités Saltwater', prio_add: '☆ Mettre en prioritaire', prio_remove: '★ Retirer des prioritaires',
+    prio_title_qc: '★ Priorités Québec', prio_title_voy: '★ Priorités Voyages', prio_title_sw: '★ Priorités Saltwater', prio_add: '☆ Mettre en prioritaire', prio_remove: '★ Retirer des prioritaires', prio_sw_add: '☆ Priorité Saltwater', prio_sw_remove: '★ Retirer priorité Saltwater',
     prio_full: 'Tu as déjà 5 quêtes prioritaires — retire-en une d\'abord.',
     stats: 'Statistiques',
     stat_year: 'Par année', stat_place: 'Par pays / région', stat_water: 'Eau douce vs eau salée', stat_family: 'Par famille',
@@ -365,7 +365,7 @@ function mapMissingRow(r) {
     id: 'dbm-' + r.id, dbId: r.id, num: null, quest: m ? m[1] : '', gallery: 'missing', category: 'Freshwater', water: 'Freshwater',
     name_en: r.english_name || '', name_fr: m ? String(r.french_name).slice(m[0].length) : (r.french_name || ''), local: r.local_name || '',
     scientific: r.scientific_name || '', family: r.family || '', date: '', country: countries[0] || '', countries, place: '',
-    notes: r.notes || '', photo: r.image_url || null, inaturalist: '', status: 'missing', priority: !!r.is_priority,
+    notes: r.notes || '', photo: r.image_url || null, inaturalist: '', status: 'missing', priority: !!r.is_priority, prioritySw: !!r.is_priority_sw, prioritySwOrder: r.priority_sw_order != null ? r.priority_sw_order : null,
     suggested_place: '', when: '', regions,
     sw_regions: r.sw_regions ? String(r.sw_regions).split(',').map((x) => x.trim()).filter(Boolean) : []
   };
@@ -381,7 +381,7 @@ function mapMissingRtRow(r) {
     id: 'dbr-' + r.id, dbId: r.id, num: null, quest: String(r.rt_code), gallery: 'missing_rt', category: 'Freshwater', water: 'Freshwater',
     name_en: r.name_en || '', name_fr: r.name_fr || '', local: r.local_name || '',
     scientific: r.scientific_name || '', family: r.family || '', date: '', country: countries[0] || '', countries, place: '',
-    notes: r.notes || '', photo: r.photo || null, inaturalist: '', status: 'missing', priority: !!r.is_priority,
+    notes: r.notes || '', photo: r.photo || null, inaturalist: '', status: 'missing', priority: !!r.is_priority, prioritySw: !!r.is_priority_sw, prioritySwOrder: r.priority_sw_order != null ? r.priority_sw_order : null,
     suggested_place: '', when: '', endemic: !!r.is_endemic, regions,
     sw_regions: r.sw_regions ? String(r.sw_regions).split(',').map((x) => x.trim()).filter(Boolean) : []
   };
@@ -397,7 +397,7 @@ function mapMissingSwRow(r) {
     id: 'dbsw-' + r.id, dbId: r.id, num: null, quest: String(r.sw_code || ''), gallery: 'missing_sw', category: 'Saltwater', water: 'Saltwater',
     name_en: r.name_en || '', name_fr: r.name_fr || '', local: r.local_name || '',
     scientific: r.scientific_name || '', family: r.family || '', date: '', country: countries[0] || '', countries, place: '',
-    notes: r.notes || '', photo: r.photo || null, inaturalist: '', status: 'missing', priority: !!r.is_priority,
+    notes: r.notes || '', photo: r.photo || null, inaturalist: '', status: 'missing', priority: !!r.is_priority, prioritySw: !!r.is_priority_sw, prioritySwOrder: r.priority_sw_order != null ? r.priority_sw_order : null,
     suggested_place: '', when: '', endemic: !!r.is_endemic, regions, sw_regions: regions, zone: r.zone || ''
   };
 }
@@ -408,7 +408,7 @@ function mapMissingVRow(r) {
     id: 'dbv-' + r.id, dbId: r.id, num: null, quest: String(r.v_code), gallery: 'missing_v', category: 'Freshwater', water: 'Freshwater',
     name_en: r.name_en || '', name_fr: r.name_fr || '', local: r.local_name || '',
     scientific: r.scientific_name || '', family: r.family || '', date: '', country: countries[0] || '', countries, place: '',
-    notes: r.notes || '', photo: r.photo || null, inaturalist: '', status: 'missing', priority: !!r.is_priority,
+    notes: r.notes || '', photo: r.photo || null, inaturalist: '', status: 'missing', priority: !!r.is_priority, prioritySw: !!r.is_priority_sw, prioritySwOrder: r.priority_sw_order != null ? r.priority_sw_order : null,
     suggested_place: '', when: '', endemic: !!r.is_endemic, regions
   };
 }
@@ -423,7 +423,7 @@ function mapMissingTmpRow(r) {
     id: 'dbt-' + r.id, dbId: r.id, num: null, quest: String(r.tmp_code), gallery: 'missing_tmp', category: water, water,
     name_en: r.name_en || '', name_fr: r.name_fr || '', local: r.local_name || '',
     scientific: r.scientific_name || '', family: r.family || '', date: '', country: countries[0] || '', countries, place: '',
-    notes: r.notes || '', photo: r.photo || null, inaturalist: '', status: 'missing', priority: false,
+    notes: r.notes || '', photo: r.photo || null, inaturalist: '', status: 'missing', priority: false, prioritySw: false, prioritySwOrder: null,
     suggested_place: '', when: '', regions
   };
 }
@@ -739,6 +739,11 @@ async function executeOp(op) {
        patch missing_rt. Ops queued before this change carry no gallery
        and default to missing_species (backward compatible). */
     await sbWrite('PATCH', '/rest/v1/' + (op.gallery === 'missing_rt' ? 'missing_rt' : op.gallery === 'missing_v' ? 'missing_v' : op.gallery === 'missing_sw' ? 'missing_sw' : 'missing_species') + '?id=eq.' + op.dbId, { is_priority: op.value });
+  } else if (op.kind === 'prioritySw') {
+    /* Saltwater priority is its OWN star (is_priority_sw + display
+       order), independent of the Québec/Voyages star: a Rt mirror can
+       sit in the Saltwater top 5 without leaving the Voyages list. */
+    await sbWrite('PATCH', '/rest/v1/' + (op.gallery === 'missing_rt' ? 'missing_rt' : op.gallery === 'missing_v' ? 'missing_v' : op.gallery === 'missing_sw' ? 'missing_sw' : 'missing_species') + '?id=eq.' + op.dbId, { is_priority_sw: op.value, priority_sw_order: op.order });
   } else if (op.kind === 'patchNum') {
     await sbWrite('PATCH', '/rest/v1/species?id=eq.' + op.dbId, { capture_number: op.num });
   } else if (op.kind === 'insertPending') {
@@ -937,7 +942,7 @@ function seedFromData(data) {
       id: 'missing-' + i + '-' + slug(x.scientific), dbId: null, num: null, quest: x.quest_num || '',
       gallery: 'missing', category: 'Freshwater', water: 'Freshwater', name_en: x.name_en || '', name_fr: x.name_fr || '', local: x.local || '',
       scientific: x.scientific || '', family: x.family || '', date: '', country: countries[0] || '', countries, place: '',
-      notes: x.notes || '', photo: x.photo || null, inaturalist: '', status: 'missing', priority: !!x.priority,
+      notes: x.notes || '', photo: x.photo || null, inaturalist: '', status: 'missing', priority: !!x.priority, prioritySw: !!x.is_priority_sw, prioritySwOrder: x.priority_sw_order != null ? x.priority_sw_order : null,
       suggested_place: x.suggested_place || '', when: x.when || '', regions,
       sw_regions: x.sw_regions ? String(x.sw_regions).split(',').map((r) => r.trim()).filter(Boolean) : []
     });
@@ -952,7 +957,7 @@ function seedFromData(data) {
       id: 'missing-rt-' + i + '-' + slug(x.scientific), dbId: null, num: null, quest: String(x.rt_code),
       gallery: 'missing_rt', category: 'Freshwater', water: 'Freshwater', name_en: x.name_en || '', name_fr: x.name_fr || '', local: x.local || '',
       scientific: x.scientific || '', family: x.family || '', date: '', country: countries[0] || '', countries, place: '',
-      notes: x.notes || '', photo: x.photo || null, inaturalist: '', status: 'missing', priority: !!x.is_priority,
+      notes: x.notes || '', photo: x.photo || null, inaturalist: '', status: 'missing', priority: !!x.is_priority, prioritySw: !!x.is_priority_sw, prioritySwOrder: x.priority_sw_order != null ? x.priority_sw_order : null,
       suggested_place: '', when: '', endemic: !!x.endemic, regions,
       sw_regions: x.sw_regions ? String(x.sw_regions).split(',').map((r) => r.trim()).filter(Boolean) : []
     });
@@ -966,7 +971,7 @@ function seedFromData(data) {
       id: 'missing-sw-' + i + '-' + slug(x.scientific), dbId: null, num: null, quest: String(x.sw_code || ''),
       gallery: 'missing_sw', category: 'Saltwater', water: 'Saltwater', name_en: x.name_en || '', name_fr: x.name_fr || '', local: x.local || '',
       scientific: x.scientific || '', family: x.family || '', date: '', country: countries[0] || '', countries, place: '',
-      notes: x.notes || '', photo: x.photo || null, inaturalist: '', status: 'missing', priority: !!x.is_priority,
+      notes: x.notes || '', photo: x.photo || null, inaturalist: '', status: 'missing', priority: !!x.is_priority, prioritySw: !!x.is_priority_sw, prioritySwOrder: x.priority_sw_order != null ? x.priority_sw_order : null,
       suggested_place: '', when: '', endemic: !!x.endemic, regions, sw_regions: regions, zone: x.zone || ''
     });
   });
@@ -1045,8 +1050,10 @@ const SW_REGION_ORDER = ['Québec', 'Maine', 'New York', 'New Jersey', 'Pennsylv
 function tableForGallery(gallery) {
   return gallery === 'missing_rt' ? 'missing_rt' : gallery === 'missing_v' ? 'missing_v' : gallery === 'missing_tmp' ? 'missing_tmp' : gallery === 'missing_sw' ? 'missing_sw' : 'missing_species';
 }
-/* Priority list of a fiche, by CODE: Qc → Québec, Rt/V → Voyages,
-   SW → Saltwater (mirrors count in their Qc/Rt list, not Saltwater). */
+/* Legacy priority list of a fiche, by CODE: Qc → Québec, Rt/V →
+   Voyages, SW → Saltwater. The Saltwater top 5 itself is the separate
+   prioritySw star, so Rt/Qc mirrors (and Rt 79, not a mirror) can be
+   Saltwater priorities without disturbing Québec/Voyages. */
 const priorityListOf = (f) => { const tier = codeTier(f); return tier === 'Qc' ? 'qc' : (tier === 'Rt' || tier === 'V') ? 'voy' : /^SW/.test(tier) ? 'sw' : null; };
 /* Code badge for a missing fish: « Qc 8 » (blue) or « Rt 97 » (green) —
    one species = one code, decided 3 Dec 2026. */
@@ -1693,6 +1700,19 @@ function togglePriority(f) {
   saveState(); updateAdminBadge(); processOutbox(false);
   closePopup(); render();
 }
+const isSaltwaterPriority = (f) => !!(f.prioritySw || (f.gallery === 'missing_sw' && f.priority));
+function togglePrioritySw(f) {
+  if (!['missing', 'missing_rt', 'missing_v', 'missing_sw'].includes(f.gallery)) return;
+  const val = !isSaltwaterPriority(f);
+  const current = state.fish.filter((x) => x.status === 'missing' && isSaltwaterPriority(x));
+  if (val && current.length >= 5) { alert(t('prio_full')); return; }
+  const order = val ? current.reduce((m, x) => Math.max(m, x.prioritySwOrder || 0), 0) + 1 : null;
+  f.prioritySw = val; f.prioritySwOrder = order;
+  if (f.gallery === 'missing_sw') f.priority = false; // one Saltwater star, stored in is_priority_sw
+  state.outbox.push({ kind: 'prioritySw', dbId: f.dbId, value: val, order, gallery: f.gallery });
+  saveState(); updateAdminBadge(); processOutbox(false);
+  closePopup(); render();
+}
 
 function wireGlobalSearch(root){
  const inp=root.querySelector('#globalQ'), box=root.querySelector('#globalResults'); if(!inp||!box) return;
@@ -1737,8 +1757,8 @@ function homeHTML() {
   const rtNum = (f) => { const n = parseInt(String(f.quest || '').replace(/^Rt\s*/i, ''), 10); return isNaN(n) ? 999 : n; };
   const priosVoy = missingRtAll().concat(missingVAll()).filter((f) => f.priority)
     .sort((a, b) => rtNum(a) - rtNum(b));
-  const priosSw = missingSwAll().filter((f) => f.priority)
-    .sort((a, b) => codeOrderKey(a) - codeOrderKey(b));
+  const priosSw = missingUnified().concat(missingSwAll()).filter(isSaltwaterPriority)
+    .sort((a, b) => ((a.prioritySwOrder || 999) - (b.prioritySwOrder || 999)) || (codeOrderKey(a) - codeOrderKey(b)));
   return '<section class="hero"><img class="logo" src="ozbak-logo.png" alt="Ozbak logo">' +
     '<h1>' + esc(t('hero_title')) + '</h1><p>' + esc(t('hero_intro')) + '</p>' +
     '<div class="global-search"><input type="search" id="globalQ" placeholder="🔎 ' + esc(t('search_ph')) + '" autocomplete="off"><div id="globalResults"></div></div>' +
@@ -1970,10 +1990,10 @@ function filteredItems(gallery) {
   /* Missing (unified route 'missing', QC + road-trip quests): the owner's
      priority quests always sit on top of the gallery; the chosen sort
      still applies inside each group. */
-  /* Priority pinning: Freshwater pins its quests; Saltwater pins only
-     SW priorities — a mirror's Qc/Rt star must not break the default
-     code order (SWa → SWd, then Qc mirrors, then Rt mirrors). */
-  if (isMiss) { const pinned = (f) => f.priority && (!isSw || priorityListOf(f) === 'sw'); items = items.filter(pinned).concat(items.filter((f) => !pinned(f))); }
+  /* Priority pinning: Freshwater pins Québec/Voyages and Saltwater
+     stars; Saltwater pins only its own top-5 star, so a mirror's
+     Qc/Rt star alone does not break the default code order. */
+  if (isMiss) { const pinned = (f) => isSw ? isSaltwaterPriority(f) : (f.priority || f.prioritySw); items = items.filter(pinned).concat(items.filter((f) => !pinned(f))); }
   /* Unconfirmed catches always sit on top of their gallery, whatever the
      sort — they are the ones waiting for an identification. */
   else items = items.filter((f) => f.status === 'pending').concat(items.filter((f) => f.status !== 'pending'));
@@ -1992,7 +2012,7 @@ function cardHTML(f, gallery) {
     '<span class="badge' + (f.status === 'missing' ? ' ' + codeBadgeCls(f) : '') + '">' + badge + uniqMark(f, gallery) + '</span>'  + '<span class="sci">' + esc(f.scientific) + '</span>' +
     (isEndemicFish(f) ? '<span class="end-star">★</span>' : '') +
     (isPending ? '<span class="badge unc">' + esc(t('unconfirmed')) + '</span>' : '') +
-    ((gallery === 'missing' || gallery === 'missing_sw') && f.priority ? '<span class="prio">' + esc(t('priority')) + '</span>' : '') + '</span>' +
+    ((gallery === 'missing' || gallery === 'missing_sw') && (f.priority || f.prioritySw) ? '<span class="prio">' + esc(t('priority')) + '</span>' : '') + '</span>' +
     '<span class="body" style="display:flex;flex-direction:column;flex:1"><span class="primary" style="display:block">' + esc(primaryName(f)) + '</span>' +
     '<span class="secondary" style="display:block">' + esc(secondaryName(f)) + '</span>' +
     "<span class=\"foot\"><span class=\"water" + (wlab === 'Saltwater' ? ' salt' : '') + '\">' + esc(wlab) + '</span>' + (designationLabel(f) ? '<span class="water desig">' + esc(designationLabel(f)) + '</span>' : '') +
@@ -2203,7 +2223,8 @@ function openPopup(id) {
     '<button class="share-btn" id="shareBtn">↗ ' + esc(t('share')) + '</button>' +
     '<button class="share-btn" id="cardBtn" style="margin-left:8px">🃏 ' + esc(t('card_btn')) + '</button>' +
     (!isMissing && adminUnlocked ? '<button class="share-btn" id="editBtn" style="margin-left:8px">✎ ' + esc(t('edit_btn')) + '</button>' : '') +
-    (isMissing && ['missing', 'missing_rt', 'missing_v', 'missing_sw'].includes(f.gallery) && adminUnlocked && f.dbId ? '<button class="share-btn" id="prioBtn" style="margin-left:8px">' + esc(f.priority ? t('prio_remove') : t('prio_add')) + '</button>' : '') +
+    (isMissing && ['missing', 'missing_rt', 'missing_v'].includes(f.gallery) && adminUnlocked && f.dbId ? '<button class="share-btn" id="prioBtn" style="margin-left:8px">' + esc(f.priority ? t('prio_remove') : t('prio_add')) + '</button>' : '') +
+    (isMissing && ['missing', 'missing_rt', 'missing_v', 'missing_sw'].includes(f.gallery) && adminUnlocked && f.dbId ? '<button class="share-btn" id="prioSwBtn" style="margin-left:8px">' + esc(isSaltwaterPriority(f) ? t('prio_sw_remove') : t('prio_sw_add')) + '</button>' : '') +
     (isMissing && adminUnlocked && f.dbId ? '<div style="margin-top:14px"><label>' + esc(t('f_local')) + '</label><input id="localNameInput" value="' + esc(f.local || '') + '" style="max-width:260px"> <button class="share-btn" id="localNameBtn">' + esc(t('local_save')) + '</button></div>' : '') +
     (isMissing && adminUnlocked && f.dbId && (f.gallery === 'missing_sw' || isMirror(f)) ? '<div style="margin-top:10px"><label>' + esc(t('sw_regions_label')) + '</label><input id="swRegionsInput" value="' + esc(saltRegions(f).join(', ')) + '" style="max-width:340px"> <button class="share-btn" id="swRegionsBtn">' + esc(t('sw_regions_save')) + '</button></div>' : '');
   $('#popup').hidden = false;
@@ -2226,6 +2247,7 @@ function openPopup(id) {
   $('#shareBtn').addEventListener('click', () => shareFish(f));
   const cb = $('#cardBtn'); if (cb) cb.addEventListener('click', () => f.status === 'missing' ? makeMissingCard(f) : makeCard(f));
   const pb = $('#prioBtn'); if (pb) pb.addEventListener('click', () => togglePriority(f));
+  const psb = $('#prioSwBtn'); if (psb) psb.addEventListener('click', () => togglePrioritySw(f));
   const lb = $('#localNameBtn'); if (lb) lb.addEventListener('click', () => { f.local = $('#localNameInput').value.trim(); queueOp({ kind: 'localName', table: tableForGallery(f.gallery), dbId: f.dbId, value: f.local }); saveState(); openPopup(f.id); });
   const sb2 = $('#swRegionsBtn'); if (sb2) sb2.addEventListener('click', () => {
     const regs = $('#swRegionsInput').value.split(',').map((x) => x.trim()).filter(Boolean);
@@ -3116,7 +3138,7 @@ function wireAdmin() {
       id: 'local-tmp-' + Date.now(), dbId: null, num: null, quest: String(code), gallery: 'missing_tmp',
       category: water, water, name_en: nameEn, name_fr: nameFr, local: $('#tmp_local').value.trim(), scientific: sci,
       family: $('#tmp_family').value.trim(), date: '', country: countries[0] || '', countries, place: '',
-      notes: $('#tmp_notes').value.trim(), photo: tmpPhotoDataUrl, inaturalist: '', status: 'missing', priority: false,
+      notes: $('#tmp_notes').value.trim(), photo: tmpPhotoDataUrl, inaturalist: '', status: 'missing', priority: false, prioritySw: false, prioritySwOrder: null,
       suggested_place: '', when: '', regions
     };
     state.fish.push(nf);
@@ -3156,7 +3178,7 @@ function wireAdmin() {
     }
     const tmpDbId = f.dbId || null;
     if (!tmpDbId) state.outbox = state.outbox.filter((o) => !(o.kind === 'insertTmp' && o.localId === f.id));
-    f.gallery = gallery; f.quest = String(num); f.dbId = null; f.priority = false;
+    f.gallery = gallery; f.quest = String(num); f.dbId = null; f.priority = false; f.prioritySw = false; f.prioritySwOrder = null;
     queueOp({ kind: 'convertTmp', table, payload, tmpDbId, insertedDbId: null });
     saveState(); render();
   }));

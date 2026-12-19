@@ -2695,7 +2695,9 @@
    "endemic": false,
    "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/Rt54_Fundulus-majalis.jpg",
    "is_priority": false,
-   "sw_regions": "Maine, New York, New Jersey, Pennsylvanie, Virginie, Caroline du Nord, Floride"
+   "sw_regions": "Maine, New York, New Jersey, Pennsylvanie, Virginie, Caroline du Nord, Floride",
+   "is_priority_sw": true,
+   "priority_sw_order": 3
   },
   {
    "rt_code": 55,
@@ -3022,7 +3024,9 @@
    "status": "missing",
    "endemic": false,
    "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/Rt79_Menidia-beryllina.jpg",
-   "is_priority": false
+   "is_priority": false,
+   "is_priority_sw": true,
+   "priority_sw_order": 2
   },
   {
    "rt_code": 80,
@@ -3036,7 +3040,9 @@
    "endemic": false,
    "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/Rt80_Menidia-menidia.jpg",
    "is_priority": false,
-   "sw_regions": "Québec, Maine, New York, New Jersey, Pennsylvanie, Virginie, Caroline du Nord, Floride"
+   "sw_regions": "Québec, Maine, New York, New Jersey, Pennsylvanie, Virginie, Caroline du Nord, Floride",
+   "is_priority_sw": true,
+   "priority_sw_order": 1
   },
   {
    "rt_code": 81,
@@ -5421,7 +5427,9 @@
    "status": "missing",
    "endemic": false,
    "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/SWc12_Centropristis-striata-ctdeep.jpg",
-   "is_priority": false
+   "is_priority": false,
+   "is_priority_sw": true,
+   "priority_sw_order": 5
   },
   {
    "sw_code": "SWc 13",
@@ -5727,7 +5735,9 @@
    "status": "missing",
    "endemic": false,
    "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/SWc30_Paralichthys-dentatus-ctdeep.jpg",
-   "is_priority": false
+   "is_priority": false,
+   "is_priority_sw": true,
+   "priority_sw_order": 4
   },
   {
    "sw_code": "SWc 31",
@@ -6194,5 +6204,5 @@
   "missing_rt": 125,
   "missing_sw": 165
  },
- "version": "2026-12-19-r150"
+ "version": "2026-12-19-r151"
 }
