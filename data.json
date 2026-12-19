@@ -4344,7 +4344,7 @@
    "notes": "",
    "status": "missing",
    "endemic": false,
-   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/SWa53_Icelus-bicornis.jpg",
+   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/SWa53_Icelus-bicornis-havstovan.jpg",
    "is_priority": false
   },
   {
@@ -4456,7 +4456,7 @@
    "notes": "",
    "status": "missing",
    "endemic": false,
-   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/SWa61_Leucoraja-ocellata-garman1913.jpg",
+   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/SWa61_Leucoraja-ocellata-fmib.jpg",
    "is_priority": false
   },
   {
@@ -4923,7 +4923,7 @@
    "notes": "",
    "status": "missing",
    "endemic": false,
-   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/SWa98_Paraliparis-copei.jpg",
+   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/SWa98_Paraliparis-copei-contraste.jpg",
    "is_priority": false
   },
   {
@@ -4951,7 +4951,7 @@
    "notes": "Golfe du Saint-Laurent incertain ; nord du Québec confirmé.",
    "status": "missing",
    "endemic": false,
-   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/SWa100_Pholis-fasciata.jpg",
+   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/SWa100_Pholis-fasciata-oudart.jpg",
    "is_priority": false
   },
   {
@@ -5161,7 +5161,7 @@
    "notes": "Taxonomie signalée : taxon du Nord-Ouest = Stomias ferox — rien touché.",
    "status": "missing",
    "endemic": false,
-   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/SWa119_Stomias-boa.jpg",
+   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/SWa119_Stomias-boa-ferox.jpg",
    "is_priority": false
   },
   {
@@ -6056,7 +6056,7 @@
    "notes": "Orphelin du Gulf Stream — égaré au NJ ; régulier dès la Caroline du Nord.",
    "status": "missing",
    "endemic": false,
-   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/SWd07_Holacanthus-bermudensis-noaa-photo.jpg",
+   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/SWd07_Holacanthus-bermudensis-fao2002.jpg",
    "is_priority": false
   },
   {
@@ -6194,5 +6194,5 @@
   "missing_rt": 125,
   "missing_sw": 165
  },
- "version": "2026-12-18-r146"
+ "version": "2026-12-19-r147"
 }
