@@ -3820,7 +3820,7 @@
    "notes": "",
    "status": "missing",
    "endemic": false,
-   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/SWa13_Artediellus-atlanticus.jpg",
+   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/SWa13_Artediellus-atlanticus-artsdatabanken.jpg",
    "is_priority": false
   },
   {
@@ -4736,7 +4736,7 @@
    "notes": "",
    "status": "missing",
    "endemic": false,
-   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/SWa81_Mallotus-villosus.jpg",
+   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/SWa81_Mallotus-villosus-scandposters.jpg",
    "is_priority": false
   },
   {
@@ -4881,7 +4881,7 @@
    "notes": "",
    "status": "missing",
    "endemic": false,
-   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/SWa95_Notacanthus-chemnitzii.jpg",
+   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/SWa95_Notacanthus-chemnitzii-artsdatabanken.jpg",
    "is_priority": false
   },
   {
@@ -4979,7 +4979,7 @@
    "notes": "",
    "status": "missing",
    "endemic": false,
-   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/SWa102_Phycis-chesteri.jpg",
+   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/SWa102_Phycis-chesteri-wikimedia.jpg",
    "is_priority": false
   },
   {
@@ -5231,7 +5231,7 @@
    "notes": "Floride : égaré, note seulement.",
    "status": "missing",
    "endemic": false,
-   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/SWa126_Urophycis-tenuis.jpg",
+   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/SWa126_Urophycis-tenuis-wikimedia.jpg",
    "is_priority": false
   },
   {
@@ -5746,7 +5746,7 @@
    "notes": "Aire tropicale (Floride/Caraïbes) ; visiteur régulier d'été au NJ/NY. Maine/Nouvelle-Écosse : égarés documentés seulement.",
    "status": "missing",
    "endemic": false,
-   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/SWc31_Pogonias-cromis.jpg",
+   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/SWc31_Pogonias-cromis-maryland-dnr.jpg",
    "is_priority": false
   },
   {
@@ -5972,7 +5972,7 @@
    "notes": "Orphelin du Gulf Stream — égaré au NJ ; régulier dès la Caroline du Nord. New York : rare ; Virginie : non confirmée.",
    "status": "missing",
    "endemic": false,
-   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/SWd01_Abudefduf-saxatilis.jpg",
+   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/SWd01_Abudefduf-saxatilis-bloch1787.jpg",
    "is_priority": false
   },
   {
@@ -6042,7 +6042,7 @@
    "notes": "Orphelin du Gulf Stream — égaré au NJ ; régulier au sud du cap Hatteras. Virginie : douteuse ; New York/Massachusetts : égarés.",
    "status": "missing",
    "endemic": false,
-   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/SWd06_Haemulon-aurolineatum.jpg",
+   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/SWd06_Haemulon-aurolineatum-fwc-peebles.jpg",
    "is_priority": false
   },
   {
@@ -6070,7 +6070,7 @@
    "notes": "Orphelin du Gulf Stream — égaré au NJ ; Caroline du Nord régulière. Virginie/New York : égarés estivaux, doute.",
    "status": "missing",
    "endemic": false,
-   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/SWd08_Kyphosus-sectatrix.jpg",
+   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/SWd08_Kyphosus-sectatrix-allfishes.jpg",
    "is_priority": false
   },
   {
@@ -6154,7 +6154,7 @@
    "notes": "Saisonnier régulier au NJ/Virginie ; New York probable non confirmé ; Maine/Canada : égarés.",
    "status": "missing",
    "endemic": false,
-   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/SWd14_Selene-vomer.jpg",
+   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/SWd14_Selene-vomer-fwc-peebles.jpg",
    "is_priority": false
   },
   {
@@ -6194,5 +6194,5 @@
   "missing_rt": 125,
   "missing_sw": 165
  },
- "version": "2026-12-19-r147"
+ "version": "2026-12-19-r148"
 }
