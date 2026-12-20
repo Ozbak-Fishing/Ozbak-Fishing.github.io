@@ -3850,7 +3850,7 @@
    "notes": "New York/New Jersey : rare/égaré, note seulement.",
    "status": "missing",
    "endemic": false,
-   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/SWa15_Aspidophoroides-monopterygius.jpg",
+   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/SWa15_Aspidophoroides-monopterygius-bloch.jpg",
    "is_priority": false
   },
   {
@@ -3864,7 +3864,7 @@
    "notes": "",
    "status": "missing",
    "endemic": false,
-   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/SWa16_Aspidophoroides-olrikii.jpg",
+   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/SWa16_Aspidophoroides-olrikii-lutken1898.jpg",
    "is_priority": false
   },
   {
@@ -4234,7 +4234,7 @@
    "notes": "Régulier au NJ/NY (Massachusetts → Floride).",
    "status": "missing",
    "endemic": false,
-   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/SWc43_Gobiosoma-ginsburgi.jpg",
+   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/SWc43_Gobiosoma-ginsburgi-hildebrand1928.jpg",
    "is_priority": false
   },
   {
@@ -6148,7 +6148,7 @@
    "notes": "Orphelin du Gulf Stream — égaré au NJ ; Caroline du Nord : présence faible, adultes rares. Virginie/New York : égarés.",
    "status": "missing",
    "endemic": false,
-   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/SWd10_Lutjanus-griseus-scielo.jpg",
+   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/SWd10_Lutjanus-griseus-jordan-evermann1902.jpg",
    "is_priority": false
   },
   {
@@ -6244,5 +6244,5 @@
   "missing_rt": 125,
   "missing_sw": 167
  },
- "version": "r157"
+ "version": "r158"
 }
