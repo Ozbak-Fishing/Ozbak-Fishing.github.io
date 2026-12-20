@@ -3770,7 +3770,7 @@
    "notes": "",
    "status": "missing",
    "endemic": false,
-   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/SWa09_Arctogadus-glacialis-fao1990.jpg",
+   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/SWa09_Arctogadus-glacialis-artsdatabanken.jpg",
    "is_priority": false
   },
   {
@@ -4602,7 +4602,7 @@
    "notes": "",
    "status": "missing",
    "endemic": false,
-   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/SWa71_Lumpenus-lampretaeformis.jpg",
+   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/SWa71_Lumpenus-lampretaeformis-artsdatabanken.jpg",
    "is_priority": false
   },
   {
@@ -4971,7 +4971,7 @@
    "notes": "Virginie : chalutages anciens, note seulement.",
    "status": "missing",
    "endemic": false,
-   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/SWa101_Pholis-gunnellus.jpg",
+   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/SWa101_Pholis-gunnellus-bloch1797.jpg",
    "is_priority": false
   },
   {
@@ -5915,7 +5915,7 @@
    "notes": "Québec : non confirmé, source fiable manquante.",
    "status": "missing",
    "endemic": false,
-   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/SWc38_Sphoeroides-maculatus.jpg",
+   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/SWc38_Sphoeroides-maculatus-fao2002.jpg",
    "is_priority": false
   },
   {
@@ -6094,7 +6094,7 @@
    "notes": "Saisonnier régulier jusqu'en Virginie ; New Jersey rare ; Nouvelle-Écosse : égaré.",
    "status": "missing",
    "endemic": false,
-   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/SWd09_Lobotes-surinamensis-fmib.jpg",
+   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/SWd09_Lobotes-surinamensis-ford1878.jpg",
    "is_priority": false
   },
   {
@@ -6204,5 +6204,5 @@
   "missing_rt": 125,
   "missing_sw": 165
  },
- "version": "2026-12-19-r151"
+ "version": "2026-12-19-r152"
 }
