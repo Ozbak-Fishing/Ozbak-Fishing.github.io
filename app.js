@@ -20,7 +20,7 @@ let state = null;
 let adminUnlocked = false; // true only when signed in AND verified as admin in Supabase (user_roles)
 let formPhoto = null;        // dataURL chosen/cropped in the admin form
 let tmpPhotoDataUrl = null;  // optional photo chosen in the Tmp form
-const APP_VERSION = 'r152'
+const APP_VERSION = 'r153'
 const DATA_DATE = '2026-12-19';   // shown in Admin summary; bump with data.json on each deploy
 let transferFromId = null;   // missing_qc fish id being transferred
 let editId = null;           // fish id being edited
@@ -1705,7 +1705,7 @@ function togglePrioritySw(f) {
   if (!['missing', 'missing_rt', 'missing_v', 'missing_sw'].includes(f.gallery)) return;
   const val = !isSaltwaterPriority(f);
   const current = state.fish.filter((x) => x.status === 'missing' && isSaltwaterPriority(x));
-  if (val && current.length >= 5) { alert(t('prio_full')); return; }
+  if (val && current.length >= 5) { alert(t('prio_full')); return; } // Saltwater cap 5, same as Québec/Voyages
   const order = val ? current.reduce((m, x) => Math.max(m, x.prioritySwOrder || 0), 0) + 1 : null;
   f.prioritySw = val; f.prioritySwOrder = order;
   if (f.gallery === 'missing_sw') f.priority = false; // one Saltwater star, stored in is_priority_sw
