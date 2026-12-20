@@ -4789,6 +4789,26 @@
    "is_priority": false
   },
   {
+   "sw_code": "SWc 45",
+   "zone": "SWc",
+   "scientific": "Conger oceanicus",
+   "name_fr": "Congre d'Amérique",
+   "name_en": "American Conger",
+   "family": "Congridae",
+   "regions": [
+    "New York",
+    "New Jersey",
+    "Virginie",
+    "Caroline du Nord",
+    "Floride"
+   ],
+   "notes": "Aire régulière Cape Cod → nord-est de la Floride et nord du golfe du Mexique ; communément pris des quais et jetées dans les États médio-atlantiques. Maine/Nouvelle-Écosse : frange nord occasionnelle, note seulement. Aussi appelé congre à museau aigu.",
+   "status": "missing",
+   "endemic": false,
+   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/SWc45_Conger-oceanicus-fao.jpg",
+   "is_priority": false
+  },
+  {
    "sw_code": "SWa 86",
    "zone": "SWa",
    "scientific": "Micromesistius poutassou",
@@ -6202,7 +6222,7 @@
   "hybrids": 0,
   "missing_qc": 78,
   "missing_rt": 125,
-  "missing_sw": 165
+  "missing_sw": 166
  },
- "version": "2026-12-19-r154"
+ "version": "2026-12-19-r155"
 }
