@@ -20,7 +20,7 @@ let state = null;
 let adminUnlocked = false; // true only when signed in AND verified as admin in Supabase (user_roles)
 let formPhoto = null;        // dataURL chosen/cropped in the admin form
 let tmpPhotoDataUrl = null;  // optional photo chosen in the Tmp form
-const APP_VERSION = 'r158'
+const APP_VERSION = 'r159'
 const DATA_DATE = '2026-12-19';   // shown in Admin summary; bump with data.json on each deploy
 let transferFromId = null;   // missing_qc fish id being transferred
 let editId = null;           // fish id being edited
@@ -2178,6 +2178,7 @@ function openPopup(id) {
     + (f.photo && f.photo.includes('-scandposters.jpg') ? '<p class="small" style="margin:4px 0 0;opacity:.75">Drawing source: Scandposters.</p>' : '')
     + (f.photo && f.photo.includes('-allfishes.jpg') ? '<p class="small" style="margin:4px 0 0;opacity:.75">Drawing source: allfishes.org.</p>' : '')
     + (f.photo && f.photo.includes('-fwc-peebles.jpg') ? '<p class="small" style="margin:4px 0 0;opacity:.75">Drawing source: Diane Rome Peebles / Florida FWC.</p>' : '')
+    + (f.photo && f.photo.includes('-nebraska-gpc.jpg') ? '<p class="small" style="margin:4px 0 0;opacity:.75">Drawing source: Nebraska Game and Parks Commission.</p>' : '')
     + (f.photo && f.photo.includes('-maryland-dnr.jpg') ? '<p class="small" style="margin:4px 0 0;opacity:.75">Drawing source: Kevin Ensor / Maryland DNR.</p>' : '')
     + (f.photo && f.photo.includes('-fao.jpg') ? '<p class="small" style="margin:4px 0 0;opacity:.75">Drawing source: FAO.</p>' : '')
     + (f.photo && f.photo.includes('-noaa-tr107.jpg') ? '<p class="small" style="margin:4px 0 0;opacity:.75">Drawing source: NOAA Technical Report NMFS 107 (1992), ill. Mark Grace.</p>' : '')
