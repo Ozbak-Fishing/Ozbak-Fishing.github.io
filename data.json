@@ -2171,7 +2171,7 @@
    "notes": null,
    "status": "missing",
    "endemic": false,
-   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/Rt12_Carpiodes-carpio.jpg",
+   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/Rt12_Carpiodes-carpio-nebraska-gpc.jpg",
    "is_priority": false
   },
   {
@@ -2393,7 +2393,7 @@
    "notes": null,
    "status": "missing",
    "endemic": false,
-   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/Rt31_Cycleptus-elongatus.jpg",
+   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/Rt31_Cycleptus-elongatus-nebraska-gpc.jpg",
    "is_priority": false
   },
   {
@@ -6244,5 +6244,5 @@
   "missing_rt": 125,
   "missing_sw": 167
  },
- "version": "r160"
+ "version": "r161"
 }
