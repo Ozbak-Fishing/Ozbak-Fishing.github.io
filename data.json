@@ -5321,7 +5321,7 @@
    "notes": "Aire tropicale (Floride/Caraïbes) ; visiteur régulier d'été au NJ/NY. Égaré au Maine / baie de Fundy (note seulement).",
    "status": "missing",
    "endemic": false,
-   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/SWc04_Archosargus-probatocephalus.jpg",
+   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/SWc4_Archosargus-probatocephalus.jpg",
    "is_priority": false
   },
   {
@@ -5360,7 +5360,7 @@
    "notes": "Pennsylvanie : doute, présence régulière non prouvée.",
    "status": "missing",
    "endemic": false,
-   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/SWc06_Bairdiella-chrysoura.jpg",
+   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/SWc6_Bairdiella-chrysoura-fwc-peebles.jpg",
    "is_priority": false
   },
   {
@@ -6244,5 +6244,5 @@
   "missing_rt": 125,
   "missing_sw": 167
  },
- "version": "r165"
+ "version": "r166"
 }
