@@ -2825,7 +2825,7 @@
    "notes": "Mentions seulement — établissement non confirmé. DRAPEAU DOUTE : mentions ONT 2018-2024 (USGS NAS) mais « Populations may not be currently present ». NatureServe : Canada NNA, Ontario SNA. Absent du Québec (confirmé, recherche 18 oct. 2026).",
    "status": "missing",
    "endemic": false,
-   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/Rt64_Ictiobus-bubalus.jpg",
+   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/Rt64_Ictiobus-bubalus-nebraska-gpc.jpg",
    "is_priority": false
   },
   {
@@ -6244,5 +6244,5 @@
   "missing_rt": 125,
   "missing_sw": 167
  },
- "version": "r159"
+ "version": "r160"
 }
