@@ -3906,7 +3906,7 @@
    "notes": "",
    "status": "missing",
    "endemic": false,
-   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/SWa19_Benthosema-glaciale.jpg",
+   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/SWa19_Benthosema-glaciale-artdatabanken.jpg",
    "is_priority": false
   },
   {
@@ -6244,5 +6244,5 @@
   "missing_rt": 125,
   "missing_sw": 167
  },
- "version": "r162"
+ "version": "r163"
 }
