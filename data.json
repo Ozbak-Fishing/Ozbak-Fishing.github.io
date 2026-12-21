@@ -4895,7 +4895,7 @@
    "notes": "Maine : note seulement ; New York en doute ; complexe Neoscopelus en révision.",
    "status": "missing",
    "endemic": false,
-   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/SWa93_Neoscopelus-macrolepidotus.jpg",
+   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/SWa93_Neoscopelus-macrolepidotus-brauer1908.jpg",
    "is_priority": false
   },
   {
@@ -6244,5 +6244,5 @@
   "missing_rt": 125,
   "missing_sw": 167
  },
- "version": "r161"
+ "version": "r162"
 }
