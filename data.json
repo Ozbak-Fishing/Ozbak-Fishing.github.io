@@ -6022,7 +6022,7 @@
    "notes": "Orphelin du Gulf Stream — égaré au NJ ; régulier dès la Caroline du Nord. New York : rare ; Virginie : non confirmée.",
    "status": "missing",
    "endemic": false,
-   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/SWd01_Abudefduf-saxatilis-bloch1787.jpg",
+   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/SWd1_Abudefduf-saxatilis-stuartscuba.jpg",
    "is_priority": false
   },
   {
@@ -6244,5 +6244,5 @@
   "missing_rt": 125,
   "missing_sw": 167
  },
- "version": "r196"
+ "version": "r197"
 }
