@@ -3285,7 +3285,7 @@
    "notes": "PROTÉGÉ — menacée (LEP : Menacée ; Ontario : Menacée). Ne pas cibler ; remise à l'eau immédiate si capture accidentelle. COSEPAC 2011, LEP annexe 1 (2019). Aire canadienne limitée au sud-ouest ontarien, absent du Québec.",
    "status": "missing",
    "endemic": false,
-   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/Rt100_Notropis-photogenis-tomelleri.jpg",
+   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/Rt100_Notropis-photogenis-v2-tomelleri.jpg",
    "is_priority": false
   },
   {
@@ -6244,5 +6244,5 @@
   "missing_rt": 125,
   "missing_sw": 167
  },
- "version": "r188"
+ "version": "r189"
 }
