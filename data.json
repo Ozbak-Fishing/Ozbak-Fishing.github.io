@@ -3808,7 +3808,7 @@
    "notes": "",
    "status": "missing",
    "endemic": false,
-   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/SWa12_Argyropelecus-gigas.jpg",
+   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/SWa12_Argyropelecus-gigas-marinewise.jpg",
    "is_priority": false
   },
   {
@@ -3934,7 +3934,7 @@
    "notes": "",
    "status": "missing",
    "endemic": false,
-   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/SWa21_Borostomias-antarcticus.jpg",
+   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/SWa21_Borostomias-antarcticus-v2.jpg",
    "is_priority": false
   },
   {
@@ -3948,7 +3948,7 @@
    "notes": "Présence au Québec incertaine ; synonyme de Careproctus reinhardti selon Catalog of Fishes — à trancher hors zones.",
    "status": "missing",
    "endemic": false,
-   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/SWa23_Careproctus-longipinnis.jpg",
+   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/SWa23_Careproctus-longipinnis-v2.jpg",
    "is_priority": false
   },
   {
@@ -6244,5 +6244,5 @@
   "missing_rt": 125,
   "missing_sw": 167
  },
- "version": "r208"
+ "version": "r209"
 }

@@ -20,7 +20,7 @@ let state = null;
 let adminUnlocked = false; // true only when signed in AND verified as admin in Supabase (user_roles)
 let formPhoto = null;        // dataURL chosen/cropped in the admin form
 let tmpPhotoDataUrl = null;  // optional photo chosen in the Tmp form
-const APP_VERSION = 'r208'
+const APP_VERSION = 'r209'
 const DATA_DATE = '2026-12-19';   // shown in Admin summary; bump with data.json on each deploy
 let transferFromId = null;   // missing_qc fish id being transferred
 let editId = null;           // fish id being edited
@@ -2201,6 +2201,7 @@ function openPopup(id) {
     + (f.photo && f.photo.includes('-rawpixel-ccby.jpg') ? '<p class="small" style="margin:4px 0 0;opacity:.75">Drawing source: rawpixel.com — CC BY 4.0.</p>' : '')
     + (f.photo && f.photo.includes('-grzimek-adw.jpg') ? '<p class="small" style="margin:4px 0 0;opacity:.75">Drawing source: Grzimek, via Animal Diversity Web.</p>' : '')
     + (f.photo && f.photo.includes('-seafoodwatch.jpg') ? '<p class="small" style="margin:4px 0 0;opacity:.75">Drawing source: Seafood Watch / Monterey Bay Aquarium.</p>' : '')
+    + (f.photo && f.photo.includes('-marinewise.jpg') ? '<p class="small" style="margin:4px 0 0;opacity:.75">Drawing source: MarineWise.</p>' : '')
     + (f.photo && f.photo.includes('-bhl.jpg') ? '<p class="small" style="margin:4px 0 0;opacity:.75">Drawing source: Biodiversity Heritage Library.</p>' : '')
     + (f.photo && f.photo.includes('-melin.jpg') ? '<p class="small" style="margin:4px 0 0;opacity:.75">Drawing source: Shiere Melin.</p>' : '')
     + (f.photo && f.photo.includes('-chesapeake.jpg') ? '<p class="small" style="margin:4px 0 0;opacity:.75">Drawing source: Chesapeake Bay Program.</p>' : '')
