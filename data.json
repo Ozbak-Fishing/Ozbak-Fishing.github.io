@@ -4290,7 +4290,7 @@
    "notes": "Québec : 1 record d'égaré en 2012, note seulement.",
    "status": "missing",
    "endemic": false,
-   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/SWa48_Helicolenus-dactylopterus.jpg",
+   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/SWa48_Helicolenus-dactylopterus-wurtz.jpg",
    "is_priority": false
   },
   {
@@ -4458,7 +4458,7 @@
    "notes": "",
    "status": "missing",
    "endemic": false,
-   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/SWa61_Leucoraja-ocellata-fmib.jpg",
+   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/SWa61_Leucoraja-ocellata-noaa.jpg",
    "is_priority": false
   },
   {
@@ -4472,7 +4472,7 @@
    "notes": "Taxonomie signalée : Myzopsetta ferruginea selon IUCN — rien touché.",
    "status": "missing",
    "endemic": false,
-   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/SWa62_Limanda-ferruginea.jpg",
+   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/SWa62_Limanda-ferruginea-scandposters.jpg",
    "is_priority": false
   },
   {
@@ -4556,7 +4556,7 @@
    "notes": "",
    "status": "missing",
    "endemic": false,
-   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/SWa68_Liparis-tunicatus-dfo1980.jpg",
+   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/SWa68_Liparis-tunicatus-naturporten.jpg",
    "is_priority": false
   },
   {
@@ -4965,7 +4965,7 @@
    "notes": "",
    "status": "missing",
    "endemic": false,
-   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/SWa98_Paraliparis-copei-contraste.jpg",
+   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/SWa98_Paraliparis-copei.jpg",
    "is_priority": false
   },
   {
@@ -4993,7 +4993,7 @@
    "notes": "Golfe du Saint-Laurent incertain ; nord du Québec confirmé.",
    "status": "missing",
    "endemic": false,
-   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/SWa100_Pholis-fasciata-oudart.jpg",
+   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/SWa100_Pholis-fasciata-nystrom.jpg",
    "is_priority": false
   },
   {
@@ -5203,7 +5203,7 @@
    "notes": "Taxonomie signalée : taxon du Nord-Ouest = Stomias ferox — rien touché.",
    "status": "missing",
    "endemic": false,
-   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/SWa119_Stomias-boa-ferox.jpg",
+   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/SWa119_Stomias-boa.jpg",
    "is_priority": false
   },
   {
@@ -6244,5 +6244,5 @@
   "missing_rt": 125,
   "missing_sw": 167
  },
- "version": "r169"
+ "version": "r170"
 }
