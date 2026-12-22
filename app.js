@@ -20,7 +20,7 @@ let state = null;
 let adminUnlocked = false; // true only when signed in AND verified as admin in Supabase (user_roles)
 let formPhoto = null;        // dataURL chosen/cropped in the admin form
 let tmpPhotoDataUrl = null;  // optional photo chosen in the Tmp form
-const APP_VERSION = 'r172'
+const APP_VERSION = 'r173'
 const DATA_DATE = '2026-12-19';   // shown in Admin summary; bump with data.json on each deploy
 let transferFromId = null;   // missing_qc fish id being transferred
 let editId = null;           // fish id being edited
@@ -2188,6 +2188,7 @@ function openPopup(id) {
     + (f.photo && f.photo.includes('-fao.jpg') ? '<p class="small" style="margin:4px 0 0;opacity:.75">Drawing source: FAO.</p>' : '')
     + (f.photo && f.photo.includes('-wurtz.jpg') ? '<p class="small" style="margin:4px 0 0;opacity:.75">Drawing source: Maurizio Würtz.</p>' : '')
     + (f.photo && f.photo.includes('-sharkdatalab.jpg') ? '<p class="small" style="margin:4px 0 0;opacity:.75">Drawing source: Shark Data Lab.</p>' : '')
+    + (f.photo && f.photo.includes('-dnrec.jpg') ? '<p class="small" style="margin:4px 0 0;opacity:.75">Drawing source: Delaware DNREC.</p>' : '')
     + (f.photo && f.photo.includes('-nystrom.jpg') ? '<p class="small" style="margin:4px 0 0;opacity:.75">Drawing source: Bente Olesen Nyström.</p>' : '')
     + (f.photo && f.photo.includes('-naturporten.jpg') ? '<p class="small" style="margin:4px 0 0;opacity:.75">Drawing source: Naturporten – Kirsten Hjørne.</p>' : '')
     + (f.photo && f.photo.includes('-noaa.jpg') ? '<p class="small" style="margin:4px 0 0;opacity:.75">Drawing source: NOAA Fisheries.</p>' : '')
