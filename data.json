@@ -2419,7 +2419,7 @@
    "notes": null,
    "status": "missing",
    "endemic": false,
-   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/Rt33_Cyprinodon-variegatus.jpg",
+   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/Rt33_Cyprinodon-variegatus-stuartscuba.jpg",
    "is_priority": false,
    "sw_regions": "New York, New Jersey, Pennsylvanie, Virginie, Caroline du Nord, Floride"
   },
@@ -2550,7 +2550,7 @@
    "notes": "Introduit et établi dans la Susquehanna.; Micro fishing au petit ver dans les radiers (Thames, Sydenham, Grand). Commune. COSEPAC : Non en péril (2006). Commun dans le sud-ouest (Thames, Sydenham, Grand).",
    "status": "missing",
    "endemic": false,
-   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/Rt43_Etheostoma-blennioides.jpg",
+   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/Rt43_Etheostoma-blennioides-walke.jpg",
    "is_priority": false
   },
   {
@@ -2602,7 +2602,7 @@
    "notes": "En voie de disparition dans l'État de NY.",
    "status": "missing",
    "endemic": false,
-   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/Rt47_Etheostoma-maculatum.jpg",
+   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/Rt47_Etheostoma-maculatum-walke.jpg",
    "is_priority": false
   },
   {
@@ -2654,7 +2654,7 @@
    "notes": "Introduit et établi dans la Susquehanna.",
    "status": "missing",
    "endemic": false,
-   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/Rt51_Etheostoma-zonale.jpg",
+   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/Rt51_Etheostoma-zonale-tomelleri.jpg",
    "is_priority": false
   },
   {
@@ -2693,7 +2693,7 @@
    "notes": "Saltwater : Maine sur sources locales du sud du Maine, contre la limite New Hampshire de FishBase/IUCN.",
    "status": "missing",
    "endemic": false,
-   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/Rt54_Fundulus-majalis.jpg",
+   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/Rt54_Fundulus-majalis-hudson.jpg",
    "is_priority": false,
    "sw_regions": "Maine, New York, New Jersey, Pennsylvanie, Virginie, Caroline du Nord, Floride"
   },
@@ -2720,7 +2720,7 @@
    "notes": "Introduit.; Introduite.",
    "status": "missing",
    "endemic": false,
-   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/Rt56_Gambusia-affinis.jpg",
+   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/Rt56_Gambusia-affinis-tomelleri.jpg",
    "is_priority": false
   },
   {
@@ -4724,7 +4724,7 @@
    "notes": "Virginie/Caroline du Nord : mentions anciennes/profondes, notes seulement.",
    "status": "missing",
    "endemic": false,
-   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/SWa80_Malacoraja-senta-garman1913.jpg",
+   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/SWa80_Malacoraja-senta-chartingnature.jpg",
    "is_priority": false
   },
   {
@@ -6244,5 +6244,5 @@
   "missing_rt": 125,
   "missing_sw": 167
  },
- "version": "r207"
+ "version": "r208"
 }
