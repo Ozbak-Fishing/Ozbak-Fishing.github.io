@@ -3850,7 +3850,7 @@
    "notes": "New York/New Jersey : rare/égaré, note seulement.",
    "status": "missing",
    "endemic": false,
-   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/SWa15_Aspidophoroides-monopterygius-britannica.jpg",
+   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/SWa15_Aspidophoroides-monopterygius-v2-britannica.jpg",
    "is_priority": false
   },
   {
@@ -6244,5 +6244,5 @@
   "missing_rt": 125,
   "missing_sw": 167
  },
- "version": "r168"
+ "version": "r169"
 }
