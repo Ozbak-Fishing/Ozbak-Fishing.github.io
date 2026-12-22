@@ -3696,7 +3696,7 @@
    "notes": "",
    "status": "missing",
    "endemic": false,
-   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/SWa03_Ammodytes-dubius.jpg",
+   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/SWa3_Ammodytes-dubius.jpg",
    "is_priority": false
   },
   {
@@ -3850,7 +3850,7 @@
    "notes": "New York/New Jersey : rare/égaré, note seulement.",
    "status": "missing",
    "endemic": false,
-   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/SWa15_Aspidophoroides-monopterygius-bloch.jpg",
+   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/SWa15_Aspidophoroides-monopterygius-britannica.jpg",
    "is_priority": false
   },
   {
@@ -3892,7 +3892,7 @@
    "notes": "",
    "status": "missing",
    "endemic": false,
-   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/SWa18_Bathyraja-spinicauda-jensen1914.jpg",
+   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/SWa18_Bathyraja-spinicauda-fao.jpg",
    "is_priority": false
   },
   {
@@ -4710,7 +4710,7 @@
    "notes": "Québec : limite nord rare récurrente ; Maine non documenté.",
    "status": "missing",
    "endemic": false,
-   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/SWa79_Malacocephalus-occidentalis.jpg",
+   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/SWa79_Malacocephalus-occidentalis-fao.jpg",
    "is_priority": false
   },
   {
@@ -6244,5 +6244,5 @@
   "missing_rt": 125,
   "missing_sw": 167
  },
- "version": "r166"
+ "version": "r167"
 }
