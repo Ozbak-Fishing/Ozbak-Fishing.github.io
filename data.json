@@ -4088,7 +4088,7 @@
    "notes": "",
    "status": "missing",
    "endemic": false,
-   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/SWa34_Cyclothone-microdon.jpg",
+   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/SWa34_Cyclothone-microdon-zugmayer.jpg",
    "is_priority": false
   },
   {
@@ -4116,7 +4116,7 @@
    "notes": "",
    "status": "missing",
    "endemic": false,
-   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/SWa36_Enchelyopus-cimbrius-bloch.jpg",
+   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/SWa36_Enchelyopus-cimbrius-fekjan.jpg",
    "is_priority": false
   },
   {
@@ -4318,7 +4318,7 @@
    "notes": "",
    "status": "missing",
    "endemic": false,
-   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/SWa50_Hippoglossoides-platessoides-bloch1787.jpg",
+   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/SWa50_Hippoglossoides-platessoides-bloch.jpg",
    "is_priority": false
   },
   {
@@ -6244,5 +6244,5 @@
   "missing_rt": 125,
   "missing_sw": 167
  },
- "version": "r194"
+ "version": "r195"
 }
