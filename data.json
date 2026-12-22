@@ -2798,7 +2798,7 @@
    "notes": "INVASIVE émergente au NJ (NJDEP). DESTRUCTION OBLIGATOIRE, ne jamais relâcher.",
    "status": "missing",
    "endemic": false,
-   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/Rt62_Hypophthalmichthys-nobilis-v2.jpg",
+   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/Rt62_Hypophthalmichthys-nobilis-v3.jpg",
    "is_priority": false
   },
   {
@@ -6244,5 +6244,5 @@
   "missing_rt": 125,
   "missing_sw": 167
  },
- "version": "r192"
+ "version": "r193"
 }
