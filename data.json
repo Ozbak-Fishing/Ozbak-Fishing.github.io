@@ -4805,7 +4805,7 @@
    "notes": "Aire régulière Cape Cod → nord-est de la Floride et nord du golfe du Mexique ; communément pris des quais et jetées dans les États médio-atlantiques. Maine/Nouvelle-Écosse : frange nord occasionnelle, note seulement. Aussi appelé congre à museau aigu.",
    "status": "missing",
    "endemic": false,
-   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/SWc45_Conger-oceanicus-fao.jpg",
+   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/SWc45_Conger-oceanicus-grzimek-adw.jpg",
    "is_priority": false
   },
   {
@@ -6190,7 +6190,7 @@
    "notes": "Établi jusqu'à la Caroline du Nord ; au nord, juvéniles égarés incapables d'hiverner.",
    "status": "missing",
    "endemic": false,
-   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/SWd13_Pterois-volitans-ian-ccbysa.jpg",
+   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/SWd13_Pterois-volitans-seafoodwatch.jpg",
    "is_priority": false
   },
   {
@@ -6244,5 +6244,5 @@
   "missing_rt": 125,
   "missing_sw": 167
  },
- "version": "r205"
+ "version": "r206"
 }
