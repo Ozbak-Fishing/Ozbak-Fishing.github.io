@@ -5707,7 +5707,7 @@
    "notes": "Maine/Canada : égaré occasionnel.",
    "status": "missing",
    "endemic": false,
-   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/SWc27_Mustelus-canis-ctdeep.jpg",
+   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/SWc27_Mustelus-canis-sharkdatalab.jpg",
    "is_priority": false,
    "local_name": "Dusky Smooth-hound",
    "is_priority_sw": true,
@@ -6244,5 +6244,5 @@
   "missing_rt": 125,
   "missing_sw": 167
  },
- "version": "r170"
+ "version": "r171"
 }
