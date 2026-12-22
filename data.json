@@ -3115,7 +3115,7 @@
    "notes": "PROTÉGÉ — menacée (LEP : Menacée (annexe 1, depuis 2019) ; Ontario : Menacée (inscrite 2008, confirmée 2016)). Ne pas cibler ; remise à l'eau immédiate si capture accidentelle. Stratégie de rétablissement fédérale 2022. LEP art. 32 : ne pas cibler. Ontario S2.",
    "status": "missing",
    "endemic": false,
-   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/Rt86_Moxostoma-duquesnei.jpg",
+   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/Rt86_Moxostoma-duquesnei-tomelleri.jpg",
    "is_priority": false
   },
   {
@@ -3285,7 +3285,7 @@
    "notes": "PROTÉGÉ — menacée (LEP : Menacée ; Ontario : Menacée). Ne pas cibler ; remise à l'eau immédiate si capture accidentelle. COSEPAC 2011, LEP annexe 1 (2019). Aire canadienne limitée au sud-ouest ontarien, absent du Québec.",
    "status": "missing",
    "endemic": false,
-   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/Rt100_Notropis-photogenis-v2.jpg",
+   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/Rt100_Notropis-photogenis-tomelleri.jpg",
    "is_priority": false
   },
   {
@@ -3363,7 +3363,7 @@
    "notes": "PROTÉGÉ — en voie de disparition en Pennsylvanie (58 Pa. Code ch. 75). Ne pas cibler.; PROTÉGÉ — menacée (LEP : Menacée ; Ontario : Menacée). Ne pas cibler ; remise à l'eau immédiate si capture accidentelle. CORRECTION : LEP Menacée (annexe 1, 2019 — pas En voie de disparition), SARO Menacée (reclassification En voie de disparition évaluée par le CDSEPO en 2024 mais non encore en vigueur). Aire canadienne limitée au sud-ouest ontarien.",
    "status": "missing",
    "endemic": false,
-   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/Rt106_Opsopoeodus-emiliae.jpg",
+   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/Rt106_Opsopoeodus-emiliae-tomelleri.jpg",
    "is_priority": false
   },
   {
@@ -3389,7 +3389,7 @@
    "notes": "PROTÉGÉ — menacé dans l'État de NY. Ne pas cibler.",
    "status": "missing",
    "endemic": false,
-   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/Rt109_Percina-evides.jpg",
+   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/Rt109_Percina-evides-nysdec.jpg",
    "is_priority": false
   },
   {
@@ -3402,7 +3402,7 @@
    "notes": "Menacé dans l'État de NY.",
    "status": "missing",
    "endemic": false,
-   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/Rt110_Percina-macrocephala.jpg",
+   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/Rt110_Percina-macrocephala-tomelleri.jpg",
    "is_priority": false
   },
   {
@@ -3415,7 +3415,7 @@
    "notes": "Sud-ouest ontarien (ex. bassin de la Thames, Englert et Seghers 1983).",
    "status": "missing",
    "endemic": false,
-   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/Rt111_Percina-maculata.jpg",
+   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/Rt111_Percina-maculata-tomelleri.jpg",
    "is_priority": false
   },
   {
@@ -3467,7 +3467,7 @@
    "notes": "PROTÉGÉ — en voie de disparition (Ontario : En voie de disparition (populations des Grands Lacs et du haut Saint-Laurent)). Ne pas cibler ; remise à l'eau immédiate si capture accidentelle. COSEPAC En voie de disparition (2016, UD Grands Lacs–haut Saint-Laurent) mais non inscrite à l'annexe 1 LEP. SARO depuis juin 2017.",
    "status": "missing",
    "endemic": false,
-   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/Rt115_Percina-shumardi.jpg",
+   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/Rt115_Percina-shumardi-tomelleri.jpg",
    "is_priority": false
   },
   {
@@ -3532,7 +3532,7 @@
    "notes": "DOUTE probable : lac Supérieur + 6 lacs documentés du nord-ouest ontarien (NatureServe), distribution provinciale mal documentée (rang SU). COSEPAC « données insuffisantes » (2016) pour certaines UD, non inscrite LEP ni SARO.",
    "status": "missing",
    "endemic": false,
-   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/Rt120_Prosopium-coulterii.jpg",
+   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/Rt120_Prosopium-coulterii-onwater.jpg",
    "is_priority": false
   },
   {
@@ -6244,5 +6244,5 @@
   "missing_rt": 125,
   "missing_sw": 167
  },
- "version": "r187"
+ "version": "r188"
 }
