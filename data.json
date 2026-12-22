@@ -5955,7 +5955,7 @@
    "notes": "Québec : non confirmé, source fiable manquante.",
    "status": "missing",
    "endemic": false,
-   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/SWc38_Sphoeroides-maculatus-fao2002.jpg",
+   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/SWc38_Sphoeroides-maculatus-dnrec.jpg",
    "is_priority": false
   },
   {
@@ -6244,5 +6244,5 @@
   "missing_rt": 125,
   "missing_sw": 167
  },
- "version": "r178"
+ "version": "r179"
 }
