@@ -5585,7 +5585,7 @@
    "notes": "Nouvelle-Écosse : 2 spécimens seulement.",
    "status": "missing",
    "endemic": false,
-   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/SWc20_Hypsoblennius-hentz.jpg",
+   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/SWc20_Hypsoblennius-hentz-stuartscuba.jpg",
    "is_priority": false
   },
   {
@@ -6244,5 +6244,5 @@
   "missing_rt": 125,
   "missing_sw": 167
  },
- "version": "r174"
+ "version": "r175"
 }
