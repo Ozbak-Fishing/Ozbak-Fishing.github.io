@@ -5231,7 +5231,7 @@
    "notes": "Caroline du Nord : frange sud.",
    "status": "missing",
    "endemic": false,
-   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/SWa121_Tautogolabrus-adspersus.jpg",
+   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/SWa121_Tautogolabrus-adspersus-v2.jpg",
    "is_priority": false
   },
   {
@@ -5273,7 +5273,7 @@
    "notes": "Floride : égaré, note seulement.",
    "status": "missing",
    "endemic": false,
-   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/SWa126_Urophycis-tenuis-wikimedia.jpg",
+   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/SWa126_Urophycis-tenuis-scandposters.jpg",
    "is_priority": false
   },
   {
@@ -6050,7 +6050,7 @@
    "notes": "Saisonnier prévisible à New York/New Jersey ; Maine/Nouvelle-Écosse : égarés.",
    "status": "missing",
    "endemic": false,
-   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/SWd03_Chaetodon-ocellatus-fao.jpg",
+   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/SWd3_Chaetodon-ocellatus-stuartscuba.jpg",
    "is_priority": false
   },
   {
@@ -6064,7 +6064,7 @@
    "notes": "Virginie dans l'aire régulière ; New York saisonnier, fréquence douteuse ; Massachusetts : égaré.",
    "status": "missing",
    "endemic": false,
-   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/SWd04_Chaetodon-striatus.jpg",
+   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/SWd4_Chaetodon-striatus-stuartscuba.jpg",
    "is_priority": false
   },
   {
@@ -6106,7 +6106,7 @@
    "notes": "Orphelin du Gulf Stream — égaré au NJ ; régulier dès la Caroline du Nord.",
    "status": "missing",
    "endemic": false,
-   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/SWd07_Holacanthus-bermudensis-fao2002.jpg",
+   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/SWd7_Holacanthus-bermudensis-stuartscuba.jpg",
    "is_priority": false
   },
   {
@@ -6120,7 +6120,7 @@
    "notes": "Orphelin du Gulf Stream — égaré au NJ ; Caroline du Nord régulière. Virginie/New York : égarés estivaux, doute.",
    "status": "missing",
    "endemic": false,
-   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/SWd08_Kyphosus-sectatrix-allfishes.jpg",
+   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/SWd8_Kyphosus-sectatrix-guidesly.jpg",
    "is_priority": false
   },
   {
@@ -6244,5 +6244,5 @@
   "missing_rt": 125,
   "missing_sw": 167
  },
- "version": "r202"
+ "version": "r203"
 }
