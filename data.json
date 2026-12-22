@@ -4923,7 +4923,7 @@
    "notes": "",
    "status": "missing",
    "endemic": false,
-   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/SWa95_Notacanthus-chemnitzii-artsdatabanken.jpg",
+   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/SWa95_Notacanthus-chemnitzii-v2.jpg",
    "is_priority": false
   },
   {
@@ -4937,7 +4937,7 @@
    "notes": "New Jersey : limite ~40°N, note seulement.",
    "status": "missing",
    "endemic": false,
-   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/SWa96_Notoscopelus-kroyeri-artsdatabanken.jpg",
+   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/SWa96_Notoscopelus-kroyeri-v2.jpg",
    "is_priority": false
   },
   {
@@ -5147,7 +5147,7 @@
    "notes": "Québec seulement occasionnel ; limite « New Jersey » = ancien Sebastes marinus sensu lato.",
    "status": "missing",
    "endemic": false,
-   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/SWa114_Sebastes-norvegicus.jpg",
+   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/SWa114_Sebastes-norvegicus-v2.jpg",
    "is_priority": false
   },
   {
@@ -5175,7 +5175,7 @@
    "notes": "Maine : limite sud rare récurrente ; Caroline du Nord/Floride : égarés profonds, notes seulement.",
    "status": "missing",
    "endemic": false,
-   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/SWa116_Somniosus-microcephalus-ozbak-source.jpg",
+   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/SWa116_Somniosus-microcephalus-v2.jpg",
    "is_priority": false
   },
   {
@@ -5189,7 +5189,7 @@
    "notes": "Floride : rare, note seulement.",
    "status": "missing",
    "endemic": false,
-   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/SWa117_Squalus-acanthias-ozbak-source.jpg",
+   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/SWa117_Squalus-acanthias-v2.jpg",
    "is_priority": false
   },
   {
@@ -6244,5 +6244,5 @@
   "missing_rt": 125,
   "missing_sw": 167
  },
- "version": "r200"
+ "version": "r201"
 }
