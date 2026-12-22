@@ -2035,7 +2035,7 @@
    "notes": "PROTÉGÉ (loi fédérale américaine) — ne pas cibler ; remise à l'eau immédiate si capture accidentelle.; PROTÉGÉ — en voie de disparition (fédéral + État de NY). Ne pas cibler.; PROTÉGÉ — en voie de disparition en Pennsylvanie (58 Pa. Code ch. 75) et au fédéral. Ne pas cibler.; PROTÉGÉ — en voie de disparition. Remise à l'eau immédiate, ne pas cibler.; PROTÉGÉ — espèce en voie de disparition au fédéral (ESA) : pêche et possession interdites.; PROTÉGÉ — espèce en voie de disparition au fédéral (ESA). Le RI Wildlife Action Plan le dit croit-on disparu des eaux du Rhode Island et il n'a pas été capturé aux relevés DEM 1993-2012 : ne pas cibler. ; Saltwater : Virginie/Caroline du Nord, populations minuscules ; Floride quasi extirpée, note seulement ; espèce en danger, présence ≠ cible.",
    "status": "missing",
    "endemic": false,
-   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/Rt2_Acipenser-brevirostrum-crop.jpg",
+   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/Rt2_Acipenser-brevirostrum-raver.jpg",
    "is_priority": false,
    "sw_regions": "Maine, New York, New Jersey, Pennsylvanie, Virginie, Caroline du Nord"
   },
@@ -2157,7 +2157,7 @@
    "notes": "Juvéniles visiteurs estivaux des estuaires (Hartel et al. 2002). ; Saltwater : Virginie surtout en saison chaude.",
    "status": "missing",
    "endemic": false,
-   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/Rt11_Caranx-hippos-crop.jpg",
+   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/Rt11_Caranx-hippos-fwc-peebles.jpg",
    "is_priority": false,
    "sw_regions": "New York, New Jersey, Virginie, Caroline du Nord, Floride"
   },
@@ -2184,7 +2184,7 @@
    "notes": null,
    "status": "missing",
    "endemic": false,
-   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/Rt13_Carpiodes-velifer.jpg",
+   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/Rt13_Carpiodes-velifer-tomelleri.jpg",
    "is_priority": false
   },
   {
@@ -2210,7 +2210,7 @@
    "notes": "INVASIVE établie (confirmée au NJ en 2009). DESTRUCTION OBLIGATOIRE, ne jamais relâcher : espèce potentiellement dangereuse au NJ.; Invasif — destruction obligatoire dans l'État de NY (ne pas remettre à l'eau).; Invasif — destruction obligatoire, ne pas remettre à l'eau. ; Saltwater : New York en eau douce seulement ; Caroline du Nord/Floride non établie.",
    "status": "missing",
    "endemic": false,
-   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/Rt15_Channa-argus-crop.jpg",
+   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/Rt15_Channa-argus-maryland-dnr.jpg",
    "is_priority": false,
    "sw_regions": "New Jersey, Pennsylvanie, Virginie"
   },
@@ -2224,7 +2224,7 @@
    "notes": "PROTÉGÉ — menacé en Pennsylvanie (58 Pa. Code ch. 75). Ne pas cibler.",
    "status": "missing",
    "endemic": false,
-   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/Rt16_Chrosomus-erythrogaster.jpg",
+   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/Rt16_Chrosomus-erythrogaster-tomelleri.jpg",
    "is_priority": false
   },
   {
@@ -2433,7 +2433,7 @@
    "notes": "PROTÉGÉ au NJ — prise et possession interdites en tout temps (N.J.A.C. 7:25-6.13). Ne pas cibler ; prise accidentelle = remise à l'eau immédiate.",
    "status": "missing",
    "endemic": false,
-   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/Rt34_Enneacanthus-chaetodon.jpg",
+   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/Rt34_Enneacanthus-chaetodon-walke.jpg",
    "is_priority": false
   },
   {
@@ -2511,7 +2511,7 @@
    "notes": "Tout l'État y compris les Pinèdes, occasionnel à commun. Secure/Stable, aucune restriction. Du bord : ver de terre au fond, zones calmes.",
    "status": "missing",
    "endemic": false,
-   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/Rt40_Erimyzon-oblongus-crop.jpg",
+   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/Rt40_Erimyzon-oblongus-edmonson-chrisp.jpg",
    "is_priority": false
   },
   {
@@ -2733,7 +2733,7 @@
    "notes": "Introduite (lutte anti-moustiques), rare/occasionnelle au NJ, statut « Uncertain/Unknown ». Micro fishing aux bords calmes.",
    "status": "missing",
    "endemic": false,
-   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/Rt57_Gambusia-holbrooki.jpg",
+   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/Rt57_Gambusia-holbrooki-tomelleri.jpg",
    "is_priority": false
   },
   {
@@ -6244,5 +6244,5 @@
   "missing_rt": 125,
   "missing_sw": 167
  },
- "version": "r190"
+ "version": "r191"
 }
