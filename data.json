@@ -2680,7 +2680,7 @@
    "notes": "Petit fondule des marais salés, souvent confondu avec le choquemort.",
    "status": "missing",
    "endemic": false,
-   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/Rt53_Fundulus-luciae-v2.jpg",
+   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/Rt53_Fundulus-luciae-chesapeake.jpg",
    "is_priority": false
   },
   {
@@ -3154,7 +3154,7 @@
    "notes": "Visiteur estival des eaux tidales.",
    "status": "missing",
    "endemic": false,
-   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/Rt89_Mugil-curema-crop.jpg",
+   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/Rt89_Mugil-curema-stuartscuba.jpg",
    "is_priority": false
   },
   {
@@ -3167,7 +3167,7 @@
    "notes": "Visiteur tidal des estuaires.",
    "status": "missing",
    "endemic": false,
-   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/Rt90_Myoxocephalus-aenaeus.jpg",
+   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/Rt90_Myoxocephalus-aenaeus-melin.jpg",
    "is_priority": false,
    "sw_regions": "Québec, Maine, New York, New Jersey"
   },
@@ -3194,7 +3194,7 @@
    "notes": "Ver au fond dans les fosses et radiers ; nids de gravier visibles au printemps. Nom français GBIF (données AFS) : « méné bâton ». Absent de la liste QC. Introduit dans le réseau de la rivière des Outaouais (Ontario).",
    "status": "missing",
    "endemic": false,
-   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/Rt92_Nocomis-micropogon.jpg",
+   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/Rt92_Nocomis-micropogon-nysdec.jpg",
    "is_priority": false
   },
   {
@@ -3480,7 +3480,7 @@
    "notes": null,
    "status": "missing",
    "endemic": false,
-   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/Rt116_Pimephales-vigilax.jpg",
+   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/Rt116_Pimephales-vigilax-bhl.jpg",
    "is_priority": false
   },
   {
@@ -3611,7 +3611,7 @@
    "notes": "Visiteur estuarien estival. ; Saltwater : Maine saisonnière, limite nord, abondance faible probable.",
    "status": "missing",
    "endemic": false,
-   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/Rt127_Strongylura-marina.jpg",
+   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/Rt127_Strongylura-marina-stuartscuba.jpg",
    "is_priority": false,
    "sw_regions": "Maine, New York, New Jersey, Pennsylvanie, Virginie, Caroline du Nord, Floride"
   },
@@ -3638,7 +3638,7 @@
    "notes": "Petit poisson plat d'estuaire, fréquent sur les fonds vaseux tidaux.",
    "status": "missing",
    "endemic": false,
-   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/Rt129_Trinectes-maculatus-crop.jpg",
+   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/Rt129_Trinectes-maculatus-grzimek-adw.jpg",
    "is_priority": false,
    "sw_regions": "New York, New Jersey, Pennsylvanie, Virginie, Caroline du Nord, Floride"
   },
@@ -6244,5 +6244,5 @@
   "missing_rt": 125,
   "missing_sw": 167
  },
- "version": "r206"
+ "version": "r207"
 }
