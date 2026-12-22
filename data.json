@@ -5504,7 +5504,7 @@
    "notes": "Aire tropicale (Floride/Caraïbes) ; visiteur régulier d'été au NJ/NY. Maine : rare/égaré, note seulement.",
    "status": "missing",
    "endemic": false,
-   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/SWc14_Chilomycterus-schoepfii.jpg",
+   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/SWc14_Chilomycterus-schoepfii-stuartscuba.jpg",
    "is_priority": false
   },
   {
@@ -6244,5 +6244,5 @@
   "missing_rt": 125,
   "missing_sw": 167
  },
- "version": "r173"
+ "version": "r174"
 }
