@@ -2289,7 +2289,7 @@
    "notes": "COSEPAC : Données insuffisantes (2007, taxonomie incertaine). Disparue des Grands Lacs, subsiste au lac Nipigon.",
    "status": "missing",
    "endemic": false,
-   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/Rt23_Coregonus-nigripinnis-v2.jpg",
+   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/Rt23_Coregonus-nigripinnis-hudson.jpg",
    "is_priority": false
   },
   {
@@ -5871,7 +5871,7 @@
    "notes": "Virginie : bord nord marginal ; égaré au NJ (Wreck Pond, juin 2024).",
    "status": "missing",
    "endemic": false,
-   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/SWd18_Prionotus-scitulus-fao2002.jpg",
+   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/SWd18_Prionotus-scitulus-stuartscuba.jpg",
    "is_priority": false
   },
   {
@@ -6134,7 +6134,7 @@
    "notes": "Saisonnier régulier jusqu'en Virginie ; New Jersey rare ; Nouvelle-Écosse : égaré.",
    "status": "missing",
    "endemic": false,
-   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/SWd09_Lobotes-surinamensis-ford1878.jpg",
+   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/SWd9_Lobotes-surinamensis-fwc-peebles.jpg",
    "is_priority": false
   },
   {
@@ -6148,7 +6148,7 @@
    "notes": "Orphelin du Gulf Stream — égaré au NJ ; Caroline du Nord : présence faible, adultes rares. Virginie/New York : égarés.",
    "status": "missing",
    "endemic": false,
-   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/SWd10_Lutjanus-griseus-jordan-evermann1902.jpg",
+   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/SWd10_Lutjanus-griseus-stuartscuba.jpg",
    "is_priority": false
   },
   {
@@ -6162,7 +6162,7 @@
    "notes": "Orphelin du Gulf Stream — égaré au NJ ; aire régulière dès la Caroline du Sud, égarés jusqu'à New York.",
    "status": "missing",
    "endemic": false,
-   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/SWd11_Pomacanthus-arcuatus-bahama1905.jpg",
+   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/SWd11_Pomacanthus-arcuatus-stuartscuba.jpg",
    "is_priority": false
   },
   {
@@ -6176,7 +6176,7 @@
    "notes": "Orphelin du Gulf Stream — égaré au NJ ; Floride vers le sud, égarés jusqu'à New York.",
    "status": "missing",
    "endemic": false,
-   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/SWd12_Pomacanthus-paru-bloch.jpg",
+   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/SWd12_Pomacanthus-paru-stuartscuba.jpg",
    "is_priority": false
   },
   {
@@ -6218,7 +6218,7 @@
    "notes": "Orphelin du Gulf Stream — égaré au NJ ; Floride vers le sud. Caroline du Nord : note seulement, régularité non prouvée.",
    "status": "missing",
    "endemic": false,
-   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/SWd15_Stegastes-adustus-scielo.jpg",
+   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/SWd15_Stegastes-adustus-stuartscuba.jpg",
    "is_priority": false
   },
   {
@@ -6232,7 +6232,7 @@
    "notes": "Orphelin du Gulf Stream — égaré au NJ ; résident dès la Floride. Égarés estivaux au nord, Maine non prouvé.",
    "status": "missing",
    "endemic": false,
-   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/SWd16_Stegastes-leucostictus-fmib.jpg",
+   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/SWd16_Stegastes-leucostictus-v2.jpg",
    "is_priority": false
   }
  ],
@@ -6244,5 +6244,5 @@
   "missing_rt": 125,
   "missing_sw": 167
  },
- "version": "r204"
+ "version": "r205"
 }
