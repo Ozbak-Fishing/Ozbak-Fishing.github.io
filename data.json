@@ -3063,7 +3063,7 @@
    "notes": "PROTÉGÉ — menacé en Pennsylvanie (58 Pa. Code ch. 75). Ne pas cibler.; Préoccupante (LEP : Préoccupante (annexe 1, depuis 2003) ; Ontario : Préoccupante (COSSARO 2015)). Photo rapide + remise à l'eau immédiate. Ver de terre au fond, longues fosses profondes (Sydenham, Sainte-Claire, Détroit). Plan de gestion fédéral multi-espèces (fondule rayé, petit-bec, meunier tacheté, crapet sac-à-lait). Ontario S2.",
    "status": "missing",
    "endemic": false,
-   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/Rt82_Minytrema-melanops-v2-raver.jpg",
+   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/Rt82_Minytrema-melanops-v3-raver.jpg",
    "is_priority": false
   },
   {
@@ -6244,5 +6244,5 @@
   "missing_rt": 125,
   "missing_sw": 167
  },
- "version": "r184"
+ "version": "r185"
 }
