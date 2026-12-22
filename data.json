@@ -2746,7 +2746,7 @@
    "notes": "INVASIVE — remise à l'eau interdite : ne pas relâcher vivant. Réglementé par le Règlement fédéral sur les espèces aquatiques envahissantes (DORS/2015-121) : possession transport et remise à l'eau de spécimens vivants interdits en Ontario. Absent de la liste d'interdiction de la Loi ontarienne de 2015 (vérifié 18 oct. 2026). Pas établie au Québec (espèce à surveiller — réseau de détection du Saint-Laurent) — vérifié le 21 oct. 2026.",
    "status": "missing",
    "endemic": false,
-   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/Rt58_Gymnocephalus-cernua-v2.jpg",
+   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/Rt58_Gymnocephalus-cernua-beangler.jpg",
    "is_priority": false
   },
   {
@@ -2838,7 +2838,7 @@
    "notes": "PROTÉGÉ — en voie de disparition en Pennsylvanie (58 Pa. Code ch. 75). Ne pas cibler.; Préoccupante (LEP : — (populations Grands Lacs–Saint-Laurent : COSEPAC 2009 non en péril, non inscrites) ; Ontario : — (incertain : figurait comme Préoccupante sur la liste SARO transitoire de 2008, statut actuel non vérifié)). Photo rapide + remise à l'eau immédiate. Pêche de fond à la pâte ou au maïs, baies et bras morts (Thames, Sainte-Claire, ouest Érié). Seules les populations Saskatchewan–Nelson sont à l'annexe 1 LEP (Préoccupante). Ontario S3. Considéré indigène au lac Érié par le Canada (cryptogénique selon USGS).",
    "status": "missing",
    "endemic": false,
-   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/Rt65_Ictiobus-cyprinellus.png",
+   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/Rt65_Ictiobus-cyprinellus-iowa-dnr.jpg",
    "is_priority": false
   },
   {
@@ -2864,7 +2864,7 @@
    "notes": "PROTÉGÉ — en voie de disparition (LEP : En voie de disparition (annexe 1 partie 2, depuis 2019) ; Ontario : En voie de disparition (COSSARO 2016)). Ne pas cibler ; remise à l'eau immédiate si capture accidentelle. LEP art. 32 : interdiction de tuer nuire harceler. Aire canadienne limitée à 3 milieux humides du lac Érié. Ne pas cibler (recherche 18 oct. 2026).; PROTÉGÉ — en voie de disparition en Pennsylvanie (58 Pa. Code ch. 75). Ne pas cibler.",
    "status": "missing",
    "endemic": false,
-   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/Rt67_Lepisosteus-oculatus.jpg",
+   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/Rt67_Lepisosteus-oculatus-tomelleri.jpg",
    "is_priority": false
   },
   {
@@ -3220,7 +3220,7 @@
    "notes": null,
    "status": "missing",
    "endemic": false,
-   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/Rt95_Notropis-ariommus.jpg",
+   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/Rt95_Notropis-ariommus-tomelleri.jpg",
    "is_priority": false
   },
   {
@@ -3233,7 +3233,7 @@
    "notes": "PROTÉGÉ — en voie de disparition en Pennsylvanie (58 Pa. Code ch. 75). Ne pas cibler.",
    "status": "missing",
    "endemic": false,
-   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/Rt96_Notropis-blennius.jpg",
+   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/Rt96_Notropis-blennius-tomelleri.jpg",
    "is_priority": false
   },
   {
@@ -3272,7 +3272,7 @@
    "notes": "PROTÉGÉ — menacé en Pennsylvanie (58 Pa. Code ch. 75). Ne pas cibler.",
    "status": "missing",
    "endemic": false,
-   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/Rt99_Notropis-dorsalis.jpg",
+   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/Rt99_Notropis-dorsalis-iowa-dnr.jpg",
    "is_priority": false
   },
   {
@@ -6244,5 +6244,5 @@
   "missing_rt": 125,
   "missing_sw": 167
  },
- "version": "r191"
+ "version": "r192"
 }
