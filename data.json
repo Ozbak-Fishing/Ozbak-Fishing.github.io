@@ -5287,7 +5287,7 @@
    "notes": "Maine/New York/New Jersey : continuité d’habitat sans record local vérifié.",
    "status": "missing",
    "endemic": false,
-   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/SWa127_Xenodermichthys-copei-havstovan.jpg",
+   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/SWa127_Xenodermichthys-copei-v2-havstovan.jpg",
    "is_priority": false
   },
   {
@@ -6244,5 +6244,5 @@
   "missing_rt": 125,
   "missing_sw": 167
  },
- "version": "r203"
+ "version": "r204"
 }
