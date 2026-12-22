@@ -3598,7 +3598,7 @@
    "notes": "Extirpé de Pennsylvanie : mentions historiques seulement (rivière Ohio).",
    "status": "missing",
    "endemic": false,
-   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/Rt126_Scaphirhynchus-platorynchus-nebraska-gpc.jpg",
+   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/Rt126_Scaphirhynchus-platorynchus-v2-nebraska-gpc.jpg",
    "is_priority": false
   },
   {
@@ -3710,7 +3710,7 @@
    "notes": "Maine : non signalé dans le golfe du Maine, note seulement.",
    "status": "missing",
    "endemic": false,
-   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/SWa04_Anarhichas-denticulatus-wikimedia.jpg",
+   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/SWa4_Anarhichas-denticulatus-chartingnature.jpg",
    "is_priority": false
   },
   {
@@ -3738,7 +3738,7 @@
    "notes": "Maine : rare, limite Cape Ann, note seulement.",
    "status": "missing",
    "endemic": false,
-   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/SWa06_Anarhichas-minor.jpg",
+   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/SWa6_Anarhichas-minor-guidesly.jpg",
    "is_priority": false
   },
   {
@@ -3752,7 +3752,7 @@
    "notes": "",
    "status": "missing",
    "endemic": false,
-   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/SWa07_Anisarchus-medius-wikimedia.jpg",
+   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/SWa7_Anisarchus-medius-naturporten.jpg",
    "is_priority": false
   },
   {
@@ -3794,7 +3794,7 @@
    "notes": "Virginie/Caroline du Nord : records profonds isolés, note seulement.",
    "status": "missing",
    "endemic": false,
-   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/SWa11_Argentina-silus-havstovan.jpg",
+   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/SWa11_Argentina-silus-v2-havstovan.jpg",
    "is_priority": false
   },
   {
@@ -3920,7 +3920,7 @@
    "notes": "",
    "status": "missing",
    "endemic": false,
-   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/SWa20_Boreogadus-saida.jpg",
+   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/SWa20_Boreogadus-saida-naturporten.jpg",
    "is_priority": false
   },
   {
@@ -3976,7 +3976,7 @@
    "notes": "",
    "status": "missing",
    "endemic": false,
-   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/SWa25_Careproctus-reinhardti.jpg",
+   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/SWa25_Careproctus-reinhardti-fekjan.jpg",
    "is_priority": false
   },
   {
@@ -4046,7 +4046,7 @@
    "notes": "",
    "status": "missing",
    "endemic": false,
-   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/SWa30_Cottunculus-microps.jpg",
+   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/SWa30_Cottunculus-microps-fekjan.jpg",
    "is_priority": false
   },
   {
@@ -6244,5 +6244,5 @@
   "missing_rt": 125,
   "missing_sw": 167
  },
- "version": "r193"
+ "version": "r194"
 }
