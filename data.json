@@ -4262,7 +4262,7 @@
    "notes": "",
    "status": "missing",
    "endemic": false,
-   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/SWa46_Gymnelus-viridis.jpg",
+   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/SWa46_Gymnelus-viridis-v2.jpg",
    "is_priority": false
   },
   {
@@ -4612,7 +4612,7 @@
    "notes": "Floride : conflit Catalog of Fishes vs FishBase/WoRMS, non ajoutée.",
    "status": "missing",
    "endemic": false,
-   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/SWa72_Lycenchelys-paxillus.jpg",
+   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/SWa72_Lycenchelys-paxillus-v2.jpg",
    "is_priority": false
   },
   {
@@ -4626,7 +4626,7 @@
    "notes": "",
    "status": "missing",
    "endemic": false,
-   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/SWa73_Lycenchelys-verrillii.jpg",
+   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/SWa73_Lycenchelys-verrillii-v2.jpg",
    "is_priority": false
   },
   {
@@ -6244,5 +6244,5 @@
   "missing_rt": 125,
   "missing_sw": 167
  },
- "version": "r167"
+ "version": "r168"
 }
