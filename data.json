@@ -2289,7 +2289,7 @@
    "notes": "COSEPAC : Données insuffisantes (2007, taxonomie incertaine). Disparue des Grands Lacs, subsiste au lac Nipigon.",
    "status": "missing",
    "endemic": false,
-   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/Rt23_Coregonus-nigripinnis-hudson.jpg",
+   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/Rt23_Coregonus-nigripinnis-v2-hudson.jpg",
    "is_priority": false
   },
   {
@@ -6244,5 +6244,5 @@
   "missing_rt": 125,
   "missing_sw": 167
  },
- "version": "r209"
+ "version": "r210"
 }
