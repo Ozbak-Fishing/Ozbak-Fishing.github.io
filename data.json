@@ -3682,7 +3682,7 @@
    "notes": "",
    "status": "missing",
    "endemic": false,
-   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/SWa02_Ammodytes-americanus-wikimedia.jpg",
+   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/SWa2_Ammodytes-americanus-v2.jpg",
    "is_priority": false
   },
   {
@@ -3878,7 +3878,7 @@
    "notes": "Limite sud-ouest incertaine ; Virginie/Caroline du Nord/Floride non ajoutées.",
    "status": "missing",
    "endemic": false,
-   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/SWa17_Bathylagus-euryops-rawpixel-ccby.jpg",
+   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/SWa17_Bathylagus-euryops-havstovan.jpg",
    "is_priority": false
   },
   {
@@ -3892,7 +3892,7 @@
    "notes": "",
    "status": "missing",
    "endemic": false,
-   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/SWa18_Bathyraja-spinicauda-fao.jpg",
+   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/SWa18_Bathyraja-spinicauda-naturporten.jpg",
    "is_priority": false
   },
   {
@@ -6244,5 +6244,5 @@
   "missing_rt": 125,
   "missing_sw": 167
  },
- "version": "r212"
+ "version": "r213"
 }
