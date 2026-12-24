@@ -4102,7 +4102,7 @@
    "notes": "Québec : probablement égaré seulement, aucune capture confirmée ; Maine : égaré, note seulement.",
    "status": "missing",
    "endemic": false,
-   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/SWa35_Dactylopterus-volitans-baldwin.jpg",
+   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/SWa35_Dactylopterus-volitans-v2-baldwin.jpg",
    "is_priority": false
   },
   {
@@ -6244,5 +6244,5 @@
   "missing_rt": 125,
   "missing_sw": 167
  },
- "version": "r217"
+ "version": "r218"
 }
