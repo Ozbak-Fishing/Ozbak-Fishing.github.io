@@ -2354,7 +2354,7 @@
    "notes": null,
    "status": "missing",
    "endemic": false,
-   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/Rt28_Cottus-girardi.jpg",
+   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/Rt28_Cottus-girardi-rogers.jpg",
    "is_priority": false
   },
   {
@@ -2380,7 +2380,7 @@
    "notes": "Espèce non encore décrite officiellement (Cottus sp.).",
    "status": "missing",
    "endemic": true,
-   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/Rt30_Cottus-sp.jpg",
+   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/Rt30_Cottus-sp-rogers.jpg",
    "is_priority": false
   },
   {
@@ -3076,7 +3076,7 @@
    "notes": "INVASIVE émergente au NJ (NJDEP). Ne pas relâcher.; Introduit.",
    "status": "missing",
    "endemic": false,
-   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/Rt83_Misgurnus-anguillicaudatus-crop.jpg",
+   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/Rt83_Misgurnus-anguillicaudatus-v2.jpg",
    "is_priority": false
   },
   {
@@ -3441,7 +3441,7 @@
    "notes": "PROTÉGÉ au NJ (espèce préoccupante, tables NJDEP) — prise interdite. Ne pas cibler ; prise accidentelle = remise à l'eau immédiate.",
    "status": "missing",
    "endemic": false,
-   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/Rt113_Percina-peltata-v2.jpg",
+   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/Rt113_Percina-peltata-chrisp.jpg",
    "is_priority": false
   },
   {
@@ -6244,5 +6244,5 @@
   "missing_rt": 125,
   "missing_sw": 167
  },
- "version": "r215"
+ "version": "r216"
 }
