@@ -3034,7 +3034,7 @@
    "notes": "Espèce estuarienne : présente dans la partie tidale des rivières.",
    "status": "missing",
    "endemic": false,
-   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/Rt80_Menidia-menidia.jpg",
+   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/Rt80_Menidia-menidia-lynch.jpg",
    "is_priority": false,
    "sw_regions": "Québec, Maine, New York, New Jersey, Pennsylvanie, Virginie, Caroline du Nord, Floride",
    "is_priority_sw": true,
@@ -3298,7 +3298,7 @@
    "notes": "Bassins Atlantique et Delaware, souvent commun. Secure/Stable — à ne pas confondre avec le méné élégant (préoccupation particulière). Micro fishing, zones calmes des ruisseaux.",
    "status": "missing",
    "endemic": false,
-   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/Rt101_Notropis-procne-crop.jpg",
+   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/Rt101_Notropis-procne-kraftcarlson.jpg",
    "is_priority": false
   },
   {
@@ -3572,7 +3572,7 @@
    "notes": "Introduit à New York ; identité incertaine (population possiblement disparue, dernière observation en 1996 selon l'USGS).",
    "status": "missing",
    "endemic": false,
-   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/Rt123_Rhodeus-sericeus-v2.jpg",
+   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/Rt123_Rhodeus-amarus-angelmagazin.jpg",
    "is_priority": false
   },
   {
@@ -3864,7 +3864,7 @@
    "notes": "",
    "status": "missing",
    "endemic": false,
-   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/SWa16_Aspidophoroides-olrikii-lutken1898.jpg",
+   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/SWa16_Aspidophoroides-olrikii-v2.jpg",
    "is_priority": false
   },
   {
@@ -6244,5 +6244,5 @@
   "missing_rt": 125,
   "missing_sw": 167
  },
- "version": "r214"
+ "version": "r215"
 }
