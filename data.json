@@ -3565,11 +3565,11 @@
   {
    "rt_code": 123,
    "name_fr": "Bouvière",
-   "scientific": "Rhodeus sericeus",
-   "name_en": "Bitterling",
+   "scientific": "Rhodeus amarus",
+   "name_en": "European Bitterling",
    "family": "Acheilognathidae",
    "regions": "New York",
-   "notes": "Introduit.",
+   "notes": "Introduit à New York ; identité incertaine (population possiblement disparue, dernière observation en 1996 selon l'USGS).",
    "status": "missing",
    "endemic": false,
    "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/Rt123_Rhodeus-sericeus-v2.jpg",
@@ -6244,5 +6244,5 @@
   "missing_rt": 125,
   "missing_sw": 167
  },
- "version": "r213"
+ "version": "r214"
 }
