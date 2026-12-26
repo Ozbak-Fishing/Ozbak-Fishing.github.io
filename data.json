@@ -5049,7 +5049,7 @@
    "notes": "Confiance faible : inférence de continuité du talus, Québec non revérifié, clade nord-atlantique possiblement cryptique.",
    "status": "missing",
    "endemic": false,
-   "photo": null,
+   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/SWa105_Polymetme-corythaeola-poll.jpg",
    "is_priority": false
   },
   {
@@ -6244,5 +6244,5 @@
   "missing_rt": 125,
   "missing_sw": 167
  },
- "version": "r225"
+ "version": "r226"
 }
