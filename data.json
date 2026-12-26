@@ -3324,7 +3324,7 @@
    "notes": "Micro fishing nocturne au ver fin, radiers (Sydenham Est à Florence). Épines pectorales venimeuses. Rare, sud-ouest ontarien (Sydenham). COSEPAC « non en péril » (2001).; PROTÉGÉ — menacé en Pennsylvanie (58 Pa. Code ch. 75). Ne pas cibler.",
    "status": "missing",
    "endemic": false,
-   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/Rt103_Noturus-miurus.jpg",
+   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/Rt103_Noturus-miurus-v2-edmonson-chrisp.jpg",
    "is_priority": false
   },
   {
@@ -6244,5 +6244,5 @@
   "missing_rt": 125,
   "missing_sw": 167
  },
- "version": "r226"
+ "version": "r227"
 }
