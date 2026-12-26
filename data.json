@@ -2472,7 +2472,7 @@
    "notes": "Absente de toutes tes autres régions (NJ, NY, Québec, Ontario) : exclusive à ce détour.",
    "status": "missing",
    "endemic": false,
-   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/Rt37_Ericymba-buccata.jpg",
+   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/Rt37_Ericymba-buccata-v2.jpg",
    "is_priority": false
   },
   {
@@ -2641,7 +2641,7 @@
    "notes": null,
    "status": "missing",
    "endemic": false,
-   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/Rt50_Etheostoma-variatum-v2.jpg",
+   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/Rt50_Etheostoma-variatum-chrisp.jpg",
    "is_priority": false
   },
   {
@@ -6244,5 +6244,5 @@
   "missing_rt": 125,
   "missing_sw": 167
  },
- "version": "r218"
+ "version": "r219"
 }
