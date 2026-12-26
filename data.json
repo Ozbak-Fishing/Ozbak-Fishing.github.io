@@ -2759,7 +2759,7 @@
    "notes": null,
    "status": "missing",
    "endemic": false,
-   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/Rt59_Hybopsis-amblops.jpg",
+   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/Rt59_Hybopsis-amblops-chrisp.jpg",
    "is_priority": false
   },
   {
@@ -3962,7 +3962,7 @@
    "notes": "Virginie/Caroline du Nord : mentions profondes d’identité douteuse, note seulement.",
    "status": "missing",
    "endemic": false,
-   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/SWa24_Careproctus-ranula.jpg",
+   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/SWa24_Careproctus-ranula-v2.jpg",
    "is_priority": false
   },
   {
@@ -4130,7 +4130,7 @@
    "notes": "Québec : présence émergente depuis 2016, répétée 2018–2019.",
    "status": "missing",
    "endemic": false,
-   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/SWa37_Epigonus-pandionis.jpg",
+   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/SWa37_Epigonus-pandionis-v2.jpg",
    "is_priority": false
   },
   {
@@ -6244,5 +6244,5 @@
   "missing_rt": 125,
   "missing_sw": 167
  },
- "version": "r221"
+ "version": "r222"
 }
