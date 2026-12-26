@@ -3207,7 +3207,7 @@
    "notes": "PROTÉGÉ au NJ (espèce préoccupante, tables NJDEP) — prise interdite. Ne pas cibler ; prise accidentelle = remise à l'eau immédiate.",
    "status": "missing",
    "endemic": false,
-   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/Rt93_Notropis-amoenus.jpg",
+   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/Rt93_Notropis-amoenus-v2-edmonson-chrisp.jpg",
    "is_priority": false
   },
   {
@@ -6244,5 +6244,5 @@
   "missing_rt": 125,
   "missing_sw": 167
  },
- "version": "r227"
+ "version": "r228"
 }
