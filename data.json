@@ -4234,7 +4234,7 @@
    "notes": "Régulier au NJ/NY (Massachusetts → Floride).",
    "status": "missing",
    "endemic": false,
-   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/SWc43_Gobiosoma-ginsburgi-hildebrand1928.jpg",
+   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/SWc43_Gobiosoma-ginsburgi-v2.jpg",
    "is_priority": false
   },
   {
@@ -4881,7 +4881,7 @@
    "notes": "",
    "status": "missing",
    "endemic": false,
-   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/SWa92_Nemichthys-scolopaceus.jpg",
+   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/SWa92_Nemichthys-scolopaceus-grzimek-adw.jpg",
    "is_priority": false
   },
   {
@@ -4909,7 +4909,7 @@
    "notes": "",
    "status": "missing",
    "endemic": false,
-   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/SWa94_Nezumia-bairdii.jpg",
+   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/SWa94_Nezumia-bairdii-fourchettebleue.jpg",
    "is_priority": false
   },
   {
@@ -5161,7 +5161,7 @@
    "notes": "",
    "status": "missing",
    "endemic": false,
-   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/SWa115_Serrivomer-beanii.jpg",
+   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/SWa115_Serrivomer-beanii-havstovan.jpg",
    "is_priority": false
   },
   {
@@ -6244,5 +6244,5 @@
   "missing_rt": 125,
   "missing_sw": 167
  },
- "version": "r219"
+ "version": "r220"
 }
