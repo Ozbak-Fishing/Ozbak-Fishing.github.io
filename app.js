@@ -20,7 +20,7 @@ let state = null;
 let adminUnlocked = false; // true only when signed in AND verified as admin in Supabase (user_roles)
 let formPhoto = null;        // dataURL chosen/cropped in the admin form
 let tmpPhotoDataUrl = null;  // optional photo chosen in the Tmp form
-const APP_VERSION = 'r230'
+const APP_VERSION = 'r231'
 const DATA_DATE = '2026-12-19';   // shown in Admin summary; bump with data.json on each deploy
 let transferFromId = null;   // missing_qc fish id being transferred
 let editId = null;           // fish id being edited
@@ -1954,7 +1954,7 @@ function filteredItems(gallery) {
     const c = norm(codeOf(f)).replace(/[\s#]/g, '');
     /* SW codes search complete AND partial: swa44, swb, sw. */
     if (/^sw[a-d]?\d*$/.test(qc)) return c.startsWith(qc);
-    return qc === c || qc === c.replace(/^(rt|qc|tmp|v)/, '');
+    return qc === c || qc === c.replace(/^(rt|qc|tmp|v|sw[a-d])/, '');
   };
   const isMiss = gallery === 'missing' || gallery === 'missing_sw';
   const isSw = gallery === 'missing_sw';
