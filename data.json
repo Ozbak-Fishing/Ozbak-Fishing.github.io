@@ -2103,7 +2103,7 @@
    "notes": "Visiteur tidal régulier des estuaires. ; Saltwater : Maine, mention-limite historique, note seulement.",
    "status": "missing",
    "endemic": false,
-   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/Rt7_Anchoa-mitchilli-v2.jpg",
+   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/Rt7_Anchoa-mitchilli-tomelleri.jpg",
    "is_priority": false,
    "sw_regions": "New York, New Jersey, Pennsylvanie, Virginie, Caroline du Nord, Floride"
   },
@@ -2328,7 +2328,7 @@
    "notes": "PROTÉGÉ — menacée (Ontario : Menacée). Ne pas cibler ; remise à l'eau immédiate si capture accidentelle. COSEPAC : Menacée (1987, 2003). Dossier fédéral renvoyé au COSEPAC en 2006 : jamais inscrite à l'annexe 1. Subsiste surtout dans le lac Supérieur.",
    "status": "missing",
    "endemic": false,
-   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/Rt26_Coregonus-zenithicus-v2.jpg",
+   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/Rt26_Coregonus-zenithicus-vecsei.jpg",
    "is_priority": false
   },
   {
@@ -2576,7 +2576,7 @@
    "notes": "PROTÉGÉ — menacé dans l'État de NY. Ne pas cibler.",
    "status": "missing",
    "endemic": false,
-   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/Rt45_Etheostoma-camurum.jpg",
+   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/Rt45_Etheostoma-camurum-tomelleri.jpg",
    "is_priority": false
   },
   {
@@ -2589,7 +2589,7 @@
    "notes": "Cible micro des Pinelands.; PROTÉGÉ — menacé au Maine (1997). Ne pas cibler ; remise à l'eau immédiate si capture accidentelle.",
    "status": "missing",
    "endemic": false,
-   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/Rt46_Etheostoma-fusiforme-crop.jpg",
+   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/Rt46_Etheostoma-fusiforme-tomelleri.jpg",
    "is_priority": false
   },
   {
@@ -2615,7 +2615,7 @@
    "notes": "Micro fishing très fin au ver dans les herbiers (Nith, Grand). Minuscule (3-4 cm). Désignation COSEPAC 1989 non retrouvée dans les sources consultées : aucun statut légal connu (S4 en Ontario).",
    "status": "missing",
    "endemic": false,
-   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/Rt48_Etheostoma-microperca-v2.jpg",
+   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/Rt48_Etheostoma-microperca-tomelleri.jpg",
    "is_priority": false
   },
   {
@@ -2707,7 +2707,7 @@
    "notes": "Préoccupante (LEP : Préoccupante (annexe 1) ; Ontario : Préoccupante). Photo rapide + remise à l'eau immédiate. Micro fishing en surface près de la végétation riveraine (bassin de la Sydenham). Bassin de la Sydenham seulement au Canada. S2 en Ontario.",
    "status": "missing",
    "endemic": false,
-   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/Rt55_Fundulus-notatus.jpg",
+   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/Rt55_Fundulus-notatus-tomelleri.jpg",
    "is_priority": false
   },
   {
@@ -2955,7 +2955,7 @@
    "notes": "Saltwater : Pennsylvanie non ajoutée ; Maine non ajouté (limite Massachusetts).",
    "status": "missing",
    "endemic": false,
-   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/Rt74_Lucania-parva.jpg",
+   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/Rt74_Lucania-parva-tomelleri.jpg",
    "is_priority": false,
    "sw_regions": "New York, New Jersey, Virginie, Caroline du Nord, Floride"
   },
@@ -2969,7 +2969,7 @@
    "notes": "Micro fishing au petit ver, fosses rocheuses près des radiers (Thames, Stoney Creek, London). Nom français officiel non trouvé (absent de la liste QC, du registre COSEPAC et de NatureServe FR).",
    "status": "missing",
    "endemic": false,
-   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/Rt75_Luxilus-chrysocephalus.jpg",
+   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/Rt75_Luxilus-chrysocephalus-nysdec.jpg",
    "is_priority": false
   },
   {
@@ -3021,7 +3021,7 @@
    "notes": "Eaux douces côtières et tidales, grands bancs (fraie avril-août). Aucune restriction NJ 2026. Micro fishing en surface où les bancs circulent.",
    "status": "missing",
    "endemic": false,
-   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/Rt79_Menidia-beryllina.jpg",
+   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/Rt79_Menidia-beryllina-tomelleri.jpg",
    "is_priority": false
   },
   {
@@ -3102,7 +3102,7 @@
    "notes": null,
    "status": "missing",
    "endemic": false,
-   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/Rt85_Moxostoma-breviceps.jpg",
+   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/Rt85_Moxostoma-breviceps-tomelleri.jpg",
    "is_priority": false
   },
   {
@@ -3181,7 +3181,7 @@
    "notes": "Micro fishing au ver, radiers de gravier. Nom français GBIF (données AFS). Absent de la liste QC.; PROTÉGÉ — en voie de disparition en Pennsylvanie (58 Pa. Code ch. 75). Ne pas cibler.",
    "status": "missing",
    "endemic": false,
-   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/Rt91_Nocomis-biguttatus.jpg",
+   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/Rt91_Nocomis-biguttatus-tomelleri.jpg",
    "is_priority": false
   },
   {
@@ -3259,7 +3259,7 @@
    "notes": "Menacé dans l'État de NY.; PROTÉGÉ au NJ (espèce préoccupante, tables NJDEP) — prise interdite. Ne pas cibler ; prise accidentelle = remise à l'eau immédiate.; PROTÉGÉ — en voie de disparition en Pennsylvanie (58 Pa. Code ch. 75). Ne pas cibler.",
    "status": "missing",
    "endemic": false,
-   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/Rt98_Notropis-chalybaeus.jpg",
+   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/Rt98_Notropis-chalybaeus-tomelleri.jpg",
    "is_priority": false
   },
   {
@@ -3493,7 +3493,7 @@
    "notes": "Non établie — ligne conservée pour mémoire. DOUTE incertain : un seul spécimen ontarien connu (Long Point, lac Érié, 3 juill. 1974, ROM 30521), introduction accidentelle par eau de ballast, l'espèce ne se reproduit pas en eau douce (USGS NAS).",
    "status": "missing",
    "endemic": false,
-   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/Rt117_Platichthys-flesus-crop.jpg",
+   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/Rt117_Platichthys-flesus-blinker.jpg",
    "is_priority": false
   },
   {
@@ -3625,7 +3625,7 @@
    "notes": "Visiteur tidal des estuaires.",
    "status": "missing",
    "endemic": false,
-   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/Rt128_Syngnathus-fuscus-crop.jpg",
+   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/Rt128_Syngnathus-fuscus-britannica.jpg",
    "is_priority": false
   },
   {
@@ -6244,5 +6244,5 @@
   "missing_rt": 125,
   "missing_sw": 167
  },
- "version": "r231"
+ "version": "r232"
 }
