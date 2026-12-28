@@ -2485,7 +2485,7 @@
    "notes": "Menacé dans l'État de NY.",
    "status": "missing",
    "endemic": false,
-   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/Rt38_Erimystax-dissimilis.jpg",
+   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/Rt38_Erimystax-dissimilis-tomelleri.jpg",
    "is_priority": false
   },
   {
@@ -2524,7 +2524,7 @@
    "notes": "Menacé dans l'État de NY.; PROTÉGÉ — en voie de disparition (LEP : En voie de disparition (annexe 1, reclassifiée 2011) ; Ontario : Menacée). Ne pas cibler ; remise à l'eau immédiate si capture accidentelle. Sud-ouest ontarien (marais du lac Érié et Sainte-Claire). COSSARO : réévaluée En voie de disparition en 2021 (liste ontarienne encore à Menacée selon ontario.ca).",
    "status": "missing",
    "endemic": false,
-   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/Rt41_Erimyzon-sucetta.jpg",
+   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/Rt41_Erimyzon-sucetta-tomelleri.jpg",
    "is_priority": false
   },
   {
@@ -6244,5 +6244,5 @@
   "missing_rt": 125,
   "missing_sw": 167
  },
- "version": "r233"
+ "version": "r234"
 }
