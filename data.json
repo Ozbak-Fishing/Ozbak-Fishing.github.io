@@ -2563,7 +2563,7 @@
    "notes": "Absent du Québec (mention historique seulement, situation inconnue) — vérifié le 21 oct. 2026.; QC : mention historique seulement (« historiquement présents », situation inconnue — RMM) ; COSEPAC : Ontario seulement ; absent de l'app iPêche et des 117 — vérifié le 21 oct. 2026.; Sud-ouest ontarien. QC : statut douteux — inscrit sur la liste officielle des espèces « susceptibles d'être désignées » (quebec.ca) d'après des mentions HISTORIQUES ; « situation inconnue », possiblement disparu ; absent d'iPêche (qui liste même les espèces à surveiller comme la grémille et les carpes asiatiques) et de la liste des 117 ; 1 seule obs. iNaturalist research-grade au QC (Gatineau 2024). Vérifié le 21 oct. 2026.",
    "status": "missing",
    "endemic": false,
-   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/Rt44_Etheostoma-caeruleum.jpg",
+   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/Rt44_Etheostoma-caeruleum-fishbase.jpg",
    "is_priority": false
   },
   {
@@ -3141,7 +3141,7 @@
    "notes": "Visiteur estival des eaux tidales.",
    "status": "missing",
    "endemic": false,
-   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/Rt88_Mugil-cephalus-crop.jpg",
+   "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/Rt88_Mugil-cephalus-v2-fwc-peebles.jpg",
    "is_priority": false
   },
   {
@@ -6244,5 +6244,5 @@
   "missing_rt": 125,
   "missing_sw": 167
  },
- "version": "r232"
+ "version": "r233"
 }
