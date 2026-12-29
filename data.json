@@ -2373,11 +2373,11 @@
   {
    "rt_code": 30,
    "name_fr": "Chabot damier",
-   "scientific": "Cottus sp.",
+   "scientific": "Cottus sp. 7",
    "name_en": "Checkered Sculpin",
    "family": "Cottidae",
    "regions": "Pennsylvanie",
-   "notes": "Espèce non encore décrite officiellement (Cottus sp.).",
+   "notes": "Espèce non encore décrite officiellement (Cottus sp. 7).",
    "status": "missing",
    "endemic": true,
    "photo": "https://dapfearinbupdsuglrcs.supabase.co/storage/v1/object/public/species-images/Rt30_Cottus-sp-rogers.jpg",
@@ -6244,5 +6244,5 @@
   "missing_rt": 125,
   "missing_sw": 167
  },
- "version": "r236"
+ "version": "r237"
 }
