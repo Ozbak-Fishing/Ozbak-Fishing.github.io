@@ -116,6 +116,7 @@ main{max-width:1150px;margin:0 auto;padding:20px 16px 40px}
 .card.missing .ph img.photo{object-fit:contain}
 .card.missing .ph img.photo.mystery{background:linear-gradient(160deg,#eef4fc,#d7e6f8)}
 .card.missing .foot{margin-top:auto;padding-top:9px}
+.card.missing .ph .sci{color:#33475c;text-shadow:0 1px 3px rgba(255,255,255,.9)}
 .placeholder{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;
   background:linear-gradient(160deg,#eef4fc,#d7e6f8);color:var(--blue);padding:10px;text-align:center}
 .placeholder img{width:74px;height:74px;border-radius:14px;opacity:.9;object-fit:cover}
