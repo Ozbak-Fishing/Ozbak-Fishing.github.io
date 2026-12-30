@@ -20,7 +20,7 @@ let state = null;
 let adminUnlocked = false; // true only when signed in AND verified as admin in Supabase (user_roles)
 let formPhoto = null;        // dataURL chosen/cropped in the admin form
 let tmpPhotoDataUrl = null;  // optional photo chosen in the Tmp form
-const APP_VERSION = 'r240'
+const APP_VERSION = 'r241'
 const DATA_DATE = '2026-12-19';   // shown in Admin summary; bump with data.json on each deploy
 let transferFromId = null;   // missing_qc fish id being transferred
 let editId = null;           // fish id being edited
@@ -2290,11 +2290,11 @@ function openPopup(id) {
   });
   const eb = $('#editBtn'); if (eb) eb.addEventListener('click', () => { closePopup(); pendingEditId = f.id; go({ name: 'admin' }); });
 }
-function closePopup() { $('#popup').hidden = true; }
+function closePopup() { $('#popup').hidden = true; $('#popup').classList.remove('regions-full'); }
 /* ----- QR code to the public site (shown in person, e.g. while travelling) ----- */
 function openRegions() {
   $('#popupContent').innerHTML = '<h2>' + esc(t('regions_title')) + '</h2><img class="bigregions" src="regions-map.svg" alt="' + esc(t('regions_title')) + '">';
-  $('#popup').hidden = false;
+  $('#popup').classList.add('regions-full'); $('#popup').hidden = false;
 }
 function openQr() {
   $('#popupContent').innerHTML = '<h2>' + esc(t('qr_caption')) + '</h2>' +
