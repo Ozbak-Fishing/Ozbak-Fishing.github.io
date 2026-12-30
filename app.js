@@ -20,7 +20,7 @@ let state = null;
 let adminUnlocked = false; // true only when signed in AND verified as admin in Supabase (user_roles)
 let formPhoto = null;        // dataURL chosen/cropped in the admin form
 let tmpPhotoDataUrl = null;  // optional photo chosen in the Tmp form
-const APP_VERSION = 'r241'
+const APP_VERSION = 'r242'
 const DATA_DATE = '2026-12-19';   // shown in Admin summary; bump with data.json on each deploy
 let transferFromId = null;   // missing_qc fish id being transferred
 let editId = null;           // fish id being edited
@@ -3515,7 +3515,7 @@ document.querySelectorAll('.mainnav .drop').forEach(wireDrop);
 document.addEventListener('click', (e) => { if (!e.target.closest('.drop')) closeDrops(); });
 document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeDrops(); });
 $('#popupClose').addEventListener('click', closePopup);
-$('#popup').addEventListener('click', (e) => { if (e.target.id === 'popup') closePopup(); });
+$('#popup').addEventListener('click', (e) => { if (e.target.id === 'popup' || e.target.classList.contains('bigregions')) closePopup(); });
 
 /* Swipe left/right in a fish popup: previous/next fiche of the gallery. */
 let _swipeX = null, _swipeY = null;
