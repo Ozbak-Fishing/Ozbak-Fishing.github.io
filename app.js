@@ -20,7 +20,7 @@ let state = null;
 let adminUnlocked = false; // true only when signed in AND verified as admin in Supabase (user_roles)
 let formPhoto = null;        // dataURL chosen/cropped in the admin form
 let tmpPhotoDataUrl = null;  // optional photo chosen in the Tmp form
-const APP_VERSION = 'r238'
+const APP_VERSION = 'r239'
 const DATA_DATE = '2026-12-19';   // shown in Admin summary; bump with data.json on each deploy
 let transferFromId = null;   // missing_qc fish id being transferred
 let editId = null;           // fish id being edited
@@ -37,7 +37,7 @@ const T = {
     what_title: 'What is a lifelist?',
     what_text: 'A lifelist is the search for ALL fish species — micro or monster, every size counts — as long as it is caught on a line. Each new species, once its identification is confirmed, takes the next number on the list, in catch order.',
     follow: 'Follow me',
-    qr_caption: 'Scan to see my lifelist',
+    qr_caption: 'Scan to see my lifelist', regions_title: 'Regions fished', regions_hint: 'Tap to enlarge',
     galleries: 'Galleries', latest_title: 'Latest catches',
     prio_title_qc: '★ Québec priorities', prio_title_voy: '★ Travel priorities', prio_title_sw: '★ Saltwater priorities', prio_add: '☆ Make priority', prio_remove: '★ Remove from priorities', prio_sw_add: '☆ Saltwater priority', prio_sw_remove: '★ Remove Saltwater priority',
     prio_full: 'You already have 5 priority quests — remove one first.',
@@ -155,7 +155,7 @@ const T = {
     what_title: "C'est quoi, une lifelist ?",
     what_text: "Une lifelist, c'est la recherche de TOUS les poissons — micro ou monstre, toutes les tailles comptent — à condition de le prendre à la ligne. Chaque nouvelle espèce, une fois son identification confirmée, prend le prochain numéro de la liste, dans l'ordre de capture.",
     follow: 'Suivez-moi',
-    qr_caption: 'Scanne pour voir ma lifelist',
+    qr_caption: 'Scanne pour voir ma lifelist', regions_title: 'Mes régions visitées', regions_hint: 'Clique pour agrandir',
     galleries: 'Galeries', latest_title: 'Dernières prises',
     prio_title_qc: '★ Priorités Québec', prio_title_voy: '★ Priorités Voyages', prio_title_sw: '★ Priorités Saltwater', prio_add: '☆ Mettre en prioritaire', prio_remove: '★ Retirer des prioritaires', prio_sw_add: '☆ Priorité Saltwater', prio_sw_remove: '★ Retirer priorité Saltwater',
     prio_full: 'Tu as déjà 5 quêtes prioritaires — retire-en une d\'abord.',
@@ -1773,9 +1773,7 @@ function homeHTML() {
     '</span></span></div>' +
     '<div class="socials"><span style="align-self:center;font-weight:700;color:var(--blue)">' + esc(t('follow')) + ' :</span>' +
     '<a href="https://www.youtube.com/@Ozbak-fishing" target="_blank" rel="noopener">YouTube</a><a href="https://www.instagram.com/ozbak.fishing/" target="_blank" rel="noopener">Instagram</a><a href="https://www.facebook.com/profile.php?id=61596772891004" target="_blank" rel="noopener">Facebook</a><a href="https://www.inaturalist.org/people/6703182" target="_blank" rel="noopener">iNaturalist</a></div>' +
-    '<div class="qr-block"><button type="button" class="qr-btn" data-qr aria-label="QR code — https://ozbak-fishing.github.io/"><img src="qr-site.svg" alt="QR code — https://ozbak-fishing.github.io/"></button>' +
-    '<p class="qr-caption">' + esc(t('qr_caption')) + '</p>' +
-    '<p class="qr-url">https://ozbak-fishing.github.io/</p></div></section>' +
+    '<div class="regions-block"><h2>' + esc(t('regions_title')) + '</h2><button type="button" class="regions-btn" data-regions aria-label="' + esc(t('regions_title')) + '"><img src="regions-map.svg" alt="' + esc(t('regions_title')) + '"></button><p class="regions-hint">' + esc(t('regions_hint')) + '</p></div></section>' +
     '<section class="section"><h2>' + esc(t('what_title')) + '</h2><p class="lead">' + esc(t('what_text')) + '</p></section>' +
     '<section class="section"><h2>' + esc(t('latest_title')) + '</h2>' +
     carouselHTML(latest.map((f) => carCardHTML(f)).join('')) + '</section>' +
@@ -1785,6 +1783,7 @@ function homeHTML() {
       carouselHTML(priosVoy.map((f) => carCardHTML(f)).join('')) + '</section>' : '') +
     (priosSw.length ? '<section class="section"><h2>' + esc(t('prio_title_sw')) + '</h2>' +
       carouselHTML(priosSw.map((f) => carCardHTML(f)).join('')) + '</section>' : '') +
+    '<section class="section qr-section"><div class="qr-block"><button type="button" class="qr-btn" data-qr aria-label="QR code — https://ozbak-fishing.github.io/"><img src="qr-site.svg" alt="QR code — https://ozbak-fishing.github.io/"></button><p class="qr-caption">' + esc(t('qr_caption')) + '</p><p class="qr-url">https://ozbak-fishing.github.io/</p></div></section>' +
     '<section class="section stats-teaser"><a class="btn" href="#" data-go="stats">📊 ' + esc(t('stats_short')) + '</a> <a class="btn" href="#" data-go="trophies">🏆 ' + esc(t('tr_title')) + '</a> <a class="btn" href="#" data-go="guestbook">📖 ' + esc(t('gb_title')) + '</a></section>';
 }
 
@@ -2293,6 +2292,10 @@ function openPopup(id) {
 }
 function closePopup() { $('#popup').hidden = true; }
 /* ----- QR code to the public site (shown in person, e.g. while travelling) ----- */
+function openRegions() {
+  $('#popupContent').innerHTML = '<h2>' + esc(t('regions_title')) + '</h2><img class="bigregions" src="regions-map.svg" alt="' + esc(t('regions_title')) + '">';
+  showPopup();
+}
 function openQr() {
   $('#popupContent').innerHTML = '<h2>' + esc(t('qr_caption')) + '</h2>' +
     '<img class="bigqr" src="qr-site.svg" alt="QR code — https://ozbak-fishing.github.io/">' +
@@ -3488,6 +3491,8 @@ document.addEventListener('click', (e) => { const ts = e.target.closest('[data-t
   if (nav) { e.preventDefault(); const n = nav.getAttribute('data-nav'); go(n === 'home' ? { name: 'home' } : n === 'admin' ? { name: 'admin' } : { name: 'gallery', gallery: n }); return; }
   const g = e.target.closest('[data-go]');
   if (g) { e.preventDefault(); const n = g.getAttribute('data-go'); go(n === 'admin' ? { name: 'admin' } : n === 'stats' ? { name: 'stats' } : n === 'trophies' ? { name: 'trophies' } : n === 'guestbook' ? { name: 'guestbook' } : n === 'home' ? { name: 'home' } : { name: 'gallery', gallery: n }); return; }
+  const regions = e.target.closest('[data-regions]');
+  if (regions) { e.preventDefault(); openRegions(); return; }
   const qr = e.target.closest('[data-qr]');
   if (qr) { e.preventDefault(); openQr(); }
 });
