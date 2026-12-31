@@ -395,3 +395,5 @@ html[data-theme="dark"] .gs-hit,html[data-theme="dark"] .gs-none,html[data-theme
 .popup-backdrop.regions-full{padding:0;align-items:center;background:#072036}.popup-backdrop.regions-full .popup{max-width:none;width:100vw;height:100dvh;border-radius:0;padding:18px;background:#072036}.popup-backdrop.regions-full .popup h2{color:#7fd4ff}.popup-backdrop.regions-full .bigregions{width:100%;height:calc(100dvh - 92px);object-fit:contain}
 
 .regions-btn{position:relative}.regions-legend{position:absolute;left:18px;bottom:18px;display:flex;flex-direction:column;gap:4px;background:rgba(7,32,54,.82);color:#dff4ff;border-radius:12px;padding:9px 12px;font-size:.82rem;font-weight:700;text-align:left;line-height:1.25}.regions-legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:7px}.regions-fullwrap{position:relative;display:block}.regions-fullwrap .regions-legend{left:24px;bottom:24px;font-size:1rem}
+
+.regions-legend button{background:none;border:0;color:inherit;font:inherit;font-weight:700;text-align:left;padding:3px 2px;cursor:pointer}.region-hit{cursor:pointer}.region-hit:hover{filter:brightness(1.25)}

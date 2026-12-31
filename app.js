@@ -20,7 +20,7 @@ let state = null;
 let adminUnlocked = false; // true only when signed in AND verified as admin in Supabase (user_roles)
 let formPhoto = null;        // dataURL chosen/cropped in the admin form
 let tmpPhotoDataUrl = null;  // optional photo chosen in the Tmp form
-const APP_VERSION = 'r243'
+const APP_VERSION = 'r244'
 const DATA_DATE = '2026-12-19';   // shown in Admin summary; bump with data.json on each deploy
 let transferFromId = null;   // missing_qc fish id being transferred
 let editId = null;           // fish id being edited
@@ -1746,11 +1746,11 @@ function wireGlobalSearch(root){
  });
 }
 
-function regionsLegendHTML() {
+function regionsLegendHTML(clickable) {
   const counts = {};
   caught('main').forEach((f) => { if (f.place) counts[f.place] = (counts[f.place] || 0) + 1; });
   const rows = [['Québec','#35b6e9'],['Vermont','#00c2a8'],['Maine','#c9f2ff']];
-  return '<span class="regions-legend">' + rows.map(([name,color]) => '<span><i style="background:' + color + '"></i>' + name + ' · ' + (counts[name] || 0) + '</span>').join('') + '</span>';
+  return '<span class="regions-legend">' + rows.map(([name,color]) => clickable ? '<button type="button" data-region="' + name + '"><i style="background:' + color + '"></i>' + name + ' · ' + (counts[name] || 0) + '</button>' : '<span><i style="background:' + color + '"></i>' + name + ' · ' + (counts[name] || 0) + '</span>').join('') + '</span>';
 }
 function homeHTML() {
   const cM = caught('main').length, cS = caught('subspecies').length, cH = caught('hybrids').length, cFw = missingUnified().length, cSw = missingSaltwater().length, cQ = cFw + cSw;
@@ -2298,9 +2298,18 @@ function openPopup(id) {
 }
 function closePopup() { $('#popup').hidden = true; $('#popup').classList.remove('regions-full'); }
 /* ----- QR code to the public site (shown in person, e.g. while travelling) ----- */
-function openRegions() {
-  $('#popupContent').innerHTML = '<h2>' + esc(t('regions_title')) + '</h2><span class="regions-fullwrap"><img class="bigregions" src="regions-map.svg" alt="' + esc(t('regions_title')) + '">' + regionsLegendHTML() + '</span>';
+async function openRegions() {
+  let svg = '<img class="bigregions" src="regions-map.svg" alt="' + esc(t('regions_title')) + '">';
+  try {
+    const txt = await (await fetch('regions-map.svg')).text();
+    svg = txt.replace('<svg ', '<svg class="bigregions" ').replace(/<path d="([^"]+)" fill="(#[0-9a-fA-F]+)"><title>(Québec|Vermont|Maine)<\/title><\/path>/g, '<path class="region-hit" data-region="$3" d="$1" fill="$2"><title>$3</title></path>');
+  } catch (e) {}
+  $('#popupContent').innerHTML = '<h2>' + esc(t('regions_title')) + '</h2><span class="regions-fullwrap">' + svg + regionsLegendHTML(true) + '</span>';
   $('#popup').classList.add('regions-full'); $('#popup').hidden = false;
+}
+function openRegionGallery(place) {
+  galFilters = { q: '', family: '', type: '', code: '', country: '', place, year: '', region: '', zone: '', endemic: false, unique: false, sort: 'number', dir: 'desc' };
+  window._lastGal = 'main'; closePopup(); go({ name: 'gallery', gallery: 'main' });
 }
 function openQr() {
   $('#popupContent').innerHTML = '<h2>' + esc(t('qr_caption')) + '</h2>' +
@@ -3521,7 +3530,7 @@ document.querySelectorAll('.mainnav .drop').forEach(wireDrop);
 document.addEventListener('click', (e) => { if (!e.target.closest('.drop')) closeDrops(); });
 document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeDrops(); });
 $('#popupClose').addEventListener('click', closePopup);
-$('#popup').addEventListener('click', (e) => { if (e.target.id === 'popup' || e.target.closest('.regions-fullwrap')) closePopup(); });
+$('#popup').addEventListener('click', (e) => { const r = e.target.closest('[data-region]'); if (r) { openRegionGallery(r.getAttribute('data-region')); return; } if (e.target.id === 'popup' || e.target.closest('.regions-fullwrap')) closePopup(); });
 
 /* Swipe left/right in a fish popup: previous/next fiche of the gallery. */
 let _swipeX = null, _swipeY = null;
