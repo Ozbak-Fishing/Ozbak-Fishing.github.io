@@ -20,7 +20,7 @@ let state = null;
 let adminUnlocked = false; // true only when signed in AND verified as admin in Supabase (user_roles)
 let formPhoto = null;        // dataURL chosen/cropped in the admin form
 let tmpPhotoDataUrl = null;  // optional photo chosen in the Tmp form
-const APP_VERSION = 'r242'
+const APP_VERSION = 'r243'
 const DATA_DATE = '2026-12-19';   // shown in Admin summary; bump with data.json on each deploy
 let transferFromId = null;   // missing_qc fish id being transferred
 let editId = null;           // fish id being edited
@@ -1746,6 +1746,12 @@ function wireGlobalSearch(root){
  });
 }
 
+function regionsLegendHTML() {
+  const counts = {};
+  caught('main').forEach((f) => { if (f.place) counts[f.place] = (counts[f.place] || 0) + 1; });
+  const rows = [['Québec','#35b6e9'],['Vermont','#00c2a8'],['Maine','#c9f2ff']];
+  return '<span class="regions-legend">' + rows.map(([name,color]) => '<span><i style="background:' + color + '"></i>' + name + ' · ' + (counts[name] || 0) + '</span>').join('') + '</span>';
+}
 function homeHTML() {
   const cM = caught('main').length, cS = caught('subspecies').length, cH = caught('hybrids').length, cFw = missingUnified().length, cSw = missingSaltwater().length, cQ = cFw + cSw;
   const latest = state.fish.filter((f) => f.status === 'caught').slice()
@@ -1773,7 +1779,7 @@ function homeHTML() {
     '</span></span></div>' +
     '<div class="socials"><span style="align-self:center;font-weight:700;color:var(--blue)">' + esc(t('follow')) + ' :</span>' +
     '<a href="https://www.youtube.com/@Ozbak-fishing" target="_blank" rel="noopener">YouTube</a><a href="https://www.instagram.com/ozbak.fishing/" target="_blank" rel="noopener">Instagram</a><a href="https://www.facebook.com/profile.php?id=61596772891004" target="_blank" rel="noopener">Facebook</a><a href="https://www.inaturalist.org/people/6703182" target="_blank" rel="noopener">iNaturalist</a></div>' +
-    '<div class="regions-block"><h2>' + esc(t('regions_title')) + '</h2><button type="button" class="regions-btn" data-regions aria-label="' + esc(t('regions_title')) + '"><img src="regions-map.svg" alt="' + esc(t('regions_title')) + '"></button><p class="regions-hint">' + esc(t('regions_hint')) + '</p></div></section>' +
+    '<div class="regions-block"><h2>' + esc(t('regions_title')) + '</h2><button type="button" class="regions-btn" data-regions aria-label="' + esc(t('regions_title')) + '"><img src="regions-map.svg" alt="' + esc(t('regions_title')) + '">' + regionsLegendHTML() + '</button><p class="regions-hint">' + esc(t('regions_hint')) + '</p></div></section>' +
     '<section class="section"><h2>' + esc(t('what_title')) + '</h2><p class="lead">' + esc(t('what_text')) + '</p></section>' +
     '<section class="section"><h2>' + esc(t('latest_title')) + '</h2>' +
     carouselHTML(latest.map((f) => carCardHTML(f)).join('')) + '</section>' +
@@ -2293,7 +2299,7 @@ function openPopup(id) {
 function closePopup() { $('#popup').hidden = true; $('#popup').classList.remove('regions-full'); }
 /* ----- QR code to the public site (shown in person, e.g. while travelling) ----- */
 function openRegions() {
-  $('#popupContent').innerHTML = '<h2>' + esc(t('regions_title')) + '</h2><img class="bigregions" src="regions-map.svg" alt="' + esc(t('regions_title')) + '">';
+  $('#popupContent').innerHTML = '<h2>' + esc(t('regions_title')) + '</h2><span class="regions-fullwrap"><img class="bigregions" src="regions-map.svg" alt="' + esc(t('regions_title')) + '">' + regionsLegendHTML() + '</span>';
   $('#popup').classList.add('regions-full'); $('#popup').hidden = false;
 }
 function openQr() {
@@ -3515,7 +3521,7 @@ document.querySelectorAll('.mainnav .drop').forEach(wireDrop);
 document.addEventListener('click', (e) => { if (!e.target.closest('.drop')) closeDrops(); });
 document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeDrops(); });
 $('#popupClose').addEventListener('click', closePopup);
-$('#popup').addEventListener('click', (e) => { if (e.target.id === 'popup' || e.target.classList.contains('bigregions')) closePopup(); });
+$('#popup').addEventListener('click', (e) => { if (e.target.id === 'popup' || e.target.closest('.regions-fullwrap')) closePopup(); });
 
 /* Swipe left/right in a fish popup: previous/next fiche of the gallery. */
 let _swipeX = null, _swipeY = null;
